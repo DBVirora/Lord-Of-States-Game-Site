@@ -10081,7 +10081,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.63 · Reward Art</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.64 · Forge Unlimited · Pack Zoom</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11185,6 +11185,11 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 // ═══════════════════════════════════════════════════════════════════════
 const GAME_BUILD='10.60'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.64', date:'2026-11-28',
+    rules:["WEB_BUILD '10.64'. GAME_BUILD stays '10.60' (no rules change).",
+      "COURT FORGE — NO PLAYSET LIMIT: forging no longer stops at 4 copies (Heralds 1); Battle Pass cards too (still: own one first). craftCheck drops both 'full' returns. A card you own a playset of still shows the '✓ PLAYSET' tag and is NOT counted as 'READY TO FORGE' (the Ready-to-forge filter/count = cards below a playset), but its FORGE button works. The panel line reads 'Playset ✓ · you own N' (below a playset: 'You own N of 4'). Rules text: 'Forge as many copies as you like.' Break extras is unchanged (everything over a playset your decks don't use).",
+      "SERVER: VCU_Economy_Setup.sql 10.64 — econ_craft no longer returns error 'full'; econ_sql_version() = '10.64' (web ECON_SQL_NEED '10.64'). Until it's run, the server still refuses at a playset ('You already own a full playset.').",
+      "PACK OPENING — RIGHT-CLICK TO ENLARGE: right-click a card you've already seen — a face-up card in the fan or the one-by-one tray, the big reveal (legend+ 'take' screen), or a card in the final spread — opens the full card view WITH its finish (showFullCard(cid,null,foil)). Face-down cards stay hidden (the browser menu is suppressed in the opening). Left-click on a face-up card / the spread now also passes the finish."] },
   { build:'10.63', date:'2026-11-27',
     rules:["WEB_BUILD '10.63'. GAME_BUILD stays '10.60' (no rules change).",
       "REWARD ART — every reward shows the real art, never an emoji: CELESTIUM = currency/Celstium.png (scans repo); COURT SHARDS = the game's Court Shard icon (CS_ICON); PACKS / BOXES = the set's booster pack art: the admin Market set art if set, else Market/Thumbs/pack_<setId>.webp (Base Set: Market/Thumbs/pack_base_set.webp, the trimmed pack), else PACK_ART. Helpers: rwArt(kind,setId) → URL, rwIco(kind,setId,cls) → small inline <img class='rw-ico'> for text, rwPackArt(setId).",
@@ -31030,7 +31035,7 @@ function showRulesScreen(){
     <b style="color:#c8a0ff">Spectating:</b> 👁 Online lobby → Watch Live Matches (or 👁 WATCH on a friend). Spectators see the board, Energy and every card played — never anyone's hand. The host can turn spectators off in the waiting room.<br>
     <b style="color:#c8a0ff">Rooms:</b> 👥 Up to 8 people. Two play while the rest watch live; the winner stays on until they lose and the loser goes to the back of the line. Pick 🎮 Get in line or 👁 Just watch. Both players press READY before every match — with nobody else in line, that's your rematch. People who aren't playing can bet Celestium on the next match (same unlock as wagers): if your player wins you get your bet back plus your share of the other side's bets, minus a 5% house cut.<br>
     <b style="color:#c8a0ff">Wagers:</b> ⚖ Optional, online 1v1 only, set up in the waiting room. Unlocks at Level 10 + 20 online matches. Stake up to 5,000 Celestium and any sealed packs or boxes; both players accept, then the host starts. The winner gets their stake back, the other player's Celestium minus a 5% house cut, and every pack. Up to 50,000 Celestium of winnings a day. Leaving or forfeiting loses the wager.<br>
-    ${(typeof craftOn==='function'&&craftOn())?'<b style="color:#c8a0ff">Court Shards:</b> 🔨 Break cards you don\'t need into Court Shards and craft the card you want (Regular finish) — COURT → Court Forge, or 🔨 CRAFTABLE in the Deck Builder. Holos break for more. Promos, exclusives, basic Energy and Secret Rares can\'t be crafted; crafting stops at a playset (4, Heralds 1). Battle Pass cards can be forged once you own one (double cost). ✦ Infuse raises one copy one finish: Regular → Reverse → Classic → Cosmic → Gold → Ruby. Heralds cost '+csFmt(craftCfg().heraldCost)+' to craft. 💥 Break extras breaks everything over a playset your decks don\'t use.<br>':''}
+    ${(typeof craftOn==='function'&&craftOn())?'<b style="color:#c8a0ff">Court Shards:</b> 🔨 Break cards you don\'t need into Court Shards and craft the card you want (Regular finish) — COURT → Court Forge, or 🔨 CRAFTABLE in the Deck Builder. Holos break for more. Promos, exclusives, basic Energy and Secret Rares can\'t be crafted. Forge as many copies as you like. Battle Pass cards can be forged once you own one (double cost). ✦ Infuse raises one copy one finish: Regular → Reverse → Classic → Cosmic → Gold → Ruby. Heralds cost '+csFmt(craftCfg().heraldCost)+' to craft. 💥 Break extras breaks everything over a playset your decks don\'t use.<br>':''}
     <b style="color:#c8a0ff">Win:</b> All 6 Prizes or opponent out of characters.<br>
     <b style="color:#c8a0ff">Colors:</b>
     <span style="color:#ef4444">■ Red</span> ·
@@ -31619,7 +31624,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.63';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.64';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
@@ -31681,7 +31686,7 @@ async function econPublish(btn){
 // One server row that the web and the PC both read; only the web admin writes it. Published on admin sign-in when the
 // game's catalog differs (after an update), and ~1.5 s after an admin save that can change it. An older cached page never
 // overwrites a newer build's catalog. Only this page's own changes trigger the save path (ECON.pub = the hash it last saw).
-const ECON_SQL_NEED='10.54';   // the econ_sql_version() this build expects (VCU_Economy_Setup.sql)
+const ECON_SQL_NEED='10.64';   // the econ_sql_version() this build expects (VCU_Economy_Setup.sql)
 function econBuildCmp(a,b){ const x=String(a||'').split('.').map(v=>parseInt(v,10)||0), y=String(b||'').split('.').map(v=>parseInt(v,10)||0);
   for(let i=0;i<Math.max(x.length,y.length);i++){ const d=(x[i]||0)-(y[i]||0); if(d) return d<0?-1:1; } return 0; }
 function econAutoOn(){ try{ return localStorage.getItem('vcu_econ_auto')!=='0'; }catch(e){ return true; } }
@@ -43064,8 +43069,8 @@ async function grAdminResolve(id,who){
 //     (build 10.18) A Herald crafts for the flat heraldCost (default 3,500) whatever its rarity; it still BREAKS at its rarity's rate.
 //   • Balance: profiles.court_shards (int) — VCU_Crafting_Setup.sql; until it exists, kept on this device only.
 //   • Craftable = a card its set's packs can give (not promo / exclusive / switched off / basic Energy / token),
-//     plus Heralds of that set when cfg.heralds. Secret Rares (craft 0) break but can't be crafted. Crafting stops at a
-//     full playset (4, Heralds 1). With cfg.sightedOnly the card must be at least Sighted in the Registry.
+//     plus Heralds of that set when cfg.heralds. Secret Rares (craft 0) break but can't be crafted. No playset limit
+//     (build 10.64; was 4 / Heralds 1). With cfg.sightedOnly the card must be at least Sighted in the Registry.
 //   • Break extras: everything over a playset, never below the copies of each finish a saved deck uses; the shiniest
 //     finishes are kept first.
 // ═══════════════════════════════════════════════════════════════════════════
@@ -43124,7 +43129,6 @@ function craftCheck(cid){
   const set=typeof getCardSet==='function'?getCardSet(cid):(c.setId||'');
   if(typeof craftIsPassCard==='function'&&craftIsPassCard(cid)){ const pc=craftPassCost(cid), po=craftOwned(cid), pcap=craftCap(cid);
     if(po<1) return {ok:false,cost:pc,pass:true,why:'Claim it from the Battle Pass first — then you can forge more copies.'};
-    if(po>=pcap) return {ok:false,cost:pc,pass:true,full:true,why:`You own a full playset (${pcap}).`};
     if(_craft.shards<pc) return {ok:false,cost:pc,pass:true,short:pc-_craft.shards,why:`You need ${csFmt(pc-_craft.shards)} more Court Shards.`};
     return {ok:true,cost:pc,pass:true}; }
   if(c.exclusive) return {ok:false,cost,why:'Exclusive cards are gifts only.'};
@@ -43138,8 +43142,7 @@ function craftCheck(cid){
   else if(typeof _packPool==='function'&&!_packPool(set).includes(cid)) return {ok:false,cost,why:'Not in its set\'s packs.'};
   if(!(cost>0)) return {ok:false,cost:0,why:c.type==='herald'?'Heralds come from packs only.':(craftRarity(cid)==='secret'?'Secret Rares':'This rarity')+' can only be pulled from packs.'};
   if(cfg.sightedOnly&&typeof registryState==='function'&&registryState(cid)==='unregistered') return {ok:false,cost,why:'Sight this card first — play against it or pull it.'};
-  const own=craftOwned(cid), cap=craftCap(cid);
-  if(own>=cap) return {ok:false,cost,full:true,why:`You own a full playset (${cap}).`};
+  // build 10.64: no playset limit — forge as many copies as you like
   if(_craft.shards<cost) return {ok:false,cost,short:cost-_craft.shards,why:`You need ${csFmt(cost-_craft.shards)} more Court Shards.`};
   return {ok:true,cost};
 }
@@ -43389,6 +43392,7 @@ function fgEntries(){
 function fgForgeState(cid){
   const chk=craftCheck(cid), cfg=craftCfg();
   if(cfg.sightedOnly&&registryState(cid)==='unregistered') return ['locked','🔒 SIGHT FIRST',chk];
+  if(craftOwned(cid)>=craftCap(cid)&&(chk.ok||chk.short)) return ['full','✓ PLAYSET',chk];   // build 10.64: still forgeable — just not 'needed'
   if(chk.ok) return ['ready','READY TO FORGE',chk];
   if(chk.full) return ['full','✓ PLAYSET',chk];
   if(chk.short) return ['short','NEED '+csFmt(chk.short),chk];
@@ -43468,7 +43472,7 @@ function fgRenderAnvil(pop){
   if(_fg.mode==='forge'){
     const [st,tag,chk]=fgForgeState(cid); const hide=st==='locked'; const own=craftOwned(cid), cap=craftCap(cid);
     a.innerHTML=x+fgStage(cid,hide,pop)+`<div class="fg-meta"><span class="fg-rl" style="color:${hex}">◆ ${rl}</span><h3>${hide?'???':escapeHtml(m.name)}</h3><small>${m.number?'No. '+escapeHtml(m.number)+' · ':''}${escapeHtml(setName)}</small></div>
-      <div class="fg-pips">${Array.from({length:cap},(_,i)=>`<i class="${i<own?'on':''}"></i>`).join('')}<span>You own ${own} of ${cap}</span></div>
+      <div class="fg-pips">${Array.from({length:cap},(_,i)=>`<i class="${i<own?'on':''}"></i>`).join('')}<span>${own>=cap?`Playset ✓ · you own ${own}`:`You own ${own} of ${cap}`}</span></div>
       <div class="fg-led"><div class="big"><span>Cost</span>${chk.cost>0?csAmt(chk.cost,16):'—'}</div><div><span>You have</span>${csAmt(_craft.shards,14)}</div>${chk.ok?`<div class="after"><span>After forging</span>${csAmt(_craft.shards-chk.cost,14)}</div>`:''}</div>
       <button type="button" class="fg-go" id="fg-go" ${chk.ok?'':'disabled'} onclick="fgDoForge()">🔨 FORGE${chk.cost>0?' · '+csFmt(chk.cost):''}</button>
       ${chk.ok?'':`<div class="fg-why">${escapeHtml(hide?'Sight this card first — play against it or pull it.':(chk.why||''))}</div>`}
@@ -46586,6 +46590,12 @@ function poEnsure(){
   poEl('po2-x').onclick=()=>poClose();
   el.addEventListener('click',e=>{ const b=e.target.closest('[data-po]'); if(!b) return; e.stopPropagation(); const a=b.dataset.po;
     if(a==='flipall') poRevealAll(); else if(a==='next') poNext(); else if(a==='all') poOpenAllHere(); else if(a==='done') poClose(); });
+  // build 10.64: right-click a card you've already seen → the full card view with its finish; face-down cards stay hidden
+  el.addEventListener('contextmenu',e=>{ e.preventDefault(); e.stopPropagation(); let p=null;
+    const g=e.target.closest('.po2-gc'); if(g) p={cid:g.dataset.cid,foil:g.dataset.foil||'none'};
+    else if(e.target.closest('#po2-take')){ if(_po.taking&&_po.takeI!=null) p=_packState.pulls[_po.takeI]; }
+    else { const c=e.target.closest('.po2-c'); if(c&&(c.classList.contains('flip')||_po.st==='done')) p=_packState.pulls[+c.dataset.i]; }
+    if(p&&p.cid&&DB[p.cid]) showFullCard(p.cid,null,p.foil||'none'); });
   poKeys(); addEventListener('resize',()=>{ if(_po.st==='reveal'||_po.st==='done') poLayout(false); });
   return el;
 }
@@ -46732,7 +46742,7 @@ function poReveal(fromPack,how){
 function poCount(){ const n=(_packState.pulls||[]).length; const el=poEl('po2-count'); if(el) el.textContent=(_po.st==='done'||n<2)?'':(_po.flipped.size+' / '+n); }
 function poCardClick(i){
   if(_po.taking||performance.now()<((_po.landAt||[])[i]||0)) return; const c=poEl('po2-cards').querySelector(`.po2-c[data-i="${i}"]`); if(!c) return;
-  if(_po.st==='done'||c.classList.contains('flip')&&_po.mode==='fan'){ if(c.classList.contains('flip')) showFullCard((_packState.pulls[i]||{}).cid); return; }
+  if(_po.st==='done'||c.classList.contains('flip')&&_po.mode==='fan'){ if(c.classList.contains('flip')){ const p=_packState.pulls[i]||{}; showFullCard(p.cid,null,p.foil||'none'); } return; }
   if(_po.mode==='stack'){ if(i!==_po.si) return; poStackStep(); return; }
   poFlip(i);
 }
@@ -46747,7 +46757,7 @@ function poFlip(i,quiet){
 function poPop(c,big){ if(!poAnims()) return; const r=document.createElement('i'); r.className='po2-pop'; c.appendChild(r); const a=r.animate([{width:'10px',height:'10px',opacity:1},{width:(big?260:160)+'%',height:(big?190:120)+'%',opacity:0,borderRadius:'30%'}],{duration:big?900:600,easing:'cubic-bezier(.2,.7,.3,1)'}); a.onfinish=()=>r.remove(); if(big){ const f=poEl('po2-flash'); if(f){ f.style.setProperty('--fc',(RARITY_DEFS[_packState.pulls[+c.dataset.i].rarity]||{}).hex||'#fff'); } } }
 function poTake(i){
   const p=_packState.pulls[i]; if(!p) return; const c=DB[p.cid]||{}, rd=RARITY_DEFS[p.rarity]||RARITY_DEFS.common, url=getImg(p.cid), hs=poHolo(p);
-  const t=poEl('po2-take'); _po.taking=true; t.style.setProperty('--rc',rd.hex);
+  const t=poEl('po2-take'); _po.taking=true; _po.takeI=i; t.style.setProperty('--rc',rd.hex);
   const fin=p.foil&&p.foil!=='none'?`<span style="${_foilTagStyle(p.foil)}">✦ ${_foilName(p.foil)}</span>`:'';
   t.innerHTML=`<i class="rays"></i><div class="po2-tc" id="po2-tc"><div class="po2-cf${hs?' holo-card always-on holo-'+hs:''}" style="position:absolute;inset:0;--rh:${rd.hex}">${url?`<img src="${url}" alt="" draggable="false">`:''}${hs?_holoLayersHTML(hs):''}</div></div>
     <div class="po2-tt"><div class="rl">${rd.label}</div><div class="nm">${typeof escapeHtml==='function'?escapeHtml(c.name||''):c.name||''}</div><div class="pl">${p.isNew?'<span style="background:#4ade80;color:#052e16">NEW</span>':''}${fin}</div><div class="tap">TAP TO CONTINUE</div></div>`;
@@ -46781,8 +46791,8 @@ function poGrid(){
   const order={secret:0,mythic:1,legend:2,rare:3,uncommon:4,common:5};
   const sorted=pulls.map((p,i)=>({p,i})).sort((a,b)=>(order[a.p.rarity]??9)-(order[b.p.rarity]??9)||((a.p.foil!=='none'?0:1)-(b.p.foil!=='none'?0:1)));
   g.innerHTML=`<div class="po2-gstats">${poChips(pulls)}</div><div class="po2-gw">${sorted.map(({p},k)=>{ const rd=RARITY_DEFS[p.rarity]||RARITY_DEFS.common, url=getImg(p.cid), hs=poHolo(p);
-    return `<div class="po2-gc r-${p.rarity}" data-cid="${p.cid}" style="--rh:${rd.hex};--rc:${poIsBig(p)?rd.glow:'transparent'};animation-delay:${Math.min(k,80)*22}ms"><div class="${hs?'holo-card always-on holo-'+hs:''}" style="position:absolute;inset:0">${url?`<img src="${url}" alt="" loading="lazy" draggable="false">`:''}${hs?_holoLayersHTML(hs):''}</div>${p.isNew?'<span class="po2-mini po2-new">NEW</span>':''}${p.foil&&p.foil!=='none'?`<span class="po2-mini po2-fin" style="${_foilTagStyle(p.foil)}">${_foilShort(p.foil)}</span>`:''}</div>`; }).join('')}</div>`;
-  g.classList.add('on'); g.onclick=e=>{ const c=e.target.closest('.po2-gc'); if(c) showFullCard(c.dataset.cid); };
+    return `<div class="po2-gc r-${p.rarity}" data-cid="${p.cid}" data-foil="${p.foil||'none'}" style="--rh:${rd.hex};--rc:${poIsBig(p)?rd.glow:'transparent'};animation-delay:${Math.min(k,80)*22}ms"><div class="${hs?'holo-card always-on holo-'+hs:''}" style="position:absolute;inset:0">${url?`<img src="${url}" alt="" loading="lazy" draggable="false">`:''}${hs?_holoLayersHTML(hs):''}</div>${p.isNew?'<span class="po2-mini po2-new">NEW</span>':''}${p.foil&&p.foil!=='none'?`<span class="po2-mini po2-fin" style="${_foilTagStyle(p.foil)}">${_foilShort(p.foil)}</span>`:''}</div>`; }).join('')}</div>`;
+  g.classList.add('on'); g.onclick=e=>{ const c=e.target.closest('.po2-gc'); if(c) showFullCard(c.dataset.cid,null,c.dataset.foil||'none'); };
   const best=pulls.find(p=>p.rarity==='secret')||pulls.find(p=>p.rarity==='mythic'); if(best) poSfx('mystical',true); else poSfx('cardFlip');
   poBarDone(true);
 }
