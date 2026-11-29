@@ -10081,7 +10081,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.64 · Forge Unlimited · Pack Zoom</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.65 · Virora SSJ2 & SSB · Void Rift Shard · King Kong · Godzilla</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11183,8 +11183,33 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 //   build, date, cards: [{id, set, number, rarity, scan, newAbilities:[labels]}],
 //   abilities: [labels whose rules changed], screens: [what UI changed], data: [other].
 // ═══════════════════════════════════════════════════════════════════════
-const GAME_BUILD='10.60'; // rules version — must match the opponent's client (web or PC) for online play
+const GAME_BUILD='10.65'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.65', date:'2026-11-28',
+    cards:[
+      {id:'virora_ssj2_bse', set:'base_set', number:'129/150', rarity:'legend', scan:'Sets/BASE SET/129-150 (Virora SSJ2).png', newAbilities:['Scatter Rampage','Blinding Light'],
+       note:"Virora (SSJ2) · Purple · Legend · cost 8 · 7/8 · Royal, Saiyan · charLine 'virora', formTier 'ssj2', path 'saiyan', transformOnly (Virora (SSJ) virora_ssj1_bse.nextForms ['ssj2'] already pointed here). Main menu art: 'Main Menu Images/Virora SSJ2.jpg'."},
+      {id:'virora_ssb_bse', set:'base_set', number:'130/150', rarity:'mythic', scan:'Sets/BASE SET/130-150 (Virora SSB).png', newAbilities:['Azure Afterimage','Divine Mirror','Stellar Barrage'],
+       note:"Virora (SSB) · Purple · Mythic · cost 9 · 8/9 · Royal, Saiyan · charLine 'virora', formTier 'ssb', path 'god', transformOnly (Virora (SSG) virora_ssg_bse.nextForms ['ssb']). The old non-BSE virora_ssb ('SSB S3', charLine virora_og) is a different card. Main menu art: 'Main Menu Images/ssbvirora.jpg'."},
+      {id:'void_rift_shard_bse', set:'base_set', number:'095/150', rarity:'uncommon', scan:'Sets/BASE SET/095-150 (Void Rift Shard).png', newAbilities:['Rift-Bound Edge'],
+       note:"Void Rift Shard · Purple · Uncommon · Equipment · cost 3 · persistent. Main menu art: 'Main Menu Images/void rift shard.jpg'."},
+      {id:'king_kong_promo', set:'promo', number:'PROMO', rarity:'rare', scan:'Characters/Series/MonsterVerse/King Kong (Promo).png', newAbilities:['King of the Concrete Jungle','Skyscraper Smash'],
+       note:"King Kong · Red · Rare · cost 6 · 5/5 · Titan, Beast · race 'Titan Beast' · keywords ['breakthrough']. Main menu art: 'Main Menu Images/King Kong.jpg'."},
+      {id:'godzilla_2024_promo', set:'promo', number:'PROMO', rarity:'rare', scan:'Characters/Series/MonsterVerse/Godzilla 2024 (Promo).png', newAbilities:['Radiation Regrowth','Evolved Atomic Breath'],
+       note:"Godzilla (2024) · Red · Rare · cost 7 · 5/7 · Titan, Kaiju · race 'Titan Kaiju' · keywords ['regeneration'] (Radiation Regrowth → KEYWORD_PASSIVES). Main menu art: 'Main Menu Images/Godzilla 2024.jpg'."}],
+    abilities:[
+      "SCATTER RAMPAGE (Virora SSJ2, triggered): whenever she attacks, 1 damage to EACH OTHER opposing character — every opposing character except the defending one (all of them when she attacks a Location, a Herald or Life directly). At the declaration, not targeted; once per attack. triggerScatterRampage(afc, defUid) is called from triggerFireStance and from the no-defender paths (unblocked Life attack, team Life, AI team, Location, Herald).",
+      "BLINDING LIGHT (Virora SSJ2, activated 2⚡ once per turn): target opposing character becomes Confused (applyStatus confuse, normal duration) and gets −2 Attack until end of turn (fc._fury += the Attack actually taken, _furyL 'Blinding Light'; endTurnFx gives it back). No target → refunded.",
+      "AZURE AFTERIMAGE (Virora SSB, passive): the first time each turn she would be dealt damage (any source, combat included), prevent 2 of it — in dealDamage right after Spider-Sense, fc._azureTurn = _braceTurnKey(). Counts as prevention for Refraction Surge.",
+      "DIVINE MIRROR (Virora SSB, activated 3⚡ once per turn): pick a target opposing character, then one of its abilities (printed + gained, not instants, not Divine Mirror, not one she already has). She has it until the end of the turn: pushed to fc.gainedAbilities with sourceCid/sourceName and _mirror = G.turn (activated copies dispatch as the source card, like Exsanguinate); a keyword the ability names first (e.g. 'Breakthrough. …') is added to gainedKeywords and taken back. endTurnFx → divineMirrorEnd removes them. Skipping the ability choice refunds. CPU: aiDivineMirrorBest (an activated ability it can then use, scored with 3 less Energy, or Onslaught/Breakthrough/Pursuit when she can still attack).",
+      "STELLAR BARRAGE (Virora SSB, activated 2⚡ once per turn): 2 damage to a target opposing character, 4 if it's Confused (Thunderclap pattern). CPU uses Blinding Light first when both are available.",
+      "RIFT-BOUND EDGE (Void Rift Shard, Equipment): +1 Attack (EQUIP_GIVES [1,0]). Whenever the equipped character attacks a character, the defending character gets −2 Attack until end of turn (−2 per Shard; fc._fury, _furyL 'Rift-Bound Edge'); not while hexed. triggerRiftEdge from triggerFireStance.",
+      "KING OF THE CONCRETE JUNGLE (King Kong, passive): Breakthrough (keyword), and +2 Attack while damaged — currentHP below baseHP + hpBonus + passiveHp (recalcPassives).",
+      "EVOLVED ATOMIC BREATH (Godzilla 2024, activated 3⚡ every other turn — abilityUsed.evolved_atomic_breath_turn, checked before paying): 4 damage to a target opposing character or Location (one picker with both). CPU: aiSkyscraperPick(p, targets, 4, 4) — a kill first, then a Location, then the strongest character. RADIATION REGROWTH = the Regeneration keyword (heals 3 marked damage at the start of your turn).",
+      "SKYSCRAPER SMASH (King Kong, triggered on entry): 3 damage to a target opposing Location, or 2 damage to a target opposing character (one picker with both; the amount follows the target). CPU: aiSkyscraperPick (a kill first, then a Location, then the strongest character)."],
+    data:["GAME_BUILD '10.65' (new cards: web ↔ PC online needs both on 10.65). WEB_BUILD '10.65'.",
+      "Field-card fields: _azureTurn, _scatterKey, _mirrorKw; gainedAbilities entries may carry _mirror (turn number) = a Divine Mirror copy.",
+      "No printed quotes on any of the five (quote field left empty)."] },
   { build:'10.64', date:'2026-11-28',
     rules:["WEB_BUILD '10.64'. GAME_BUILD stays '10.60' (no rules change).",
       "COURT FORGE — NO PLAYSET LIMIT: forging no longer stops at 4 copies (Heralds 1); Battle Pass cards too (still: own one first). craftCheck drops both 'full' returns. A card you own a playset of still shows the '✓ PLAYSET' tag and is NOT counted as 'READY TO FORGE' (the Ready-to-forge filter/count = cards below a playset), but its FORGE button works. The panel line reads 'Playset ✓ · you own N' (below a playset: 'You own N of 4'). Rules text: 'Forge as many copies as you like.' Break extras is unchanged (everything over a playset your decks don't use).",
@@ -12399,6 +12424,8 @@ const DEFAULTS={
   red_hulk_promo: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Characters/Series/Marvel/Red%20Hulk%20(Promo).png',
   zalem_cursed_promo: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Characters/Series/RealmSplitters/Zalem%20The%20Cursed%20(Promo).png',
   necrid_promo: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Characters/Series/RealmSplitters/Necrid%20(Promo).png',
+  king_kong_promo: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Characters/Series/MonsterVerse/King%20Kong%20(Promo).png',
+  godzilla_2024_promo: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Characters/Series/MonsterVerse/Godzilla%202024%20(Promo).png',
   booni_christmas_promo: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Characters/Series/Virora/Booni%20Stole%20Christmas%20(Promo).png',
   virora_santa_promo: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Characters/Series/Virora/Virora%20Santa%20(Promo).png',
   elise_ssbe_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/133-150%20(Elise%20SSBE).png',
@@ -12413,6 +12440,9 @@ const DEFAULTS={
   twin_tornadoes_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/088-150%20(Twin%20Tornadoes).png',
   rebuild_sadala_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/083-150%20(Rebuild%20Sadala).png',
   void_toll_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/084-150%20(Void%20Toll).png',
+  void_rift_shard_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/095-150%20(Void%20Rift%20Shard).png',
+  virora_ssj2_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/129-150%20(Virora%20SSJ2).png',
+  virora_ssb_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/130-150%20(Virora%20SSB).png',
   vuruna_latte_bse: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/080-150%20(Vuruna's%20Cookies%20and%20Cream%20Blueberry%20Latte).png",
   sage_mode_virora_shop: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/SHOP%20CARDS/SHOP%20NOVEMBER%202026/SHOP%20(Sage%20Mode%20Virora%20Surface%20Technique).png',
   crimson_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/143-150%20(Crimson).png',
@@ -12607,6 +12637,13 @@ const DB={
   virora_ssj1_bse:{id:'virora_ssj1_bse',rarity:'rare',name:'Virora (SSJ)',color:'purple',charName:'Virora',charLine:'virora',formTier:'ssj1',subtypes:['Royal','Saiyan'],type:'char',race:'Royal Saiyan',cost:6,atk:5,hp:6,sym:'SSJ',transformOnly:true,setId:'base_set',cardNumber:'002/150',
     nextForms:['ssj2'],path:'saiyan',
     abilities:[{label:'Light Sphere',type:'activated',cost:0,text:"Flip a coin, if heads you may choose a character on the opponent's field to deal 4 damage."},{label:'Blinding Power',type:'passive',cost:0,text:'If Virora (SSJ) has taken damage during your last turn you may search your deck for an energy card. (Continuous)'}]},
+
+  // ── VIRORA (SSJ2) (BSE 129/150) — build 10.65. Purple Legend, Virora (SSJ) → SSJ2. Scatter Rampage: whenever she attacks,
+  //    1 damage to each other opposing character (triggerScatterRampage). Blinding Light: 2⚡ once/turn — target foe Confused
+  //    and −2 Attack until end of turn (_fury, given back in endTurnFx).
+  virora_ssj2_bse:{id:'virora_ssj2_bse',rarity:'legend',name:'Virora (SSJ2)',color:'purple',charName:'Virora',charLine:'virora',formTier:'ssj2',subtypes:['Royal','Saiyan'],type:'char',race:'Royal Saiyan',cost:8,atk:7,hp:8,sym:'SSJ2',transformOnly:true,setId:'base_set',cardNumber:'129/150',keywords:[],nextForms:[],path:'saiyan',
+    abilities:[{label:'Scatter Rampage',type:'triggered',cost:0,text:'Whenever this card attacks, deal 1 damage to each other opposing character.'},
+      {label:'Blinding Light',type:'activated',cost:2,limit:'once_per_turn',text:'Pay 2 Energy: Target opposing character becomes Confused and gets −2 Attack until end of turn. (Once per turn)'}]},
 
   // ── Billy (Base Set 004–005) — green; Base transforms into SSJ (Saiyan path) ──
   billy_base_bse:{id:'billy_base_bse',rarity:'common',name:'Billy',color:'yellow',charName:'Billy',charLine:'billy',formTier:'base',subtypes:['Saiyan'],type:'base_char',race:'Saiyan',cost:2,atk:3,hp:2,sym:'B',setId:'base_set',cardNumber:'004/150',
@@ -12908,6 +12945,16 @@ const DB={
   zalem_cursed_promo:{id:'zalem_cursed_promo',rarity:'rare',name:'Zalem (The Cursed)',color:'black',charName:'Zalem',subtypes:['Cursed','Wraith'],type:'char',race:'Cursed Wraith',cost:6,atk:4,hp:5,sym:'ZALEM',setId:'promo',cardNumber:'PROMO',keywords:['drain'],nextForms:[],
     abilities:[{label:'Blood Thorns',type:'passive',cost:0,text:'Drain (when this card deals combat damage, you gain that much Energy).'},
       {label:'Crown of Thorns',type:'triggered',cost:0,text:'When this card enters your field, target opposing character loses 2 Health and becomes Paralyzed.'}]},
+  // ── KING KONG (promo) — build 10.65. Red Rare. Breakthrough; +2 Attack while damaged (recalcPassives). Skyscraper Smash (entry):
+  //    3 damage to a target opposing Location, or 2 to a target opposing character.
+  king_kong_promo:{id:'king_kong_promo',rarity:'rare',name:'King Kong',color:'red',charName:'King Kong',subtypes:['Titan','Beast'],type:'char',race:'Titan Beast',cost:6,atk:5,hp:5,sym:'KONG',setId:'promo',cardNumber:'PROMO',keywords:['breakthrough'],nextForms:[],
+    abilities:[{label:'King of the Concrete Jungle',type:'passive',cost:0,keyword:'breakthrough',text:'Breakthrough. While this card is damaged, it gets +2 Attack.'},
+      {label:'Skyscraper Smash',type:'triggered',cost:0,text:'When this card enters your field, deal 3 damage to target opposing Location, or 2 damage to target opposing character.'}]},
+  // ── GODZILLA (2024) (promo) — build 10.65. Red Rare. Radiation Regrowth = Regeneration (keyword). Evolved Atomic Breath: 3⚡ every
+  //    other turn (abilityUsed.evolved_atomic_breath_turn) — 4 damage to a target opposing character or Location.
+  godzilla_2024_promo:{id:'godzilla_2024_promo',rarity:'rare',name:'Godzilla (2024)',color:'red',charName:'Godzilla',subtypes:['Titan','Kaiju'],type:'char',race:'Titan Kaiju',cost:7,atk:5,hp:7,sym:'GOJIRA',setId:'promo',cardNumber:'PROMO',keywords:['regeneration'],nextForms:[],
+    abilities:[{label:'Radiation Regrowth',type:'passive',cost:0,keyword:'regeneration',text:'Regeneration.'},
+      {label:'Evolved Atomic Breath',type:'activated',cost:3,limit:'every_other_turn',text:'Pay 3 Energy: Deal 4 damage to target opposing character or Location. (Every other turn)'}]},
   red_hulk_promo:{id:'red_hulk_promo',rarity:'legend',name:'Red Hulk',color:'red',charName:'Red Hulk',subtypes:['Gamma','Monster'],type:'char',race:'Gamma Monster',cost:8,atk:9,hp:7,sym:'RHULK',setId:'promo',cardNumber:'PROMO',keywords:[],nextForms:[],
     abilities:[{label:'Heat Absorption',type:'passive',cost:0,text:"This card can't be Burned. Whenever an opposing character is Burned, this card gets +1 Attack until end of turn."},
       {label:'Thermal Smash',type:'triggered',cost:0,text:'Whenever this card attacks, Burn the defending character.'},
@@ -13251,6 +13298,13 @@ const DB={
   virora_ssg_bse:{id:'virora_ssg_bse',rarity:'rare',color:'purple',name:'Virora (SSG)',charName:'Virora',charLine:'virora',formTier:'ssg',subtypes:['Royal','Saiyan'],type:'char',race:'Royal Saiyan',cost:6,atk:3,hp:9,sym:'SSG',transformOnly:true,setId:'base_set',cardNumber:'003/150',nextForms:['ssb'],path:'god',
     keywords:['onslaught'],
     abilities:[{label:'Godly Blitz',type:'passive',cost:0,text:"This card can attack twice each turn. Whenever Virora (SSG) deals combat damage to an opponent's character, you may draw 1 card."},{label:'Godly Evasion',type:'passive',cost:0,text:'Virora (SSG) cannot be targeted by opponent abilities or attacks unless they pay 2 Energy.'}]},
+  // ── VIRORA (SSB) (BSE 130/150) — build 10.65. Purple Mythic, Virora (SSG) → SSB. Azure Afterimage: the first damage each turn
+  //    is reduced by 2 (dealDamage, fc._azureTurn). Divine Mirror: 3⚡ once/turn — gains one ability of a target opposing character
+  //    until end of turn (gainedAbilities entry with _mirror; removed in endTurnFx). Stellar Barrage: 2⚡ once/turn — 2 damage, 4 if Confused.
+  virora_ssb_bse:{id:'virora_ssb_bse',rarity:'mythic',name:'Virora (SSB)',color:'purple',charName:'Virora',charLine:'virora',formTier:'ssb',subtypes:['Royal','Saiyan'],type:'char',race:'Royal Saiyan',cost:9,atk:8,hp:9,sym:'SSB',transformOnly:true,setId:'base_set',cardNumber:'130/150',keywords:[],nextForms:[],path:'god',
+    abilities:[{label:'Azure Afterimage',type:'passive',cost:0,text:'The first time each turn this card would be dealt damage, prevent 2 of that damage.'},
+      {label:'Divine Mirror',type:'activated',cost:3,limit:'once_per_turn',text:'Pay 3 Energy: This card gains one ability of target opposing character until end of turn. (Once per turn)'},
+      {label:'Stellar Barrage',type:'activated',cost:2,limit:'once_per_turn',text:'Pay 2 Energy: Deal 2 damage to target opposing character. If it is Confused, deal 4 instead. (Once per turn)'}]},
   virora_ssb:{id:'virora_ssb',rarity:'legend',name:'Virora (SSB S3)',color:'purple',charName:'Virora',charLine:'virora_og',formTier:'ssb',subtypes:['Saiyan','Celestial','God','SSB'],type:'char',race:'Celestial Saiyan God',cost:12,atk:13,hp:15,sym:'SSB',transformOnly:true,keywords:['pursuit'],nextForms:['ssbe'],
     abilities:[{label:'SSB Synergy',type:'passive',cost:0,text:'Any SSB char you control gives +4 ATK.'},{label:'Power Drain',type:'triggered',cost:0,text:'Opp char with higher ATK loses 2 HP/round.'},{label:'Form Swap',type:'activated',cost:0,limit:'every_2_turns',text:'Swap with any Virora form free.'}],transforms:['virora_ssbe'],path:'god'},
   virora_ssbe:{id:'virora_ssbe',rarity:'legend',color:'purple',name:'Virora (SSBE)',charName:'Virora',charLine:'virora_og',formTier:'ssbe',subtypes:['Saiyan','Celestial','God','SSB'],type:'char',race:'Celestial Saiyan God',cost:10,atk:13,hp:13,sym:'SSBE',transformOnly:true,nextForms:['ssbm'],
@@ -13327,6 +13381,10 @@ const DB={
     abilities:[{label:'Forbidden Power',type:'passive',cost:0,text:'The equipped character gets +3 Attack. At the start of each of your turns, it takes 1 damage.'},
       {label:'Pages of Sin',type:'activated',cost:0,limit:'once_per_turn',text:'Sacrifice one of your other characters: Poison an opponent character and draw 1 card. (Once per turn)'}],transforms:[]},
   // ── VOID SIPHON DEVICE — BSE equipment 103/150. PURPLE. Rare. Build 10.33. Energy Intake: startTurnFx → energyIntake().
+  // ── VOID RIFT SHARD (BSE 095/150) — build 10.65. Purple Uncommon Equipment. Rift-Bound Edge: +1 Attack (EQUIP_GIVES); whenever the
+  //    equipped character attacks, the defending character gets −2 Attack until end of turn (triggerRiftEdge, _fury).
+  void_rift_shard_bse:{id:'void_rift_shard_bse',rarity:'uncommon',color:'purple',name:'Void Rift Shard',charName:'Void Rift Shard',subtypes:['Equipment'],type:'equipment',persistent:true,race:'Equipment',cost:3,atk:0,hp:0,sym:'🔮',setId:'base_set',cardNumber:'095/150',nextForms:[],
+    abilities:[{label:'Rift-Bound Edge',type:'passive',cost:0,text:'Equipped character gets +1 Attack. Whenever it attacks, the defending character gets −2 Attack until end of turn.'}],transforms:[]},
   void_siphon_device_bse:{id:'void_siphon_device_bse',rarity:'rare',color:'purple',name:'Void Siphon Device',charName:'Void Siphon Device',subtypes:['Equipment'],type:'equipment',persistent:true,race:'Equipment',cost:5,atk:0,hp:0,sym:'🌀',setId:'base_set',cardNumber:'103/150',
     abilities:[{label:'Energy Intake',type:'passive',cost:0,text:'Every other turn, at the start of your turn, your opponent loses 2 Energy and you gain that much Energy.'}],transforms:[]},
   time_crystal_bse:{id:'time_crystal_bse',rarity:'rare',color:'green',name:'Time Crystal',charName:'Time Crystal',subtypes:['Relic','Equipment'],type:'equipment',persistent:true,race:'Relic',cost:5,atk:0,hp:0,sym:'⏳',setId:'base_set',cardNumber:'074/150',
@@ -14774,7 +14832,7 @@ function primalBreakerRoll(afc){
 // SEISMIC SENSE (Toph): her attacks ignore Guardian, Godly Evasion / Velocity Blitz tolls and dodge flips (Godly Reflexes, Godly Movement).
 function seismicSense(fc){ return !!(fc&&hasAbilityLabel(fc,'Seismic Sense')); }
 // EQUIPMENT REMOVAL (Metalbending): what one copy of an Equipment gave (attach bonuses in _applyEquipCore), so taking it off removes it.
-const EQUIP_GIVES={aquatic_hearth:[0,5],destroyers_gift:[5,12],crystal_73:[0,5],wca_overdrive_belt_promo:[2,3],void_crystal_bse:[2,2],the_dark_hold_bse:[3,0],potara_earrings_bse:[1,1],twin_soul_bands_test:[1,1],infinity_gauntlet_promo:[1,2],infinity_stones_promo:[2,2]};
+const EQUIP_GIVES={void_rift_shard_bse:[1,0],aquatic_hearth:[0,5],destroyers_gift:[5,12],crystal_73:[0,5],wca_overdrive_belt_promo:[2,3],void_crystal_bse:[2,2],the_dark_hold_bse:[3,0],potara_earrings_bse:[1,1],twin_soul_bands_test:[1,1],infinity_gauntlet_promo:[1,2],infinity_stones_promo:[2,2]};
 function removeEquipFrom(p, fc, eqId, why){
   const i=(fc.attachments||[]).indexOf(eqId); if(i<0) return false;
   let g=EQUIP_GIVES[eqId];
@@ -14992,6 +15050,60 @@ function triggerOlympianBlood(sourceFc, sourceP, dmg){
 // Prompt the controller to pick 1 ability from a destroyed character and grant it
 // permanently (until the gainer leaves play) to `fc` — Lady Loki Vampire's
 // Exsanguinate. Enforces "only 1 ability gained per source character".
+// DIVINE MIRROR (Virora SSB, build 10.65): what she can copy from a character — its printed abilities and any it has gained
+// (not other Divine Mirror copies), never Divine Mirror itself or an ability she already has.
+function divineMirrorOptions(fc, tf){
+  if(!fc||!tf) return [];
+  const all=((DB[tf.cid]&&DB[tf.cid].abilities)||[]).concat((Array.isArray(tf.gainedAbilities)?tf.gainedAbilities:[]).filter(a=>a&&a._mirror==null));
+  const seen=new Set();
+  return all.filter(a=>a&&a.label&&a.type!=='instant'&&a.label!=='Divine Mirror'&&!hasAbilityLabel(fc,a.label)&&!seen.has(a.label)&&seen.add(a.label));
+}
+function divineMirrorGrant(fc, tf, abl){
+  if(!fc||!tf||!abl) return;
+  if(!Array.isArray(fc.gainedAbilities)) fc.gainedAbilities=[];
+  const g=Object.assign({},abl,{sourceCid:abl.sourceCid||tf.cid,sourceName:abl.sourceName||DB[tf.cid]?.name,_mirror:G.turn});
+  fc.gainedAbilities.push(g);
+  const kw=abl.keyword||KEYWORD_PASSIVES[abl.label]||Object.keys(KEYWORDS).find(k=>new RegExp('^\\s*'+KEYWORDS[k].label+'\\b','i').test(abl.text||''));
+  if(kw&&!hasKW(fc,kw)){ if(!Array.isArray(fc.gainedKeywords)) fc.gainedKeywords=[]; fc.gainedKeywords.push(kw); fc._mirrorKw=(fc._mirrorKw||[]).concat(kw); }
+  const _fx=(typeof fxPush==='function')?fxPush(fc.cid,'Divine Mirror',fc.uid):null;
+  try{ log(`🪞 Divine Mirror: ${DB[fc.cid]?.name} gains ${abl.label} (from ${DB[tf.cid]?.name}) until the end of the turn.`,'gain'); }
+  finally{ if(typeof fxPop==='function') fxPop(_fx); }
+  if(typeof recalcPassives==='function') recalcPassives(); renderAll();
+}
+function divineMirrorEnd(f){
+  if(!f||!Array.isArray(f.gainedAbilities)||!f.gainedAbilities.some(a=>a&&a._mirror!=null)) return;
+  const lost=f.gainedAbilities.filter(a=>a&&a._mirror!=null).map(a=>a.label);
+  f.gainedAbilities=f.gainedAbilities.filter(a=>!(a&&a._mirror!=null));
+  if(Array.isArray(f._mirrorKw)&&Array.isArray(f.gainedKeywords)) f._mirrorKw.forEach(k=>{ const i=f.gainedKeywords.indexOf(k); if(i>-1) f.gainedKeywords.splice(i,1); });
+  f._mirrorKw=null;
+  log(`🪞 Divine Mirror ends: ${DB[f.cid]?.name} loses ${lost.join(', ')}.`,'info');
+  if(typeof recalcPassives==='function') recalcPassives();
+}
+// CPU: the best ability to copy — an activated one it can then use (scored as if she had it, with 3 less Energy), or a
+// keyword passive that helps right now. → {t, abl, s} | null
+function aiDivineMirrorBest(p, fc, targets){
+  const pl=G.players[p]; if(!pl) return null; let best=null;
+  const ready=!fc.tapped&&!(fc.attacksThisTurn>0)&&(fc.turnPlayed<G.turn||hasKW(fc,'burst_speed'));
+  (targets||[]).forEach(t=>{ if(hasDrunkenStance(t)||spaceShielded(t)||(hasAbilityToll(t)&&!canPayEvasionToll(p,t))) return;
+    divineMirrorOptions(fc,t).forEach(a=>{ let sc=-1;
+      if(a.type==='activated'){ if(!(a.cost>0)&&ready&&!DB[fc.cid]?.noTapOnAbility) return;   // a free ability would tap her — not while she can still attack
+        const e0=pl.energy; pl.energy=Math.max(0,e0-3); try{ sc=aiScoreAbility(p,fc,Object.assign({},a,{sourceCid:t.cid}),'mirror'); }catch(e){ sc=-1; } finally{ pl.energy=e0; } sc-=6; }
+      else { const kw=KEYWORD_PASSIVES[a.label]||Object.keys(KEYWORDS).find(k=>new RegExp('^\\s*'+KEYWORDS[k].label+'\\b','i').test(a.text||''));
+        if(kw&&ready&&['onslaught','breakthrough','pursuit'].includes(kw)&&!hasKW(fc,kw)) sc=14; }
+      if(sc>12&&(!best||sc>best.s)) best={t,abl:a,s:sc}; }); });
+  return best;
+}
+// CPU: Skyscraper Smash / Evolved Atomic Breath target — a kill first (character at ≤ its damage, Location at ≤ its damage),
+// then a Location, then the strongest character. nLoc / nChar = the damage each kind takes (default 3 / 2).
+function aiAtomicTargets(p){ const o=[]; ((typeof _fusionOpps==='function')?_fusionOpps(p):[p===1?2:1]).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ const d=DB[f.cid]; if(isChar(d)||isLoc(d)) o.push({fc:f,p:op,loc:isLoc(d)}); })); return o; }
+function aiSkyscraperPick(p, list, nLoc, nChar){
+  const pl=G.players[p]; let best=null, bs=-1e9; nLoc=nLoc||3; nChar=nChar||2;
+  (list||[]).forEach(x=>{ const f=x.fc; if(!x.loc&&(hasDrunkenStance(f)||spaceShielded(f)||(hasAbilityToll(f)&&!canPayEvasionToll(p,f)))) return;
+    const n=x.loc?nLoc:nChar, hp=f.currentHP||0, kill=hp<=Math.max(0,n-(x.loc?0:(f.nullify||0)));
+    const s=x.loc?(kill?18+(DB[f.cid]?.cost||0)*2:6+(DB[f.cid]?.cost||0)):(kill?20+aiFcValue(f):4+effPower(f)/2);
+    if(s>bs){ bs=s; best=x; } });
+  return best||(list||[])[0]||null;
+}
 function grantStolenAbility(ownerP, fc, victimCid){
   const vc=DB[victimCid]; if(!vc||!Array.isArray(vc.abilities)||!vc.abilities.length)return;
   if(!Array.isArray(fc.gainedAbilities))fc.gainedAbilities=[];
@@ -15260,6 +15372,9 @@ function fxEffectsOf(fc){
   if(fc._beer>0) cond('🍺','Liquid Courage','+'+fc._beer+' Attack until the end of this turn.',null);
   if(fc._riseImp>0) cond('🕷','Rise of the Imperfect','+'+fc._riseImp+' Attack until the end of this turn, and it can attack twice.',null);
   if(hasAbilityLabel(fc,'Spider-Sense')) cond('🕷','Spider-Sense',fc._spiderTurn===_braceTurnKey()?'Used this turn — ready again next turn.':'Ready: the first damage it takes this turn is reduced by 2.',null);
+  if(hasAbilityLabel(fc,'Azure Afterimage')) cond('💠','Azure Afterimage',fc._azureTurn===_braceTurnKey()?'Used this turn — ready again next turn.':'Ready: the first damage it takes this turn is reduced by 2.',null);   // build 10.65
+  if(Array.isArray(fc.gainedAbilities)&&fc.gainedAbilities.some(a=>a&&a._mirror!=null)) cond('🪞','Divine Mirror','Has '+fc.gainedAbilities.filter(a=>a&&a._mirror!=null).map(a=>a.label+' (from '+(a.sourceName||'?')+')').join(', ')+' until the end of this turn.',null);
+  if(hasAbilityLabel(fc,'King of the Concrete Jungle')&&(fc.currentHP||0)<((fc.baseHP||0)+(fc.hpBonus||0)+(fc.passiveHp||0))) cond('🦍','King of the Concrete Jungle','Damaged: +2 Attack.',null);
   if(fc._prismShield>0) cond(fc._prismLbl==='Storm Aegis'?'⛈':'💠',fc._prismLbl||'Prism Barrier','Prevents '+fc._prismShield+' of the next damage it would be dealt (ends at the start of its owner\'s next turn).',null);
   if(Array.isArray(fc.attachments)&&fc.attachments.includes('void_siphon_device_bse')) cond('🌀','Void Siphon Device',((fc._siphonT||0)%2===1)?"Energy Intake is recharging — it drains again at the start of its controller's turn after next.":"Energy Intake: at the start of its controller's next turn, the opponent loses 2 Energy and its controller gains that much.",{cid:'void_siphon_device_bse',uid:null});
   if(Array.isArray(fc.attachments)&&fc.attachments.includes('the_dark_hold_bse')) cond('📕','The Dark Hold','Takes 1 damage at the start of each of your turns'+(fc._sinTurn===(G&&G.turn)?' · Pages of Sin used this turn':'')+'.',null);
@@ -15322,6 +15437,8 @@ function recalcPassives(){
       if(fc!==pl.herald&&pl.herald&&pl.herald.cid==='oak_ripper_hoc'&&!pl.herald.broken&&harvestOn(p)) add(1,0,'oak_ripper_hoc','King of the Harvest',pl.herald.uid);   // build 10.29
       if(abils.some(a=>a.label==='Weight of the Court')){ const _n=(pl.discard||[]).filter(id=>DB[id]&&isChar(DB[id])&&!DB[id].isToken&&DB[id].type!=='herald').length; const _b=Math.min(4,Math.floor(_n/3)); if(_b) add(_b,0,fc.cid,'Weight of the Court',fc.uid); }
 
+      // KING OF THE CONCRETE JUNGLE (King Kong promo, build 10.65): +2 ATK while it's damaged (below its full Health). Breakthrough is its keyword.
+      if(abils.some(a=>a.label==='King of the Concrete Jungle')&&fc!==pl.herald&&(fc.currentHP||0)<((fc.baseHP||0)+(fc.hpBonus||0)+(fc.passiveHp||0))) add(2,0,fc.cid,'King of the Concrete Jungle',fc.uid);
       // STRENGTH IS JUSTICE (Jiren promo, build 10.21): +3 ATK / +3 HP ("Defense" = Health) while he is the only character
       // on YOUR field (Heralds aren't on the field; tokens are characters; Locations / Equipment aren't).
       if(abils.some(a=>a.label==='Strength Is Justice')&&fc!==pl.herald&&pl.field.filter(f=>DB[f.cid]&&isChar(DB[f.cid])).length===1) add(3,3,fc.cid,'Strength Is Justice',fc.uid);
@@ -16316,7 +16433,7 @@ function refractionSurge(r){
 }
 function refractRisk(t){ // CPU: counter damage an attacker should expect from hitting t
   const q=_fcOwner(t); if(q==null) return 0; const n=(G.players[q].field||[]).filter(f=>isChar(DB[f.cid])&&hasAbilityLabel(f,'Refraction Surge')).length; if(!n) return 0;
-  const red=(t._prismShield>0)||(t.nullify>0)||['Inferno Ward','Diamond Calm',"Titan's Armor"].some(l=>hasAbilityLabel(t,l))||(hasAbilityLabel(t,'Spider-Sense')&&t._spiderTurn!==_braceTurnKey());
+  const red=(t._prismShield>0)||(t.nullify>0)||['Inferno Ward','Diamond Calm',"Titan's Armor"].some(l=>hasAbilityLabel(t,l))||(hasAbilityLabel(t,'Spider-Sense')&&t._spiderTurn!==_braceTurnKey())||(hasAbilityLabel(t,'Azure Afterimage')&&t._azureTurn!==_braceTurnKey());
   return red?2*n:0;
 }
 function tickPrismBarrier(p){
@@ -16338,6 +16455,8 @@ function dealDamage(tp,tuid,amt){
   if(isChar(c)&&fc._prismShield>0&&dmg>0&&!G._pierceHit) dmg=prismBarrierAbsorb(fc,dmg); // 💠 Prism Barrier (Crystal SSJ): prevents up to 3 of the next damage, then it's gone
   if(isChar(c)&&dmg>0&&!G._pierceHit&&hasAbilityLabel(fc,'Spider-Sense')&&fc._spiderTurn!==_braceTurnKey()){ // 🕷 Spider-Man (Imperfects): first damage each turn −2
     fc._spiderTurn=_braceTurnKey(); const _r=Math.min(2,dmg); dmg-=_r; log(`🕷 Spider-Sense: ${c.name} reduces the damage by ${_r} (takes ${dmg}).`,'gain'); }
+  if(isChar(c)&&dmg>0&&!G._pierceHit&&hasAbilityLabel(fc,'Azure Afterimage')&&fc._azureTurn!==_braceTurnKey()){ // 💠 Virora (SSB): the first damage each turn −2 (build 10.65)
+    fc._azureTurn=_braceTurnKey(); const _r=Math.min(2,dmg); dmg-=_r; log(`💠 Azure Afterimage: ${c.name} prevents ${_r} of the damage (takes ${dmg}).`,'gain'); }
   // Track marked damage silently for future parry/defense mechanics
   if(isChar(c))fc.markedDamage=(fc.markedDamage||0)+dmg;
   // Omega Judgment: attacker loses 3 ATK when hitting Darkseid herald,
@@ -17938,6 +18057,7 @@ function resolveCharVsHerald(ap, auid, dp){
   if(!canCharacterAttack(ap,afc)){ log("That character can't attack right now.",'dmg'); return false; }
   if(typeof fxStrikeAt==='function') fxStrikeAt(afc.uid,{herald:dp},afc.cid);
   afc.attacksThisTurn=(afc.attacksThisTurn||0)+1; triggerFlameSpiral(afc); if(afc._rampKO){ renderAll(); return true; }
+  triggerScatterRampage(afc, null); // ✨ Virora (SSJ2)
   if(hasAbilityLabel(afc,'Bloodline Rise')){ afc.hpBonus=(afc.hpBonus||0)+2; afc.currentHP=(afc.currentHP||0)+2; log(`Bloodline Rise: ${DB[afc.cid]?.name} gains +2 Health (now ${afc.currentHP}).`,'gain'); }
   const dmg=effPower(afc)+primalBreakerRoll(afc).bonus; const retaliate=Math.floor((h.currentATK||0)*HERALD_RULES.charRetaliation); // 🎲 Tynie
   log(`⚔ ${DB[afc.cid].name}(${dmg}) → ${DB[h.cid].name} [Herald] (${h.currentHP}HP)`,'info');
@@ -18240,6 +18360,7 @@ function resolveLifeAttack(attackerPlayer, afc, blocker){
   if(afc&&typeof fxStrikeAt==='function') fxStrikeAt(afc.uid, blocker?blocker.uid:{herald:defenderPlayer}, afc.cid);
   const power=effPower(afc);
   if(!blocker){
+    triggerScatterRampage(afc, null); // ✨ Virora (SSJ2)
     if(typeof damageLifeForce==='function') damageLifeForce(defenderPlayer, power, 'direct attack');
     renderAll(); return;
   }
@@ -18344,7 +18465,7 @@ function declareTeamLifeAttack(attackerPlayer, attackerUid){
 }
 function resolveTeamLifeAttack(attackerPlayer, afc, blocker, enemyTeam){
   const power=effPower(afc);
-  if(!blocker){ damageTeamLife(enemyTeam, power, 'direct attack'); renderAll(); return; }
+  if(!blocker){ triggerScatterRampage(afc, null); damageTeamLife(enemyTeam, power, 'direct attack'); renderAll(); return; }
   const owner=ownerOfCard(blocker.uid);
   triggerFireStance(afc, blocker); // 🔥 Fire Stance burns the blocker
   // SKINLESS THRASH (The DeerHaunter): the blocker gets -1/-1 the moment it blocks.
@@ -18489,7 +18610,7 @@ function showCaptainBlockPrompt(aiPlayer, afc, humanTeam){
 function resolveAITeamAttack(aiPlayer, afc, blocker, humanTeam){
   const power=effPower(afc);
   if(typeof fxStrikeAt==='function') fxStrikeAt(afc.uid, blocker?blocker.uid:{herald:(teamPlayers(humanTeam)||[])[0]||1}, afc.cid);
-  if(!blocker){ damageTeamLife(humanTeam, power, 'direct attack'); renderAll(); return; }
+  if(!blocker){ triggerScatterRampage(afc, null); damageTeamLife(humanTeam, power, 'direct attack'); renderAll(); return; }
   triggerFireStance(afc, blocker); // 🔥 Fire Stance burns the blocker
   // SKINLESS THRASH (The DeerHaunter): the blocker gets -1/-1 the moment it blocks.
   if(hasAbilityLabel(afc,'Skinless Thrash')){
@@ -18691,6 +18812,7 @@ function resolveLocationAttack(ap,auid,dp,duid){
   if(!canCharacterAttack(ap,afc)){ log(`${DB[afc.cid]?.name} can't attack again this turn.`,'dmg'); return; }
   // Attacking a Location uses the character's attack for the turn (Onslaught: one of its two).
   afc.attacksThisTurn=(afc.attacksThisTurn||0)+1; triggerFlameSpiral(afc); if(afc._rampKO){ renderAll(); return; }
+  triggerScatterRampage(afc, null); // ✨ Virora (SSJ2)
   if(hasAbilityLabel(afc,'Bloodline Rise')){ afc.hpBonus=(afc.hpBonus||0)+2; afc.currentHP=(afc.currentHP||0)+2; log(`Bloodline Rise: ${DB[afc.cid]?.name} gains +2 Health (now ${afc.currentHP}).`,'gain'); }
   log(`⚔ ${DB[afc.cid].name}(${afc.currentATK}) → ${DB[dfc.cid].name}(Toughness:${dfc.currentHP})`,'info');
   dealDamage(dp,dfc.uid,afc.currentATK);
@@ -19643,6 +19765,22 @@ function onEntry(p,fc){
         else log(`🎅 Sack Snatch: ${pname(_opp)} has no Energy to take.`,'info'); }
       finally{ if(typeof fxPop==='function') fxPop(_fx); } }
   }
+  // ── KING KONG: Skyscraper Smash (build 10.65) — on entry: 3 damage to a target opposing Location, or 2 to a target opposing character.
+  if(hasAbilityLabel(fc,'Skyscraper Smash')){
+    const _p=p, _src=fc;
+    const tg=()=>{ const o=[]; hocEnemies(_p).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ const d=DB[f.cid]; if(isLoc(d)||isChar(d)) o.push({fc:f,p:op,loc:isLoc(d)}); })); return o; };
+    const list=tg();
+    if(!list.length) log('🏙 Skyscraper Smash: no opposing Location or character.','info');
+    else {
+      const hit=(uid)=>{ const t=tg().find(x=>x.fc.uid===uid); if(!t) return; const n=t.loc?3:2;
+        log(`🏙 Skyscraper Smash: ${DB[_src.cid]?.name} hurls a skyscraper — ${DB[t.fc.cid].name} takes ${n}!`,'dmg');
+        const _fx=(typeof fxPush==='function')?fxPush(_src.cid,'Skyscraper Smash',_src.uid):null;
+        try{ dealDamage(t.p,uid,n); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+        if(typeof recalcPassives==='function') recalcPassives(); renderAll(); if(typeof checkWin==='function') checkWin(); };
+      if(seqIsLocalHuman(_p)&&!G._aiAuto) openEnemyTargetPicker(list.map(x=>x.fc),hit,{sourcePlayer:_p,title:'🏙 Skyscraper Smash',desc:'Choose an opposing Location (3 damage) or an opposing character (2 damage).'});
+      else { const best=aiSkyscraperPick(_p,list); if(best) openEnemyTargetPicker([best.fc],hit,{sourcePlayer:_p,title:'Skyscraper Smash'}); }
+    }
+  }
   // ── SAIYAN MAGE: Nebula Snare (build 10.51) — on entry, flip a coin; heads: target opposing character becomes Confused.
   if(hasAbilityLabel(fc,'Nebula Snare')){
     const _p=p, _src=fc;
@@ -19978,6 +20116,7 @@ function _applyEquipCore(fc,eq){
   if(eq.id==='the_dark_hold_bse'){fc.currentATK+=3;fc.atkBonus+=3;log('Forbidden Power: +3 Attack.','gain');}
   if(eq.id==='reapers_scythe_hoc'){fc.currentATK+=2;fc.atkBonus+=2;log('Harvest Blade: +2 Attack.','gain');}
   if(eq.id==='potara_earrings_bse'){fc.currentATK+=1;fc.atkBonus+=1;fc.currentHP+=1;fc.hpBonus+=1;log('Twin Bands: +1/+1.','gain');}
+  if(eq.id==='void_rift_shard_bse'){fc.currentATK+=1;fc.atkBonus+=1;log('Rift-Bound Edge: +1 Attack.','gain');}   // build 10.65
   if(eq.id==='twin_soul_bands_test'){fc.currentATK+=1;fc.atkBonus+=1;fc.currentHP+=1;fc.hpBonus+=1;log('Soul Link: +1/+1.','gain');}
   if(eq.id===INF_G){fc.currentATK+=1;fc.atkBonus+=1;fc.currentHP+=2;fc.hpBonus+=2;log('Gauntlet: +1/+2.','gain');}
   if(eq.id===INF_S){fc.currentATK+=2;fc.atkBonus+=2;fc.currentHP+=2;fc.hpBonus+=2;log('Six Stones: +2/+2.','gain');}
@@ -21163,6 +21302,26 @@ function _activateAbilityCore(fc,abl){
       else { const t=aiSnowGlobePick(rest); second(t&&t.uid); } };
     if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(foes(),first,{sourcePlayer:ap,title:'🔮 Snow Globe Keepsake',desc:'Choose an opposing character to Confuse — then you can pick a second one.'});
     else { const pool=foes().filter(f=>ok2(f)&&(!hasAbilityToll(f)||pl.energy>=2)); const t=aiSnowGlobePick(pool); openEnemyTargetPicker([t||foes()[0]],first,{sourcePlayer:ap,title:'Snow Globe Keepsake'}); }
+    return;
+  }
+  // ── GODZILLA (2024): Evolved Atomic Breath (build 10.65) — 3⚡ every other turn: 4 damage to a target opposing character or Location.
+  if(abl.label==='Evolved Atomic Breath'){
+    const last=fc.abilityUsed&&fc.abilityUsed.evolved_atomic_breath_turn;
+    if(last!=null&&(G.turn-last)<2){ log(`Evolved Atomic Breath: wait ${2-(G.turn-last)} more turn(s).`,'dmg'); return; }
+    const ap=G.activePlayer, pl=G.players[ap]; const tg=aiAtomicTargets(ap);
+    if(!tg.length){ log('Evolved Atomic Breath: no opposing character or Location.','dmg'); return; }
+    if(pl.energy<3){ log('Not enough energy (need 3⚡).','dmg'); return; }
+    if(!spendEnergyAbility(ap,3,DB[fc.cid]?.color||'red')) return;
+    if(!fc.abilityUsed) fc.abilityUsed={}; fc.abilityUsed.evolved_atomic_breath_turn=G.turn; pl.usedAbilityThisTurn=true;
+    if(isMe(ap) && typeof bumpStat==='function') bumpStat('abilities_used',1);
+    closeAllModals();
+    const hit=(uid)=>{ const t=tg.find(x=>x.fc.uid===uid); if(!t||!(G.players[t.p].field||[]).some(f=>f.uid===uid)){ renderAll(); return; }
+      log(`☢️ Evolved Atomic Breath: ${DB[t.fc.cid].name} takes 4 damage!`,'dmg');
+      const _fx=(typeof fxPush==='function')?fxPush(fc.cid,'Evolved Atomic Breath',fc.uid):null;
+      try{ dealDamage(t.p,uid,4); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+      if(typeof recalcPassives==='function') recalcPassives(); renderAll(); if(typeof checkWin==='function') checkWin(); };
+    if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(tg.map(x=>x.fc),hit,{sourcePlayer:ap,title:'☢️ Evolved Atomic Breath',desc:'Choose an opposing character or Location: 4 damage.'});
+    else { const best=aiSkyscraperPick(ap,tg,4,4); openEnemyTargetPicker([(best||tg[0]).fc],hit,{sourcePlayer:ap,title:'Evolved Atomic Breath'}); }
     return;
   }
   if(abl.label==="Heir's Flare"){
@@ -22693,6 +22852,60 @@ function runAbilityEffect(fc, abl, pl){
       const best=P2.slice().sort((a,b)=>(kill(b)-kill(a))||(amtOf(b.fc)-amtOf(a.fc))||(aiFcValue(b.fc)-aiFcValue(a.fc)))[0];
       openEnemyTargetPicker([best.fc],hit,{sourcePlayer:ap,title:'Thunderclap'});
     }
+    return;
+  }
+  // ── VIRORA (SSJ2): Blinding Light (build 10.65) — target opposing character becomes Confused and gets −2 Attack until end of turn.
+  if(label==='Blinding Light'){
+    const ap=G.activePlayer; const enemies=[];
+    _fusionOpps(ap).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ if(isChar(DB[f.cid])) enemies.push({p:op,fc:f}); }));
+    if(!enemies.length){ if(_abilityUndo) _abilityUndo(); log('Blinding Light: no opposing characters — not used.','dmg'); renderAll(); return; }
+    const hit=(uid)=>{ const t=enemies.find(x=>x.fc.uid===uid); const tf=t&&G.players[t.p].field.find(f=>f.uid===uid); if(!tf){ renderAll(); return; }
+      const _fx=(typeof fxPush==='function')?fxPush(fc.cid,'Blinding Light',fc.uid):null;
+      try{ const conf=applyStatus(tf,'confuse',(STATUS_META.confuse&&STATUS_META.confuse.dur)||3); if(conf&&typeof showStatusFx==='function') try{ showStatusFx(uid,'confuse'); }catch(e){}
+        const cut=Math.min(2,Math.max(0,tf.currentATK||0)); tf.currentATK=(tf.currentATK||0)-cut; tf.atkBonus=(tf.atkBonus||0)-cut; tf._fury=(tf._fury||0)+cut; tf._furyL='Blinding Light';
+        log(`☀️ Blinding Light: ${DB[tf.cid].name} ${conf?'is Confused and ':''}gets −2 Attack until the end of the turn.`,'dmg'); }
+      finally{ if(typeof fxPop==='function') fxPop(_fx); }
+      if(typeof recalcPassives==='function') recalcPassives(); renderAll(); };
+    if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(enemies.map(x=>x.fc),hit,{sourcePlayer:ap,title:'☀️ Blinding Light',desc:'Choose an opposing character: it becomes Confused and gets −2 Attack until end of turn.'});
+    else { const pool=enemies.filter(x=>!hasDrunkenStance(x.fc)&&!spaceShielded(x.fc)&&(!hasAbilityToll(x.fc)||canPayEvasionToll(ap,x.fc))); const P2=pool.length?pool:enemies;
+      const best=P2.slice().sort((a,b)=>((statusActive(a.fc,'confuse')?1:0)-(statusActive(b.fc,'confuse')?1:0))||(effPower(b.fc)-effPower(a.fc)))[0];
+      openEnemyTargetPicker([best.fc],hit,{sourcePlayer:ap,title:'Blinding Light'}); }
+    return;
+  }
+  // ── VIRORA (SSB): Stellar Barrage (build 10.65) — 2 damage to a target opposing character, 4 if it's Confused.
+  if(label==='Stellar Barrage'){
+    const ap=G.activePlayer; const enemies=[];
+    _fusionOpps(ap).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ if(isChar(DB[f.cid])) enemies.push({p:op,fc:f}); }));
+    if(!enemies.length){ if(_abilityUndo) _abilityUndo(); log('Stellar Barrage: no opposing characters — not used.','dmg'); renderAll(); return; }
+    const amtOf=(f)=>statusActive(f,'confuse')?4:2;
+    const hit=(uid)=>{ const t=enemies.find(x=>x.fc.uid===uid); const tf=t&&G.players[t.p].field.find(f=>f.uid===uid); if(!tf){ renderAll(); return; }
+      const n=amtOf(tf); log(`🌠 Stellar Barrage: ${DB[tf.cid].name} takes ${n} damage${n>2?' (Confused)':''}!`,'dmg');
+      const _fx=(typeof fxPush==='function')?fxPush(fc.cid,'Stellar Barrage',fc.uid):null;
+      try{ dealDamage(t.p,uid,n); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+      if(typeof recalcPassives==='function') recalcPassives(); renderAll(); if(typeof checkWin==='function') checkWin(); };
+    if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(enemies.map(x=>x.fc),hit,{sourcePlayer:ap,title:'🌠 Stellar Barrage',desc:"Choose an opposing character: 2 damage, or 4 if it's Confused."});
+    else { const kill=(x)=>(x.fc.currentHP||0)<=Math.max(0,amtOf(x.fc)-(x.fc.nullify||0))?1:0;
+      const pool=enemies.filter(x=>!hasDrunkenStance(x.fc)&&!spaceShielded(x.fc)&&(!hasAbilityToll(x.fc)||canPayEvasionToll(ap,x.fc))); const P2=pool.length?pool:enemies;
+      const best=P2.slice().sort((a,b)=>(kill(b)-kill(a))||(amtOf(b.fc)-amtOf(a.fc))||(aiFcValue(b.fc)-aiFcValue(a.fc)))[0];
+      openEnemyTargetPicker([best.fc],hit,{sourcePlayer:ap,title:'Stellar Barrage'}); }
+    return;
+  }
+  // ── VIRORA (SSB): Divine Mirror (build 10.65) — she gains one ability of a target opposing character until end of turn
+  //    (divineMirrorGrant: a gainedAbilities entry with _mirror, dropped in endTurnFx). Skipping the choice refunds.
+  if(label==='Divine Mirror'){
+    const ap=G.activePlayer; const enemies=[];
+    _fusionOpps(ap).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ if(isChar(DB[f.cid])&&divineMirrorOptions(fc,f).length) enemies.push({p:op,fc:f}); }));
+    if(!enemies.length){ if(_abilityUndo) _abilityUndo(); log('Divine Mirror: no opposing character has an ability to copy — not used.','dmg'); renderAll(); return; }
+    const _undo=_abilityUndo;
+    const pick=(uid)=>{ const t=enemies.find(x=>x.fc.uid===uid); const tf=t&&G.players[t.p].field.find(f=>f.uid===uid); if(!tf){ renderAll(); return; }
+      const opts=divineMirrorOptions(fc,tf); if(!opts.length){ if(_undo) _undo(); renderAll(); return; }
+      if(seqIsLocalHuman(ap)&&!G._aiAuto&&opts.length>1)
+        seqChoose('🪞 Divine Mirror',`Choose one of ${DB[tf.cid].name}'s abilities. ${DB[fc.cid].name} has it until the end of the turn.`,
+          opts.map((a,i)=>({label:a.label,sub:(a.type||'')+(a.cost?' · '+a.cost+'⚡':'')+' · '+(a.text||''),val:i})),
+          (i)=>divineMirrorGrant(fc,tf,opts[i]), ()=>{ if(_undo) _undo(); renderAll(); });
+      else { const b=(seqIsLocalHuman(ap)&&!G._aiAuto)?null:aiDivineMirrorBest(ap,fc,[tf]); divineMirrorGrant(fc,tf,(b&&b.abl)||opts[0]); } };
+    if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(enemies.map(x=>x.fc),pick,{sourcePlayer:ap,title:'🪞 Divine Mirror',desc:'Choose an opposing character — then pick one of its abilities. Virora has it until the end of the turn.'});
+    else { const b=aiDivineMirrorBest(ap,fc,enemies.map(x=>x.fc)); openEnemyTargetPicker([(b&&b.t)||enemies[0].fc],pick,{sourcePlayer:ap,title:'Divine Mirror'}); }
     return;
   }
   // ── STORM (Herald): Maelstrom — 5⚡ once per game: Paralyze EACH opposing character (not targeted). None → refunded.
@@ -24323,6 +24536,7 @@ function endTurnFx(p){
     if(f.surfacerHpDebuff){ f.hpBonus=(f.hpBonus||0)+f.surfacerHpDebuff; f.currentHP=(f.currentHP||0)+f.surfacerHpDebuff; f.surfacerHpDebuff=0; }
     if(f.krhAtk||f.krhHp){ f.currentATK=Math.max(0,(f.currentATK||0)-(f.krhAtk||0)); f.atkBonus=(f.atkBonus||0)-(f.krhAtk||0); f.hpBonus=(f.hpBonus||0)-(f.krhHp||0); f.currentHP=Math.max(1,(f.currentHP||0)-(f.krhHp||0)); f.krhAtk=0; f.krhHp=0; } // King's Right Hand +1/+3 ends
     if(f._fury){ f.currentATK=(f.currentATK||0)+f._fury; f.atkBonus=(f.atkBonus||0)+f._fury; f._fury=0; f._furyL=null; } // 🐾 Elise's Fury ends with the turn
+    divineMirrorEnd(f); // 🪞 Virora (SSB): Divine Mirror copies last until the end of the turn (build 10.65)
     if(f._theftDn){ f.currentATK=(f.currentATK||0)+f._theftDn; f.atkBonus=(f.atkBonus||0)+f._theftDn; f._theftDn=0; log(`🐾 ${DB[f.cid]?.name} gets its Attack back (Primal Theft ends).`,'info'); }
     if(f._theftUp){ f.currentATK=Math.max(0,(f.currentATK||0)-f._theftUp); f.atkBonus=(f.atkBonus||0)-f._theftUp; f._theftUp=0; }
     if(f._heatAbs){ f.currentATK=Math.max(0,(f.currentATK||0)-f._heatAbs); f.atkBonus=(f.atkBonus||0)-f._heatAbs; f._heatAbs=0; } // 🔥 Red Hulk: Heat Absorption ends with the turn
@@ -25032,6 +25246,17 @@ function aiScoreAbility(p, fc, abl, src){
   if(abl.label==='Night of the Reaping'){ if(fc.abilityUsed&&fc.abilityUsed['Night of the Reaping']) return -1;
     const _k=aiEnemyChars(p).filter(e=>(e.fc.currentHP||0)<=3); if(!_k.length) return -1; const _v=_k.reduce((a,e)=>a+aiFcValue(e.fc),0);
     if(_k.length<2&&_v<10) return -1; return 18+_k.length*12+Math.min(16,_v*.4); }
+  if(abl.label==='Blinding Light'){ const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+2)); if(!_es.length) return -1;   // build 10.65 · Virora (SSJ2)
+    const _fr=_es.filter(e=>!statusActive(e.fc,'confuse')); const _top=Math.max(...(_fr.length?_fr:_es).map(e=>effPower(e.fc)));
+    const _combo=hasAbilityLabel(fc,'Stellar Barrage')&&!(fc.abilityUsed&&fc.abilityUsed['Stellar Barrage'])&&pl.energy>=cost+2?8:0;
+    return (_fr.length?10:3)+Math.min(12,_top)+_combo; }
+  if(abl.label==='Stellar Barrage'){ const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)); if(!_es.length) return -1;   // build 10.65 · Virora (SSB)
+    const _amt=f=>statusActive(f,'confuse')?4:2; const _k=_es.filter(e=>(e.fc.currentHP||0)<=Math.max(0,_amt(e.fc)-(e.fc.nullify||0))).length;
+    const _wait=hasAbilityLabel(fc,'Blinding Light')&&!(fc.abilityUsed&&fc.abilityUsed['Blinding Light'])&&pl.energy>=cost+2&&!_es.some(e=>statusActive(e.fc,'confuse'));
+    return 7+_k*12+(_es.some(e=>statusActive(e.fc,'confuse'))?6:0)-(_wait?5:0); }
+  if(abl.label==='Evolved Atomic Breath'){ if(ablCooldownLeft(fc,abl)>0) return -1; const _l=aiAtomicTargets(p); if(!_l.length) return -1;   // build 10.65 · Godzilla (2024)
+    const _b=aiSkyscraperPick(p,_l,4,4); if(!_b) return -1; const _f=_b.fc, _k=(_f.currentHP||0)<=Math.max(0,4-(_b.loc?0:(_f.nullify||0))); return 10+(_k?(_b.loc?10:16):4); }
+  if(abl.label==='Divine Mirror'){ if(src==='mirror') return -1; const _b=aiDivineMirrorBest(p,fc,aiEnemyChars(p).map(e=>e.fc)); return _b?_b.s:-1; }   // build 10.65 · Virora (SSB)
   if(abl.label==='Thunderclap'){ const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)); if(!_es.length) return -1;
     const _k=_es.filter(e=>(e.fc.currentHP||0)<=Math.max(0,(statusActive(e.fc,'paralyze')?4:2)-(e.fc.nullify||0))).length; return 7+_k*12+(_es.some(e=>statusActive(e.fc,'paralyze'))?4:0); }
   if(abl.label==='Maelstrom'){ const _es=aiEnemyChars(p).filter(e=>!statusActive(e.fc,'paralyze')&&!hasAbilityLabel(e.fc,'Vortex Shield')); if(_es.length<2) return -1;
@@ -25608,7 +25833,7 @@ function hasKW(fc, kw){ if(DB[fc.cid]?.keywords?.includes(kw))return true; if(Ar
   if(fc&&fc.stance&&(kw==='onslaught'||kw==='guardian')&&stanceGrantsKW(fc,kw)) return true;
   return false; }
 // Passive abilities that are really a keyword in disguise — stealing one grants the keyword.
-const KEYWORD_PASSIVES={'Blue Tempest':'onslaught','Rage of Sparta':'burst_speed','Flash Step':'burst_speed','Spider Agility':'burst_speed','Hulk Smash':'breakthrough','Four as One':'onslaught','Four Elements Unbound':'onslaught','Muladhara':'resolve','Unbreakable':'resolve','Legendary Wall':'guardian','Worldbreaker':'breakthrough'};
+const KEYWORD_PASSIVES={'Blue Tempest':'onslaught','Rage of Sparta':'burst_speed','Flash Step':'burst_speed','Spider Agility':'burst_speed','Hulk Smash':'breakthrough','Four as One':'onslaught','Four Elements Unbound':'onslaught','Muladhara':'resolve','Unbreakable':'resolve','Legendary Wall':'guardian','Worldbreaker':'breakthrough','Radiation Regrowth':'regeneration'};
 function renderKeywordBadges(fc){
   const kws=DB[fc.cid]?.keywords; if(!kws||!kws.length) return '';
   return kws.map(kw=>{ const k=KEYWORDS[kw]; if(!k) return ''; return '<span class="kw-badge '+k.cls+'"'+(kwTipsOn()?' data-kw="'+kw+'"':' title="'+k.desc+'"')+'>'+k.label+'</span>'; }).join('');
@@ -26660,8 +26885,37 @@ function triggerAttackFury(afc, defFc){
   }catch(e){ console.warn('['+F[0]+']',e); }
   if(typeof fxPop==='function') fxPop(_fx);
 }
+// RIFT-BOUND EDGE (Void Rift Shard, build 10.65): whenever the equipped character attacks, the defending character gets −2 Attack
+//   until end of turn (−2 per Shard; uses _fury like Elise, given back in endTurnFx). Not while the Equipment is hexed.
+function triggerRiftEdge(afc, defFc){
+  if(!afc||!defFc||!Array.isArray(afc.attachments)) return;
+  const n=afc.attachments.filter(a=>a==='void_rift_shard_bse').length; if(!n) return;
+  if(typeof isEquipHexed==='function'&&isEquipHexed(afc,'void_rift_shard_bse')) return;
+  const amt=2*n; const _fx=(typeof fxPush==='function')?fxPush('void_rift_shard_bse','Rift-Bound Edge',null):null;
+  try{ const cut=Math.min(amt,Math.max(0,defFc.currentATK||0));
+    defFc.currentATK=(defFc.currentATK||0)-cut; defFc.atkBonus=(defFc.atkBonus||0)-cut; defFc._fury=(defFc._fury||0)+cut; defFc._furyL='Rift-Bound Edge';
+    log(`🔮 Rift-Bound Edge: ${DB[defFc.cid]?.name} gets −${amt} Attack until the end of the turn.`,'dmg'); }
+  catch(e){ console.warn('[Rift-Bound Edge]',e); }
+  finally{ if(typeof fxPop==='function') fxPop(_fx); }
+}
+// SCATTER RAMPAGE (Virora SSJ2, build 10.65): whenever she attacks, 1 damage to EACH OTHER opposing character (not the defender;
+//   all of them when she attacks a Location, a Herald or Life directly). Not targeted. Once per attack (afc._scatterKey).
+function triggerScatterRampage(afc, defUid){
+  if(!afc||!G||!hasAbilityLabel(afc,'Scatter Rampage')) return;
+  const key=G.turn+':'+(afc.attacksThisTurn||0); if(afc._scatterKey===key) return; afc._scatterKey=key;
+  const p=ownerOfCard(afc.uid)||G.activePlayer; const opps=(typeof _fusionOpps==='function')?_fusionOpps(p):[p===1?2:1];
+  const list=[]; opps.forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ if(isChar(DB[f.cid])&&String(f.uid)!==String(defUid)) list.push({p:op,uid:f.uid}); }));
+  if(!list.length) return;
+  log(`✨ Scatter Rampage: ${DB[afc.cid]?.name} hits every other opposing character for 1.`,'dmg');
+  const _fx=(typeof fxPush==='function')?fxPush(afc.cid,'Scatter Rampage',afc.uid):null;
+  try{ list.forEach(t=>{ if((G.players[t.p]?.field||[]).some(f=>String(f.uid)===String(t.uid))) dealDamage(t.p,t.uid,1); }); }
+  finally{ if(typeof fxPop==='function') fxPop(_fx); }
+  if(typeof recalcPassives==='function') recalcPassives();
+}
 function triggerFireStance(afc, defFc){
+  if(afc) triggerScatterRampage(afc, defFc&&defFc.uid); // ✨ Virora (SSJ2)
   if(!afc || !defFc || !isChar(DB[defFc.cid])) return;
+  triggerRiftEdge(afc, defFc); // 🔮 Void Rift Shard
   triggerAttackFury(afc, defFc); // 🐾 Elise: Savage Instinct / Crimson Fury / Azure Fury
   const L=_attackBurnLabel(afc); if(!L) return;
   const _fx=(typeof fxPush==='function')?fxPush(afc.cid,L[0],afc.uid):null;
@@ -31624,7 +31878,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.64';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.65';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
