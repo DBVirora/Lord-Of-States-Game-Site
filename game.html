@@ -10169,7 +10169,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.66 · Card Control</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.67 · Grave Coronation · Heartroot Talisman · Rick Sanchez</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11271,8 +11271,26 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 //   build, date, cards: [{id, set, number, rarity, scan, newAbilities:[labels]}],
 //   abilities: [labels whose rules changed], screens: [what UI changed], data: [other].
 // ═══════════════════════════════════════════════════════════════════════
-const GAME_BUILD='10.65'; // rules version — must match the opponent's client (web or PC) for online play
+const GAME_BUILD='10.67'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.67', date:'2026-11-29',
+    cards:[
+      {id:'grave_coronation_bse', set:'base_set', number:'090/150', rarity:'mythic', scan:'Sets/BASE SET/090-150 (Grave Coronation).png', newAbilities:['Crown From Ashes'],
+       note:"Grave Coronation · Instant · Purple · Mythic · cost 4 · subtypes ['Instant'] · sym 👑. In HAND_CHOICE_INSTANTS (charged when the sacrifice is picked). Main menu art: none yet."},
+      {id:'heartroot_talisman_bse', set:'base_set', number:'099/150', rarity:'common', scan:'Sets/BASE SET/099-150 (Heartroot Talisman).png', newAbilities:['Wellspring Pulse'],
+       note:"Heartroot Talisman · Equipment · Green · Common · cost 2 · persistent · gives no stats. Main menu art: 'Main Menu Images/Heartroot tailsman.jpg'."},
+      {id:'rick_sanchez_herald', set:'promo', number:'PROMO', rarity:'mythic', scan:'Characters/Series/Rick and Morty/Rick Sanchez (Promo).png', newAbilities:['Portal Gun','Multiverse Genius','Dimension Hop'],
+       note:"Rick Sanchez · Herald · Green · Mythic · 12 ATK / 10 HP · Human, Scientist · race 'Human Scientist' · sym 🧪. New series folder 'Rick and Morty'. Main menu art: 'Main Menu Images/Rick Sanchez.jpg'."}],
+    abilities:[
+      "CROWN FROM ASHES (Grave Coronation, instant): only while your Herald is Broken (h.broken + h.origCid) and you haven't played one this game (pl._graveCoronation). Choose one of your characters (tokens allowed) → it's paid, then the character is SACRIFICED (doSacrifice(uid, floor(printed cost / 2), p): the normal half-cost Energy, sacrifice payoffs fire, no Prize). graveCoronationRestore(p): broken=false, cid=origCid (origCid deleted), all bonuses reset, baseHP/ATK from the card, currentHP = ceil(max Health / 2) (min 1), currentATK = printed, abilityUsed = only its once-per-game locks and numeric cooldowns from before the break (breakHerald now saves h._preBreakUsed), untapped, h._crownTurn = G.turn → heraldAttackBlockReason refuses a duel that turn (chip 👑 Crown From Ashes). Prizes/Life already lost stay lost; breaking it again counts again. Messages: 'your Herald isn't broken', 'you can only play 1 Grave Coronation per game', 'no character to sacrifice' (nothing paid). CPU aiGraveCoronation: sacrifices a token first, else its least valuable character; plays it when 30 + 3 per Herald ability (max 12) + ½·(half Health) (max 6) − the sacrifice's aiFcValue (token = 1) ≥ 20.",
+      "WELLSPRING PULSE (Heartroot Talisman, granted to the holder; activated 2⚡ once per turn — normal ability flow, paid then runAbilityEffect): one picker — your Herald first if it isn't Broken and wasn't healed by Wellspring Pulse this turn (pl._wellHerald = G.turn; across every Talisman) → healFc(Herald, 5); or one of your characters → healFc(char, 3). Skip refunds. Nothing to heal → refunded with a message. CPU aiWellspringPick: the Herald when down ≥ 3, else the most-hurt character (down ≥ 2); score 14 + pick. CPU plays the Talisman at 30 (38 if its Herald is hurt).",
+      "PORTAL GUN (Rick Sanchez, activated 3⚡ every other turn — abilityUsed.portal_gun_turn, checked before paying; the target picker refunds when closed): opposing characters with PRINTED cost ≤ 4 (portalGunTargets; none on a board whose owner has Defensive Bond / hasReturnProtection) through openEnemyTargetPicker (Drunken Stance, Frostbloom Ward, Dimension Hop, Space, Godly Evasion toll). portalGunShuffle: off the field, its Equipment to its owner's discard, fusionLeaves; a token just vanishes; otherwise the card (and a fusion's whole stack) goes into its owner's deck, shuffled. No Prize, no Energy, no 'destroyed' triggers. CPU aiPortalGunPick: the highest aiFcValue + 3 per Equipment (token −2); uses it at value ≥ 5 (score 12 + value, max +20).",
+      "MULTIVERSE GENIUS (Rick Sanchez, triggered, startTurnFx after Weather Goddess — so BEFORE the turn's draw): look at the top card of your deck (TOP = end of the array): people get a modal with the card (KEEP ON TOP / PUT ON BOTTOM; closing = keep); bottom = pop + unshift. The log never names the card. CPU aiMultiverseBottom: bottom a basic Energy card when it has 7+ Energy, a transformation with no matching card on its field or in hand, or anything costing more than its Energy + 4. Online: the remote seat follows the Weather Goddess rule (decided where startTurnFx runs).",
+      "DIMENSION HOP (Rick Sanchez, activated 2⚡ once per turn — normal ability flow): choose another character you control → tapped=false and fc._hopWard = you → hasDrunkenStance (same as Frostbloom Ward: opposing abilities can't target it) until the start of your next turn (startTurnFx clears it, log 'Dimension Hop protection ends'). Chip 🌀 Dimension Hop. Skip refunds. CPU: a tapped character with an ability it could still use (score 20); otherwise its most valuable unwarded character when the opponent has a targeting activated ability and that character's aiFcValue ≥ 10 (8 + ½ value, max +10)."],
+    rules:["GAME_BUILD '10.67' (new cards: web ↔ PC online needs both on 10.67). WEB_BUILD '10.67'."],
+    data:["Scans: Sets/BASE SET/090-150 (Grave Coronation).png, Sets/BASE SET/099-150 (Heartroot Talisman).png, Characters/Series/Rick and Morty/Rick Sanchez (Promo).png.",
+      "Field-card fields: herald _crownTurn; pl._graveCoronation, pl._wellHerald; character _hopWard.",
+      "No printed quotes on the three cards (quote field left empty)."] },
   { build:'10.66', date:'2026-11-29',
     rules:["WEB_BUILD '10.66'. GAME_BUILD stays '10.65' (no rules change: web and a 10.65 PC still play online).",
       "CARD CONTROL — A DECK WITH A SWITCHED-OFF CARD CAN'T BE PLAYED: a saved deck holding any card in app_settings 'disabled_cards' can't start any game (vs AI / PvP deck select, online rooms / queue / wagers, Campaign own deck, 2v2, Trial, events, Arcade) for a non-admin, UNLESS the admin allowed that player for that card (card_control.allow[cid][userId]). Cards stay in the deck and the collection. Admins (ADMIN_USER_IDS) can always play everything. Starter (preset) decks are never blocked. The message lists the switched-off cards with the admin's reason (card_control.notes[cid]). deckOffCards(cards) = the unique switched-off cids not allowed for the current user ([] for admins).",
@@ -12523,6 +12541,7 @@ const DEFAULTS={
   necrid_promo: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Characters/Series/RealmSplitters/Necrid%20(Promo).png',
   king_kong_promo: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Characters/Series/MonsterVerse/King%20Kong%20(Promo).png',
   godzilla_2024_promo: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Characters/Series/MonsterVerse/Godzilla%202024%20(Promo).png',
+  rick_sanchez_herald: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Characters/Series/Rick%20and%20Morty/Rick%20Sanchez%20(Promo).png',
   booni_christmas_promo: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Characters/Series/Virora/Booni%20Stole%20Christmas%20(Promo).png',
   virora_santa_promo: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Characters/Series/Virora/Virora%20Santa%20(Promo).png',
   elise_ssbe_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/133-150%20(Elise%20SSBE).png',
@@ -12537,6 +12556,8 @@ const DEFAULTS={
   twin_tornadoes_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/088-150%20(Twin%20Tornadoes).png',
   rebuild_sadala_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/083-150%20(Rebuild%20Sadala).png',
   void_toll_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/084-150%20(Void%20Toll).png',
+  grave_coronation_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/090-150%20(Grave%20Coronation).png',
+  heartroot_talisman_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/099-150%20(Heartroot%20Talisman).png',
   void_rift_shard_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/095-150%20(Void%20Rift%20Shard).png',
   virora_ssj2_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/129-150%20(Virora%20SSJ2).png',
   virora_ssb_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/130-150%20(Virora%20SSB).png',
@@ -13123,6 +13144,11 @@ const DB={
   //    (isSaiyanChar — Royal Saiyans count). Not targeted (executeInstantEffect).
   rebuild_sadala_bse:{id:'rebuild_sadala_bse',rarity:'common',name:'Rebuild Sadala',color:'green',charName:'Rebuild Sadala',subtypes:['Instant'],type:'instant',race:'Instant',cost:2,atk:0,hp:0,sym:'🏗️',setId:'base_set',cardNumber:'083/150',nextForms:[],
     abilities:[{label:'Raise the Banners',type:'instant',cost:0,text:'Heal 1 on each of your characters. Your Saiyans heal 2 instead.'}],transforms:[]},
+  // ── GRAVE CORONATION (090/150) — build 10.67. Purple Mythic Instant. Crown From Ashes: sacrifice one of your characters (doSacrifice,
+  //    tokens count) → your Broken Herald flips face up (graveCoronationRestore) with half its max Health, rounded up, and its abilities
+  //    back; it can't duel this turn (h._crownTurn). Prizes / Life already lost stay lost. One per game (pl._graveCoronation). Charge on confirm.
+  grave_coronation_bse:{id:'grave_coronation_bse',rarity:'mythic',name:'Grave Coronation',color:'purple',charName:'Grave Coronation',subtypes:['Instant'],type:'instant',race:'Instant',cost:4,atk:0,hp:0,sym:'👑',setId:'base_set',cardNumber:'090/150',nextForms:[],
+    abilities:[{label:'Crown From Ashes',type:'instant',cost:0,text:"Sacrifice one of your characters: Your Broken Herald flips face up with half its max Health (rounded up) and gets its abilities back. It can't duel this turn. Prizes and Life already lost stay lost. You can only play 1 Grave Coronation per game."}],transforms:[]},
   // ── VOID TOLL (084/150) — build 10.60. Pay the Toll: destroy one of your characters (a sacrifice — doSacrifice, so sacrifice
   //    payoffs fire and nobody takes a Prize) and gain Energy equal to half its printed cost, rounded up. Charge on confirm.
   void_toll_bse:{id:'void_toll_bse',rarity:'common',name:'Void Toll',color:'black',charName:'Void Toll',subtypes:['Instant'],type:'instant',race:'Instant',cost:1,atk:0,hp:0,sym:'🌀',setId:'base_set',cardNumber:'084/150',nextForms:[],
@@ -13482,6 +13508,10 @@ const DB={
   //    equipped character attacks, the defending character gets −2 Attack until end of turn (triggerRiftEdge, _fury).
   void_rift_shard_bse:{id:'void_rift_shard_bse',rarity:'uncommon',color:'purple',name:'Void Rift Shard',charName:'Void Rift Shard',subtypes:['Equipment'],type:'equipment',persistent:true,race:'Equipment',cost:3,atk:0,hp:0,sym:'🔮',setId:'base_set',cardNumber:'095/150',nextForms:[],
     abilities:[{label:'Rift-Bound Edge',type:'passive',cost:0,text:'Equipped character gets +1 Attack. Whenever it attacks, the defending character gets −2 Attack until end of turn.'}],transforms:[]},
+  // ── HEARTROOT TALISMAN (099/150) — build 10.67. Green Common Equipment. Wellspring Pulse (2⚡, once per turn — the holder uses it):
+  //    heal one of your characters 3, or your Herald 5 instead (not a Broken Herald; your Herald only once per turn by Wellspring Pulse: pl._wellHerald).
+  heartroot_talisman_bse:{id:'heartroot_talisman_bse',rarity:'common',name:'Heartroot Talisman',color:'green',charName:'Heartroot Talisman',subtypes:['Equipment'],type:'equipment',persistent:true,race:'Equipment',cost:2,atk:0,hp:0,sym:'💚',setId:'base_set',cardNumber:'099/150',
+    abilities:[{label:'Wellspring Pulse',type:'activated',cost:2,limit:'once_per_turn',text:'Pay 2 Energy: Heal one of your characters 3, or heal your Herald 5 instead (not a Broken Herald). Your Herald can only be healed by Wellspring Pulse once per turn. (Once per turn)'}],transforms:[]},
   void_siphon_device_bse:{id:'void_siphon_device_bse',rarity:'rare',color:'purple',name:'Void Siphon Device',charName:'Void Siphon Device',subtypes:['Equipment'],type:'equipment',persistent:true,race:'Equipment',cost:5,atk:0,hp:0,sym:'🌀',setId:'base_set',cardNumber:'103/150',
     abilities:[{label:'Energy Intake',type:'passive',cost:0,text:'Every other turn, at the start of your turn, your opponent loses 2 Energy and you gain that much Energy.'}],transforms:[]},
   time_crystal_bse:{id:'time_crystal_bse',rarity:'rare',color:'green',name:'Time Crystal',charName:'Time Crystal',subtypes:['Relic','Equipment'],type:'equipment',persistent:true,race:'Relic',cost:5,atk:0,hp:0,sym:'⏳',setId:'base_set',cardNumber:'074/150',
@@ -13741,6 +13771,17 @@ const DB={
   // ── DAREDEVIL (FIST OF GOD) — PROMO Mythic Herald (Hero). WHITE (matches any).
   // ── DOCTOR DOOM (PROMO HERALD) — build 9.9. Equipment Herald.
   // ── VIEWTIFUL JOE (Herald, Promo, Mythic) — build 10.45. Speed hero: slows attackers, extra attacks, a +4 untouchable finisher.
+  // ── RICK SANCHEZ (promo Herald) — build 10.67. Green Mythic, 12/10, Human Scientist. Portal Gun (3⚡ every other turn — abilityUsed.portal_gun_turn):
+  //    shuffle a target opposing character with printed cost 4 or less into its owner's deck · Multiverse Genius (start of your turn):
+  //    look at the top card of your deck, you may put it on the bottom · Dimension Hop (2⚡ once per turn): untap another target character
+  //    you control; it can't be targeted by opposing abilities until your next turn (fc._hopWard → hasDrunkenStance).
+  rick_sanchez_herald:{id:'rick_sanchez_herald',rarity:'mythic',name:'Rick Sanchez',type:'herald',race:'Human Scientist',cost:0,atk:12,hp:10,sym:'🧪',subtypes:['Human','Scientist'],color:'green',keywords:[],
+    heraldFlip:null,autoFlip:false,setId:'promo',cardNumber:'PROMO',
+    abilities:[
+      {type:'activated',label:'Portal Gun',cost:3,limit:'every_other_turn',text:"Pay 3 Energy: Shuffle target opposing character with cost 4 or less into its owner's deck. (Every other turn)"},
+      {type:'triggered',label:'Multiverse Genius',cost:0,text:'At the start of your turn, look at the top card of your deck. You may put it on the bottom of your deck.'},
+      {type:'activated',label:'Dimension Hop',cost:2,limit:'once_per_turn',text:"Pay 2 Energy: Untap another target character you control. It can't be targeted by opposing abilities until your next turn. (Once per turn)"}
+    ]},
   viewtiful_joe_herald:{id:'viewtiful_joe_herald',rarity:'mythic',name:'Viewtiful Joe',type:'herald',race:'Hero',cost:0,atk:13,hp:11,sym:'🎬',subtypes:['Hero','VFX'],color:'yellow',keywords:[],
     heraldFlip:null,autoFlip:false,setId:'promo',cardNumber:'PROMO',
     abilities:[
@@ -15389,6 +15430,7 @@ function fxEffectsOf(fc){
   const rows=[]; if(!fc||!fc.cid) return rows;
   const c=DB[fc.cid]||{};
   if(fc.broken){ rows.push({kind:'cond',icon:'💔',title:'Broken',desc:'This Herald is broken — its passives and abilities are gone for the rest of the match.',src:null}); return rows; }
+  if(fc._crownTurn!=null&&G&&fc._crownTurn===G.turn) rows.push({kind:'cond',icon:'👑',title:'Crown From Ashes',desc:"Back from Broken this turn (Grave Coronation): it can't duel until your next turn.",src:null});   // build 10.67
   const fmt=(a,h)=>[a?((a>0?'+':'−')+Math.abs(a)+' ATK'):'',h?((h>0?'+':'−')+Math.abs(h)+' DEF'):''].filter(Boolean).join(' · ');
   const kindOf=(a,h)=>((a||0)+(h||0))>=0&&(a||0)>=0&&(h||0)>=0?'up':(((a||0)<=0&&(h||0)<=0)?'down':'mixed');
   // continuous auras
@@ -15469,6 +15511,7 @@ function fxEffectsOf(fc){
   if(fc.unstable) cond('⚠️','Unstable',"Off-color for its Herald: it entered with −1 Attack / −1 Health.",null);
   if(fc._henshin>0) cond('🎬','Henshin-a-go-go, Baby!','+'+fc._henshin+" Attack, and opposing characters can't deal damage to it this turn.",null);
   if(fc._frostWard) cond('❄️','Frostbloom Ward',"Can't be targeted by opposing abilities until its owner's next turn.",null);
+  if(fc._hopWard) cond('🌀','Dimension Hop',"Can't be targeted by opposing abilities until its owner's next turn.",null);   // build 10.67
   if(fc._beer>0) cond('🍺','Liquid Courage','+'+fc._beer+' Attack until the end of this turn.',null);
   if(fc._riseImp>0) cond('🕷','Rise of the Imperfect','+'+fc._riseImp+' Attack until the end of this turn, and it can attack twice.',null);
   if(hasAbilityLabel(fc,'Spider-Sense')) cond('🕷','Spider-Sense',fc._spiderTurn===_braceTurnKey()?'Used this turn — ready again next turn.':'Ready: the first damage it takes this turn is reduced by 2.',null);
@@ -18110,6 +18153,7 @@ function isHeraldBroken(h){ return !!(h&&h.broken); }
 function heraldAttackBlockReason(p){
   const h=G.players[p]&&G.players[p].herald; if(!h) return 'No Herald to attack with.';
   if(isHeraldBroken(h)) return 'Your Herald is broken — it can no longer attack.';
+  if(h._crownTurn!=null&&h._crownTurn===G.turn) return "Your Herald came back with Grave Coronation this turn — it can't duel until your next turn.";   // build 10.67
   if(!HERALD_RULES.canAttack) return 'Heralds cannot attack in this ruleset.';
   const r=heraldRound(); if(r<HERALD_RULES.attackFromRound) return `Heralds may attack from round ${HERALD_RULES.attackFromRound} (this is round ${r}).`;
   return null;
@@ -18136,6 +18180,7 @@ function claimPrizesFrom(victim, claimer, n){
 function breakHerald(ownerP, byP, source){
   const pl=G.players[ownerP]; const h=pl&&pl.herald; if(!h||h.broken) return;
   const name=DB[h.cid]?.name||'Herald';
+  h._preBreakUsed=Object.assign({},h.abilityUsed||{}); // build 10.67: Grave Coronation can bring it back with these locks
   h.broken=true; h.origCid=h.cid; h.cid='herald_broken'; h.currentHP=0; h.currentATK=0; h.hpBonus=0; h.atkBonus=0; h.tapped=true; h.abilityUsed={}; h.isFlipped=false;
   log(`💔 ${pname(ownerP)}'s Herald ${name} is BROKEN${source?' by '+source:''}! Its passives and abilities are gone for the rest of the match.`,'dmg');
   if(typeof SFX!=='undefined'&&SFX.destroy)try{SFX.destroy();}catch(e){}
@@ -18371,7 +18416,7 @@ function hasGodlyEvasion(fc){
 // (no toll, absolute). Attacks are NOT restricted by it.
 function hasDrunkenStance(fc){
   const c=DB[fc.cid];
-  return hasAbilityLabel(fc,'Drunken Stance') || !!(fc&&fc._frostWard); // ❄ Glacynth Fruit's Frostbloom Ward (build 10.42) works the same way until its owner's next turn
+  return hasAbilityLabel(fc,'Drunken Stance') || !!(fc&&fc._frostWard) || !!(fc&&fc._hopWard); // 🌀 Rick Sanchez's Dimension Hop (build 10.67) too // ❄ Glacynth Fruit's Frostbloom Ward (build 10.42) works the same way until its owner's next turn
 }
 // Returns true if attackerPlayer may target targetFc, paying the 2⚡ toll if
 // Godly Evasion applies. Charges + logs when paid; returns false if unaffordable.
@@ -19220,6 +19265,21 @@ function onHandClick(p,uid,fc){
       else { const v=aiVoidToll(p); const t=v?v.uid:mine().slice().sort((a,b)=>aiFcValue(a)-aiFcValue(b))[0].uid; pay(t); }
       return;
     }
+    // GRAVE CORONATION (build 10.67): Crown From Ashes — sacrifice one of your characters, your Broken Herald comes back (once per game).
+    if(c.id==='grave_coronation_bse'){
+      const H=pl.herald;
+      if(pl._graveCoronation){ log('Grave Coronation: you can only play 1 Grave Coronation per game.','dmg'); return; }
+      if(!H||!isHeraldBroken(H)||!H.origCid||!DB[H.origCid]){ log("Grave Coronation: your Herald isn't broken.",'dmg'); return; }
+      const mine=()=>pl.field.filter(f=>isChar(DB[f.cid]));
+      if(!mine().length){ log('Grave Coronation: you have no character to sacrifice.','dmg'); return; }
+      const pay=(uid)=>{ const f=mine().find(x=>x.uid===uid); if(!f) return; if(!commitPlay()){ renderAll(); return; } pl.discard.push(c.id); pl._graveCoronation=true;
+        log(`👑 Grave Coronation: ${pname(p)} sacrifices ${DB[f.cid]?.name}…`,'info');
+        doSacrifice(uid,Math.floor((DB[f.cid]?.cost||0)/2),p); graveCoronationRestore(p); if(typeof recalcPassives==='function') recalcPassives(); renderAll(); if(typeof checkWin==='function') checkWin(); };
+      if(seqIsLocalHuman(p)&&!G._aiAuto) seqChoose('👑 Grave Coronation',`Sacrifice one of your characters: ${DB[H.origCid].name} flips face up with ${Math.ceil(((H.baseHP||DB[H.origCid].hp||0))/2)} Health and gets its abilities back. It can't duel this turn.`,
+        mine().map(f=>({label:DB[f.cid].name, sub:(DB[f.cid]?.isToken?'token':'+'+Math.floor((DB[f.cid]?.cost||0)/2)+'⚡')+` · ❤️${f.currentHP||0} · ⚔${f.currentATK||0}`, val:f.uid})), (uid)=>pay(uid), ()=>{});
+      else { const v=aiGraveCoronation(p); const t=v?v.uid:mine().slice().sort((a,b)=>aiFcValue(a)-aiFcValue(b))[0].uid; pay(t); }
+      return;
+    }
     // PAST PERFECT: return a Base Character from your discard pile to hand, and you may also return one
     // Transformation card of that same character (same charLine, or same charName).
     if(c.id==='past_perfect_bse'){
@@ -19266,7 +19326,7 @@ function onHandClick(p,uid,fc){
 
 // Instants that ask for a target before they resolve (charge on confirm in onHandClick).
 function aiTornadoPick(list){ const k=(list||[]).filter(f=>(f.currentHP||0)<=Math.max(0,2-(f.nullify||0))).sort((a,b)=>aiFcValue(b)-aiFcValue(a)); return k[0]||(list||[]).slice().sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0]||null; }
-const HAND_CHOICE_INSTANTS=new Set(['void_toll_bse','vuruna_latte_bse','twin_tornadoes_bse','winters_approach_hoc','saiyan_blood','zephyranth_fruit_bse','vermynth_fruit_bse','royal_matcha_bse','virora_matcha_bse','virora_beer_bse','glacynth_fruit_bse','pink_kamehameha_bse','blade_of_udun_bse','past_perfect_bse']);
+const HAND_CHOICE_INSTANTS=new Set(['grave_coronation_bse','void_toll_bse','vuruna_latte_bse','twin_tornadoes_bse','winters_approach_hoc','saiyan_blood','zephyranth_fruit_bse','vermynth_fruit_bse','royal_matcha_bse','virora_matcha_bse','virora_beer_bse','glacynth_fruit_bse','pink_kamehameha_bse','blade_of_udun_bse','past_perfect_bse']);
 // GENERIC ENEMY TARGET PICKER — pick one enemy character, run callback(uid)
 function openEnemyTargetPicker(targets, callback, opts){
   opts = opts || {};
@@ -21405,6 +21465,26 @@ function _activateAbilityCore(fc,abl){
     else { const pool=foes().filter(f=>ok2(f)&&(!hasAbilityToll(f)||pl.energy>=2)); const t=aiSnowGlobePick(pool); openEnemyTargetPicker([t||foes()[0]],first,{sourcePlayer:ap,title:'Snow Globe Keepsake'}); }
     return;
   }
+  // ── RICK SANCHEZ (Herald): Portal Gun (build 10.67) — 3⚡ every other turn: shuffle a target opposing character with printed cost 4
+  //    or less into its owner's deck (Defensive Bond stops it; Equipment on it goes to the discard pile; a token just vanishes).
+  if(abl.label==='Portal Gun'){
+    const last=fc.abilityUsed&&fc.abilityUsed.portal_gun_turn;
+    if(last!=null&&(G.turn-last)<2){ log(`Portal Gun: wait ${2-(G.turn-last)} more turn(s).`,'dmg'); return; }
+    const ap=G.activePlayer, pl=G.players[ap]; const tg=portalGunTargets(ap);
+    if(!tg.length){ log('Portal Gun: no opposing character with cost 4 or less.','dmg'); return; }
+    if(pl.energy<3){ log('Not enough energy (need 3⚡).','dmg'); return; }
+    if(!spendEnergyAbility(ap,3,DB[fc.cid]?.color||'green')) return;
+    if(!fc.abilityUsed) fc.abilityUsed={}; fc.abilityUsed.portal_gun_turn=G.turn; pl.usedAbilityThisTurn=true;
+    if(isMe(ap) && typeof bumpStat==='function') bumpStat('abilities_used',1);
+    closeAllModals();
+    const zap=(uid)=>{ const t=tg.find(x=>x.fc.uid===uid); if(!t||!(G.players[t.p].field||[]).some(f=>f.uid===uid)){ renderAll(); return; }
+      const _fx=(typeof fxPush==='function')?fxPush(fc.cid,'Portal Gun',fc.uid):null;
+      try{ portalGunShuffle(t.p,t.fc); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+      if(typeof recalcPassives==='function') recalcPassives(); renderAll(); if(typeof checkWin==='function') checkWin(); };
+    if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(tg.map(x=>x.fc),zap,{sourcePlayer:ap,title:'🌀 Portal Gun',desc:"Choose an opposing character with cost 4 or less: it's shuffled into its owner's deck."});
+    else { const best=aiPortalGunPick(ap,tg); openEnemyTargetPicker([(best||tg[0]).fc],zap,{sourcePlayer:ap,title:'Portal Gun'}); }
+    return;
+  }
   // ── GODZILLA (2024): Evolved Atomic Breath (build 10.65) — 3⚡ every other turn: 4 damage to a target opposing character or Location.
   if(abl.label==='Evolved Atomic Breath'){
     const last=fc.abilityUsed&&fc.abilityUsed.evolved_atomic_breath_turn;
@@ -22867,6 +22947,47 @@ function runAbilityEffect(fc, abl, pl){
     return;
   }
   // ── VIEWTIFUL JOE (Herald): Mach Speed (2⚡ once per turn) / Henshin-a-go-go, Baby! (6⚡ once per game) — pick one of your characters.
+  // ── HEARTROOT TALISMAN: Wellspring Pulse (build 10.67) — heal one of your characters 3, or your Herald 5 (not Broken; your Herald
+  //    only once per turn by Wellspring Pulse — pl._wellHerald = G.turn). The holder uses it; skipping the choice gives the 2 back.
+  if(label==='Wellspring Pulse'){
+    const ap=G.activePlayer, P=G.players[ap]; const _undo=_abilityUndo;
+    const H=P.herald, hOk=!!(H&&!isHeraldBroken(H)&&P._wellHerald!==G.turn);
+    const mine=P.field.filter(f=>isChar(DB[f.cid]));
+    if(!mine.length&&!hOk){ if(_undo) _undo(); log(`Wellspring Pulse: nothing to heal${H&&!isHeraldBroken(H)?' (your Herald was already healed by Wellspring Pulse this turn)':''} — not used.`,'dmg'); renderAll(); return; }
+    const apply=(v)=>{ const _fx=(typeof fxPush==='function')?fxPush('heartroot_talisman_bse','Wellspring Pulse',fc.uid):null;
+      try{
+        if(v==='__herald'){ P._wellHerald=G.turn; const h=healFc(H,5); log(`💚 Wellspring Pulse: ${pname(ap)}'s Herald ${DB[H.cid]?.name} heals ${h} (now ${H.currentHP}).`,'gain'); }
+        else { const t=P.field.find(f=>f.uid===v); if(!t) return; const h=healFc(t,3); log(`💚 Wellspring Pulse: ${DB[t.cid]?.name} heals ${h} (now ${t.currentHP}).`,'gain'); }
+      } finally { if(typeof fxPop==='function') fxPop(_fx); }
+      if(typeof recalcPassives==='function') recalcPassives(); renderAll(); };
+    const items=mine.map(f=>({label:DB[f.cid].name, sub:`heal 3 · ❤️${f.currentHP||0}/${aiMaxHP(f)}`, val:f.uid}));
+    if(hOk) items.unshift({label:`👑 ${DB[H.cid]?.name} (your Herald)`, sub:`heal 5 · ❤️${H.currentHP||0}/${aiMaxHP(H)} · once per turn`, val:'__herald'});
+    if(seqIsLocalHuman(ap)&&!G._aiAuto){
+      seqChoose('💚 Wellspring Pulse','Heal one of your characters 3, or your Herald 5.', items,
+        (v)=>{ if(v!=='__herald'&&!P.field.some(f=>f.uid===v)){ if(_undo) _undo(); renderAll(); return; } apply(v); },
+        ()=>{ if(_undo) _undo(); log('Wellspring Pulse: cancelled — Energy back.','info'); });
+    } else { const b=aiWellspringPick(ap); apply(b?b.val:items[0].val); }
+    return;
+  }
+  // ── RICK SANCHEZ (Herald): Dimension Hop (build 10.67) — untap another target character you control; it can't be targeted by
+  //    opposing abilities until your next turn (fc._hopWard = owner → hasDrunkenStance; startTurnFx clears it).
+  if(label==='Dimension Hop'){
+    const ap=G.activePlayer, P=G.players[ap]; const _undo=_abilityUndo;
+    const mine=P.field.filter(f=>isChar(DB[f.cid])&&f.uid!==fc.uid);
+    if(!mine.length){ if(_undo) _undo(); log('Dimension Hop: no other character to choose — not used.','dmg'); renderAll(); return; }
+    const apply=(t)=>{ const _fx=(typeof fxPush==='function')?fxPush(fc.cid,'Dimension Hop',fc.uid):null;
+      try{ const was=!!t.tapped; t.tapped=false; t._hopWard=ap;
+        log(`🌀 Dimension Hop: ${DB[t.cid]?.name} ${was?'untaps and ':''}can't be targeted by opposing abilities until your next turn.`,'gain');
+      } finally { if(typeof fxPop==='function') fxPop(_fx); }
+      if(typeof recalcPassives==='function') recalcPassives(); renderAll(); };
+    if(seqIsLocalHuman(ap)&&!G._aiAuto){
+      seqChoose('🌀 Dimension Hop',"Choose another character you control: it untaps and can't be targeted by opposing abilities until your next turn.",
+        mine.map(f=>({label:DB[f.cid].name, sub:'⚔'+(f.currentATK||0)+' ♥'+(f.currentHP||0)+(f.tapped?' · tapped':'')+(f._hopWard?' · already warded':''), val:f.uid})),
+        (uid)=>{ const t=P.field.find(f=>f.uid===uid); if(!t){ if(_undo) _undo(); renderAll(); return; } apply(t); },
+        ()=>{ if(_undo) _undo(); log('Dimension Hop: cancelled — Energy back.','info'); });
+    } else { const t=aiDimensionHopPick(ap,mine); apply(t||mine[0]); }
+    return;
+  }
   if(label==='Mach Speed'||label==='Henshin-a-go-go, Baby!'){
     const ap=G.activePlayer, P=G.players[ap]; const _undo=_abilityUndo; const hen=label!=='Mach Speed';
     const mine=P.field.filter(f=>isChar(DB[f.cid]));
@@ -24447,6 +24568,7 @@ function startTurnFx(player){
   if(typeof fxCtx==='function') fxCtx(null,'Turn',null,{turn:true});
   if(G&&G.trial&&typeof trTurnStart==='function') trTurnStart(player);   // build 10.18: Energy Font
   tickPrismBarrier(player); // 💠 Crystal (SSJ): Prism Barriers this player placed last ran "before your next turn"
+  [1,2,3,4].forEach(q=>(G.players[q]?.field||[]).forEach(f=>{ if(f._hopWard===player){ f._hopWard=0; log(`🌀 ${DB[f.cid]?.name}'s Dimension Hop protection ends.`,'info'); } })); // 🌀 Rick Sanchez (build 10.67)
   [1,2,3,4].forEach(q=>(G.players[q]?.field||[]).forEach(f=>{ if(f._frostWard===player){ f._frostWard=0; log(`❄ ${DB[f.cid]?.name}'s Frostbloom Ward fades.`,'info'); } })); // ❄ Glacynth Fruit
   if(typeof applyStatusDoT==='function') applyStatusDoT(player); // Burn/Poison chip at turn start
   const pl=G.players[player]; if(!pl) return;
@@ -24468,6 +24590,8 @@ function startTurnFx(player){
     const _fx=(typeof fxPush==='function')?fxPush(pl.herald.cid,'Armies of Mordor',pl.herald.uid):null; createTokensOf(player,'orc_token',1,'Armies of Mordor','🪓'); if(typeof fxPop==='function') fxPop(_fx); }
   // 🌩 STORM — Weather Goddess: choose this turn's weather (lasts until your next turn).
   if(pl.herald&&!isHeraldBroken(pl.herald)&&hasAbilityLabel(pl.herald,'Weather Goddess')) chooseWeather(player);
+  // 🧪 RICK SANCHEZ — Multiverse Genius: look at the top card of your deck, you may put it on the bottom (build 10.67).
+  if(pl.herald&&!isHeraldBroken(pl.herald)&&hasAbilityLabel(pl.herald,'Multiverse Genius')) multiverseGenius(player);
   // ✨ ASTERIA — Aetherion Light: each of your characters heals 1 (each heal also gives +1 Attack via noteHeal).
   if(pl.herald&&!isHeraldBroken(pl.herald)&&hasAbilityLabel(pl.herald,'Aetherion Light')){
     const _fx=(typeof fxPush==='function')?fxPush(pl.herald.cid,'Aetherion Light',pl.herald.uid):null;
@@ -25191,6 +25315,104 @@ function aiLatteScore(p){
 // VOID TOLL (build 10.60) — the CPU pays the toll only with 2+ characters out, and only (a) to afford a better character in hand
 // that it can't pay for now, giving up one worth well under it, or (b) to cash in a character about to die anyway
 // (1 Health with Burn or Poison on it). → {uid, score} | null
+// GRAVE CORONATION (build 10.67): flip a Broken Herald face up — half its max Health (rounded up), its abilities back, can't duel this turn.
+function graveCoronationRestore(p){
+  const pl=G.players[p], h=pl&&pl.herald; if(!h||!h.broken) return false;
+  const orig=h.origCid&&DB[h.origCid]?h.origCid:null; if(!orig) return false;
+  const d=DB[orig];
+  h.broken=false; h.cid=orig; delete h.origCid;
+  h.hpBonus=0; h.atkBonus=0; h.passiveHp=0; h.passiveAtk=0; h.baseHP=d.hp||0; h.baseATK=d.atk||0;
+  // its once-per-game abilities stay used and running cooldowns carry on (breakHerald kept them in _preBreakUsed)
+  const prev=h._preBreakUsed||{}, once=new Set((d.abilities||[]).filter(a=>a&&(a.limit==='once_per_game'||a.limit==='once')).map(a=>a.label)), keep={};
+  Object.keys(prev).forEach(k=>{ if(typeof prev[k]==='number'||once.has(k)||_ONCE_PER_GAME_KEYS.has(k)) keep[k]=prev[k]; }); delete h._preBreakUsed;
+  h.currentHP=Math.max(1,Math.ceil((d.hp||0)/2)); h.currentATK=d.atk||0; h.abilityUsed=keep; h.attacksThisTurn=0; h.tapped=false; h._crownTurn=G.turn;
+  log(`👑 Crown From Ashes: ${pname(p)}'s Herald ${d.name} flips face up with ${h.currentHP} Health and gets its abilities back. It can't duel this turn.`,'gain');
+  if(typeof showTurnBanner==='function') try{ showTurnBanner(p===1||(G.is2v2&&typeof isHumanPlayer==='function'&&isHumanPlayer(p)), `${String(d.name).toUpperCase()} RETURNS`, p===1?'your-turn':'opp-turn'); }catch(e){}
+  if(typeof recalcPassives==='function') recalcPassives();
+  return true;
+}
+// CPU: play Grave Coronation when the Herald is broken and a cheap character can pay for it (tokens first). → {uid, score} | null
+function aiGraveCoronation(p){
+  const pl=G.players[p]; if(!pl||pl._graveCoronation) return null;
+  const H=pl.herald; if(!H||!isHeraldBroken(H)||!H.origCid||!DB[H.origCid]) return null;
+  const mine=pl.field.filter(f=>isChar(DB[f.cid])); if(!mine.length) return null;
+  const sac=mine.slice().sort((a,b)=>(DB[b.cid]?.isToken?1:0)-(DB[a.cid]?.isToken?1:0)||aiFcValue(a)-aiFcValue(b))[0];
+  const d=DB[H.origCid], sv=DB[sac.cid]?.isToken?1:aiFcValue(sac);
+  const sc=Math.round(30+Math.min(12,(d.abilities||[]).length*3)+Math.min(6,Math.ceil((d.hp||0)/2)/2)-sv);
+  return sc>=20?{uid:sac.uid,score:sc}:null;
+}
+// PORTAL GUN (build 10.67): opposing characters with printed cost 4 or less whose owner has no Defensive Bond. → [{fc, p}]
+function portalGunTargets(ap){
+  const o=[]; ((typeof _fusionOpps==='function')?_fusionOpps(ap):[ap===1?2:1]).forEach(op=>{ if(typeof hasReturnProtection==='function'&&hasReturnProtection(op)) return;
+    (G.players[op]?.field||[]).forEach(f=>{ const d=DB[f.cid]; if(d&&isChar(d)&&(d.cost||0)<=4) o.push({fc:f,p:op}); }); });
+  return o;
+}
+function portalGunShuffle(op, f){
+  const P=G.players[op]; if(!P||!P.field.some(x=>x.uid===f.uid)) return;
+  const d=DB[f.cid]||{}; P.field=P.field.filter(x=>x.uid!==f.uid);
+  (f.attachments||[]).forEach(eqId=>P.discard.push(eqId));
+  if(typeof fusionLeaves==='function') try{ fusionLeaves(P,f); }catch(e){}
+  if(d.isToken){ log(`🌀 Portal Gun: ${d.name||'The token'} is blasted through a portal and vanishes.`,'dmg'); return; }
+  const back=[f.cid]; if(f.fusion){ (f.fusion.cards||[]).forEach(c=>{ if(c!==f.cid&&DB[c]) back.push(c); }); (f.fusion.mats||[]).forEach(m=>{ if(m&&DB[m.cid]) back.push(m.cid); }); }
+  back.forEach(c=>P.deck.push(c)); shuffle(P.deck);
+  log(`🌀 Portal Gun: ${d.name} is shuffled into ${pname(op)}'s deck${(f.attachments||[]).length?' (its Equipment goes to the discard pile)':''}.`,'dmg');
+}
+// CPU: Portal Gun → the most valuable target (Equipment on it counts), skipping protected ones.
+function aiPortalGunPick(p, list){
+  let best=null, bs=-1;
+  (list||[]).forEach(x=>{ const f=x.fc; if(hasDrunkenStance(f)||spaceShielded(f)||(hasAbilityToll(f)&&!canPayEvasionToll(p,f))) return;
+    const v=aiFcValue(f)+(f.attachments||[]).length*3+(DB[f.cid]?.isToken?-2:0); if(v>bs){ bs=v; best=x; } });
+  if(best) best._v=bs; return best;
+}
+// CPU: Dimension Hop → a tapped character that still has an ability to use, else the most valuable unwarded one.
+function aiDimensionHopPick(p, list){
+  const pl=G.players[p]; const ready=(list||[]).filter(f=>f.tapped&&!f._hopWard&&usableAbilitiesOf(p,Object.assign({},f,{tapped:false}),false).length);
+  const pool=ready.length?ready:(list||[]).filter(f=>!f._hopWard);
+  return (pool.length?pool:(list||[])).slice().sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0]||null;
+}
+function aiOppTargetThreat(p){
+  return ((typeof _fusionOpps==='function')?_fusionOpps(p):[p===1?2:1]).some(op=>{ const P=G.players[op]; if(!P) return false;
+    const cards=(P.field||[]).filter(f=>isChar(DB[f.cid])).concat(P.herald&&!isHeraldBroken(P.herald)?[P.herald]:[]);
+    return cards.some(f=>(DB[f.cid]?.abilities||[]).some(a=>a&&a.type==='activated'&&/target/i.test(a.text||''))); });
+}
+// CPU: Wellspring Pulse → the biggest heal (the Herald's 5 when it's down at least 3). → {val, s} | null
+function aiWellspringPick(p){
+  const pl=G.players[p]; if(!pl) return null; let best=null;
+  const H=pl.herald; if(H&&!isHeraldBroken(H)&&pl._wellHerald!==G.turn){ const m=aiMaxHP(H)-(H.currentHP||0); if(m>=3){ const s=8+Math.min(5,m)*2; best={val:'__herald',s}; } }
+  pl.field.filter(f=>isChar(DB[f.cid])).forEach(f=>{ const m=aiMaxHP(f)-(f.currentHP||0); if(m<2) return; const s=6+Math.min(3,m)*2+((f.currentHP||0)<=2?4:0)+Math.min(4,aiFcValue(f)*.2); if(!best||s>best.s) best={val:f.uid,s}; });
+  return best;
+}
+// CPU: Multiverse Genius → put the top card on the bottom when it's dead weight right now.
+function aiMultiverseBottom(p, cid){
+  const pl=G.players[p], d=DB[cid]; if(!pl||!d) return false;
+  if(d.type==='energy_card'&&!d.specialEnergy) return (pl.energy||0)>=7;
+  if(d.transformOnly) return !pl.field.concat(pl.hand).some(f=>(typeof getTransformTargets==='function'?getTransformTargets(f.cid):[]).includes(cid));
+  return (d.cost||0)>(pl.energy||0)+4;
+}
+// MULTIVERSE GENIUS (Rick Sanchez Herald, build 10.67): at the start of your turn, look at the top card of your deck (TOP = the END of the
+// array); you may put it on the bottom. The log never names the card.
+function multiverseGenius(p){
+  const P=G.players[p]; const H=P&&P.herald; if(!H||isHeraldBroken(H)||!hasAbilityLabel(H,'Multiverse Genius')) return;
+  if(!(P.deck||[]).length){ log('🧪 Multiverse Genius: the deck is empty.','info'); return; }
+  const fin=(bottom)=>{ if(bottom&&P.deck.length>1){ const top=P.deck.pop(); P.deck.unshift(top); }
+    log(`🧪 Multiverse Genius: ${pname(p)} looks at the top card of their deck and ${bottom&&P.deck.length>1?'puts it on the bottom':'keeps it on top'}.`,'info'); if(typeof renderAll==='function') renderAll(); };
+  if(seqIsLocalHuman(p)&&!G._aiAuto&&typeof seqPush==='function'){
+    seqPush(done=>{ if(!G||G.gameOver){ done(); return; }
+      const cid=P.deck[P.deck.length-1]; if(!cid){ done(); return; }
+      const url=getImg(cid), nm=(DB[cid]&&DB[cid].name)||cid;
+      const body=document.createElement('div'); body.className='mg-pick';
+      body.innerHTML=`<div style="font-size:11px;color:#9ca3af;margin-bottom:10px">The top card of your deck. Keep it on top, or put it on the bottom.</div>`
+        +`<div style="display:flex;justify-content:center;margin-bottom:10px">${url?`<img src="${url}" alt="" style="width:200px;max-width:62vw;border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.6)">`:`<div style="font-size:42px">${(DB[cid]&&DB[cid].sym)||'🃏'}</div>`}</div>`
+        +`<div style="text-align:center;font-weight:700;color:#e2e8f0;margin-bottom:12px">${escapeHtml(nm)}</div>`
+        +`<div style="display:flex;gap:8px"><button type="button" class="btn-primary" style="flex:1;padding:10px" data-mg="top">KEEP ON TOP</button><button type="button" class="btn-gray" style="flex:1;padding:10px" data-mg="bottom">PUT ON BOTTOM</button></div>`;
+      const pick=(b)=>{ takeModalCancel(); closeAllModals(); fin(b); done(); };
+      body.querySelector('[data-mg="top"]').onclick=()=>pick(false);
+      body.querySelector('[data-mg="bottom"]').onclick=()=>pick(true);
+      showModalEl('🧪 Multiverse Genius', body, {forceHuman:true});
+      armModalCancel(()=>{ fin(false); done(); });   // closing it = keep it on top
+    });
+  } else fin(aiMultiverseBottom(p, P.deck[P.deck.length-1]));
+}
 function aiVoidToll(p){
   const pl=G.players[p]; if(!pl) return null;
   const card=pl.hand.find(f=>f.cid==='void_toll_bse'); const toll=card?Math.max(0,(DB.void_toll_bse.cost||0)+(card.costMod||0)+handCostMod(p,card)):1;
@@ -25355,6 +25577,11 @@ function aiScoreAbility(p, fc, abl, src){
     const _amt=f=>statusActive(f,'confuse')?4:2; const _k=_es.filter(e=>(e.fc.currentHP||0)<=Math.max(0,_amt(e.fc)-(e.fc.nullify||0))).length;
     const _wait=hasAbilityLabel(fc,'Blinding Light')&&!(fc.abilityUsed&&fc.abilityUsed['Blinding Light'])&&pl.energy>=cost+2&&!_es.some(e=>statusActive(e.fc,'confuse'));
     return 7+_k*12+(_es.some(e=>statusActive(e.fc,'confuse'))?6:0)-(_wait?5:0); }
+  if(abl.label==='Portal Gun'){ if(ablCooldownLeft(fc,abl)>0) return -1; const _b=aiPortalGunPick(p,portalGunTargets(p)); if(!_b||_b._v<5) return -1; return 12+Math.min(20,Math.round(_b._v)); }   // build 10.67 · Rick Sanchez
+  if(abl.label==='Dimension Hop'){ const _m=pl.field.filter(f=>isChar(DB[f.cid])&&!f._hopWard); if(!_m.length) return -1;   // build 10.67 · Rick Sanchez
+    const _t=aiDimensionHopPick(p,_m); if(!_t) return -1; if(_t.tapped&&usableAbilitiesOf(p,Object.assign({},_t,{tapped:false}),false).length) return 20;
+    return (aiOppTargetThreat(p)&&aiFcValue(_t)>=10)?8+Math.min(10,Math.round(aiFcValue(_t)*.5)):-1; }
+  if(abl.label==='Wellspring Pulse'){ const _w=aiWellspringPick(p); return _w?14+_w.s:-1; }   // build 10.67 · Heartroot Talisman
   if(abl.label==='Evolved Atomic Breath'){ if(ablCooldownLeft(fc,abl)>0) return -1; const _l=aiAtomicTargets(p); if(!_l.length) return -1;   // build 10.65 · Godzilla (2024)
     const _b=aiSkyscraperPick(p,_l,4,4); if(!_b) return -1; const _f=_b.fc, _k=(_f.currentHP||0)<=Math.max(0,4-(_b.loc?0:(_f.nullify||0))); return 10+(_k?(_b.loc?10:16):4); }
   if(abl.label==='Divine Mirror'){ if(src==='mirror') return -1; const _b=aiDivineMirrorBest(p,fc,aiEnemyChars(p).map(e=>e.fc)); return _b?_b.s:-1; }   // build 10.65 · Virora (SSB)
@@ -25522,6 +25749,7 @@ function aiEnumerateActions(p){
       const healEq=/heal|restore|cure/.test(t);
       if(c.persistent===false&&healEq&&!wounded.length) return;   // consumable heal with nobody hurt
       let s=(healEq?(wounded.length?44:0):28)+cost*.8+((c.abilities||[]).length)*2;
+      if(c.id==='heartroot_talisman_bse') s=Math.max(s,30+(pl.herald&&!isHeraldBroken(pl.herald)&&(pl.herald.currentHP||0)<aiMaxHP(pl.herald)?8:0));   // build 10.67: a lasting heal, worth having early
       if(!healEq&&chars.some(aiReady)) s+=4;
       acts.push(Object.assign({score:s,label:'equip '+c.name},base()));
     } else if(isInst(c)){
@@ -25545,6 +25773,7 @@ function aiEnumerateActions(p){
       else if(c.id==='gather_the_court_hoc'){ if((pl.deck||[]).some(id=>DB[id]&&isChar(DB[id])&&DB[id].type!=='herald'&&!DB[id].transformOnly&&(DB[id].cost||0)<=4)) s=28+(chars.length<2?8:0); }
       else if(c.id==='rebuild_sadala_bse'){ const _h=chars.reduce((n,f)=>n+Math.max(0,Math.min(isSaiyanChar(DB[f.cid])?2:1,aiMaxHP(f)-(f.currentHP||0))),0); if(_h>=2) s=24+Math.min(18,_h*3); }   // build 10.60
       else if(c.id==='void_toll_bse'){ const _v=aiVoidToll(p); if(_v) s=_v.score; }   // build 10.60
+      else if(c.id==='grave_coronation_bse'){ const _g=aiGraveCoronation(p); if(_g) s=_g.score; }   // build 10.67
       else if(c.id==='nature_focus'){ s=60; }
       else { s=(/damage|destroy|freeze|burn/.test(t)?(enemies.length?34:-1):(/heal/.test(t)?(wounded.length?34:-1):26)); }
       if(s>0) acts.push(Object.assign({score:s,label:'instant '+c.name},base()));
@@ -31979,7 +32208,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.66';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.67';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
