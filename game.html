@@ -8641,6 +8641,94 @@ body.po2-open #fullcard-modal{z-index:400}
 #forge-screen.fg-in .fg-modes,#forge-screen.fg-in .fg-main{animation:fg-rise .55s .12s cubic-bezier(.2,.85,.3,1) backwards}
 @keyframes fg-stamp{from{opacity:0;letter-spacing:.8em;filter:blur(6px)}}
 @keyframes fg-rise{from{opacity:0;transform:translateY(16px)}}
+/* ═══ CARD CONTROL (build 10.66) — the admin Card Manager on the Forge's look: switch cards on/off for play ═══ */
+#admin-card-manager-screen{--fg-ink:#f1e9d6;--fg-mute:#a99cc4;--fg-dim:#6f6488;--fg-gold:#e8c570;--fg-gold2:#f7e3a6;--fg-vio:#a855f7;--fg-vio2:#6d28d9;--fg-ember:#ff8a3d;--fg-line:rgba(232,197,112,.2);--fg-panel:rgba(14,9,26,.78);--cm-on:#4ade80;--cm-off:#f87171;
+  padding:58px 16px 18px;color:var(--fg-ink);min-height:100vh;box-sizing:border-box}
+#admin-card-manager-screen .cm-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(55% 45% at 88% -8%,rgba(74,222,128,.13),transparent 62%),radial-gradient(55% 45% at 8% 108%,rgba(248,113,113,.14),transparent 62%),radial-gradient(70% 55% at 50% -12%,rgba(124,58,237,.3),transparent 64%),
+  repeating-linear-gradient(115deg,rgba(255,255,255,.012) 0 2px,transparent 2px 14px),#07050d}
+#admin-card-manager-screen .fg-wrap{max-width:1500px;margin:0 auto;position:relative}
+#admin-card-manager-screen .cm-pane{display:none}
+#admin-card-manager-screen[data-tab="cards"] .cm-pane[data-pane="cards"],#admin-card-manager-screen[data-tab="sets"] .cm-pane[data-pane="sets"],#admin-card-manager-screen[data-tab="log"] .cm-pane[data-pane="log"]{display:block}
+.cm-stats{margin-left:auto;display:flex;gap:8px}
+.cm-stat{display:flex;flex-direction:column;align-items:center;min-width:84px;padding:6px 12px;cursor:pointer;color:var(--fg-ink);background:var(--fg-panel);border:1px solid rgba(255,255,255,.1);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.cm-stat:hover{border-color:rgba(232,197,112,.45)}
+.cm-stat b{font-family:'Cinzel',serif;font-size:22px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.cm-stat small{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.18em;color:var(--fg-mute)}
+.cm-stat.on b{color:var(--cm-on)}.cm-stat.off b{color:var(--cm-off)}.cm-stat.ex b{color:var(--fg-gold2)}
+.cm-save{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--fg-dim);min-width:84px;text-align:right}
+.cm-save.busy{color:var(--fg-gold2)}.cm-save.ok{color:var(--cm-on)}
+.cm-tabs button.on{color:#fff3d6;border-color:rgba(232,197,112,.7);background:linear-gradient(135deg,rgba(232,197,112,.22),rgba(14,9,26,.85) 70%);box-shadow:inset 0 -2px 0 var(--fg-gold)}
+.cm-st .fg-chip{padding:0 10px}
+.cm-bulk{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 8px;margin:2px 0 8px;background:rgba(0,0,0,.3);border:1px dashed rgba(232,197,112,.22)}
+.cm-bulk button{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.06em;padding:6px 10px;cursor:pointer;color:var(--fg-ink);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14)}
+.cm-bulk button:hover{border-color:rgba(232,197,112,.5)}
+.cm-bulk button.off{color:#fecaca;border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.14)}
+.cm-bulk button.on{color:#bbf7d0;border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.12)}
+.cm-bulk button.ghost{background:none;opacity:.8}
+.cm-bn{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.2em;color:var(--fg-mute);margin-right:4px}
+.cm-bn b{color:var(--fg-gold2);font-size:13px}
+.cm-hint{font-size:10px;color:var(--fg-dim)}
+.cm-sp{flex:1}
+#admin-card-manager-screen .fg-grid{max-height:calc(100vh - 372px);min-height:260px}
+.cm-sym{display:grid;place-items:center;height:100%;font-size:34px}
+.cm-tile.cm-off{border-color:rgba(248,113,113,.38)}
+.cm-tile.cm-off .fg-art img{filter:grayscale(.85) brightness(.42)}
+.cm-band{position:absolute;left:-14%;right:-14%;top:44%;transform:rotate(-24deg);text-align:center;font-style:normal;font-family:'Cinzel',serif;font-weight:900;font-size:11px;letter-spacing:.18em;padding:4px 0;color:#fff;
+  background:linear-gradient(90deg,rgba(185,28,28,.85),rgba(239,68,68,.95),rgba(185,28,28,.85));box-shadow:0 0 14px rgba(239,68,68,.55);pointer-events:none}
+.cm-chk{position:absolute;top:9px;right:9px;width:22px;height:22px;display:grid;place-items:center;padding:0;cursor:pointer;font-size:13px;font-weight:900;color:#140a22;background:rgba(7,5,13,.78);border:1px solid rgba(255,255,255,.4);opacity:0;transition:opacity .15s;z-index:2}
+.cm-tile:hover .cm-chk,.cm-tile:focus-within .cm-chk,.cm-chk.on,#admin-card-manager-screen.cm-picking .cm-chk{opacity:1}
+@media (hover:none){ .cm-chk{opacity:1} }
+.cm-chk.on{background:var(--fg-gold);border-color:var(--fg-gold)}
+.cm-tile.picked{box-shadow:inset 0 0 0 2px var(--fg-gold2)}
+.cm-num{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--fg-mute)}
+.cm-al{font-size:10px;color:var(--fg-gold2)}
+.cm-pill{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.12em;padding:1px 6px;border:1px solid}
+.cm-pill.on{color:var(--cm-on);border-color:rgba(74,222,128,.45)}
+.cm-pill.off{color:var(--cm-off);border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.12)}
+.cm-id{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--fg-dim);margin-top:2px}
+.cm-state{margin:12px 0 10px;padding:8px 12px;text-align:center;border:1px solid;display:flex;flex-direction:column;gap:2px}
+.cm-state b{font-family:'Cinzel',serif;font-size:15px;letter-spacing:.2em}
+.cm-state small{font-size:10px;color:var(--fg-mute)}
+.cm-state.on{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.08)}.cm-state.on b{color:var(--cm-on)}
+.cm-state.off{border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.1)}.cm-state.off b{color:var(--cm-off)}
+.fg-go.cm-go-off{color:#fff;background:linear-gradient(180deg,#fca5a5,#ef4444 55%,#991b1b);box-shadow:0 0 20px rgba(239,68,68,.45)}
+.fg-go.cm-go-on{color:#052e16;background:linear-gradient(180deg,#bbf7d0,#4ade80 55%,#15803d);box-shadow:0 0 20px rgba(74,222,128,.45)}
+.cm-sec{margin-top:14px;padding-top:10px;border-top:1px solid var(--fg-line)}
+.cm-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.22em;color:var(--fg-gold2);margin-bottom:7px}
+.cm-h small{letter-spacing:.04em;color:var(--fg-dim);font-size:10px}
+.cm-mini{margin-left:auto;background:none;border:1px solid rgba(232,197,112,.3);color:var(--fg-gold2);cursor:pointer;font-size:11px;padding:1px 7px}
+.cm-in{width:100%;box-sizing:border-box;background:rgba(0,0,0,.45);border:1px solid rgba(232,197,112,.25);color:var(--fg-ink);padding:7px 10px;font-family:'Share Tech Mono',monospace;font-size:12px;resize:vertical}
+.cm-dim{font-size:11px;color:var(--fg-dim)}
+.cm-warn{font-size:11px;color:#fcd34d;line-height:1.45}
+.cm-urow{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid rgba(255,255,255,.05)}
+.cm-urow>div{flex:1;min-width:0}
+.cm-urow b{font-size:12px}
+.cm-urow small{display:block;font-size:10px;color:var(--fg-dim);font-family:'Share Tech Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-tag{font-family:'Share Tech Mono',monospace;font-size:8px;letter-spacing:.14em;color:var(--fg-gold2);border:1px solid rgba(232,197,112,.4);padding:0 4px}
+.cm-btn{flex:none;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.06em;padding:6px 9px;cursor:pointer;color:var(--fg-gold2);background:rgba(232,197,112,.08);border:1px solid rgba(232,197,112,.4)}
+.cm-btn:hover{background:rgba(232,197,112,.18)}
+.cm-btn.ok{color:#bbf7d0;border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.1)}
+.cm-allow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.cm-chip{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:4px 4px 4px 9px;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.4);color:#dcfce7}
+.cm-chip button{background:none;border:none;color:#fca5a5;cursor:pointer;font-size:14px;line-height:1;padding:0 4px}
+#cm-found{display:flex;flex-direction:column;gap:3px;margin-top:4px}
+.cm-found{text-align:left;font-size:12px;padding:6px 10px;cursor:pointer;color:var(--fg-ink);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.cm-found:hover:not(:disabled){border-color:rgba(74,222,128,.5)}
+.cm-found:disabled{opacity:.5;cursor:default}
+.cm-zoom{width:100%;margin-top:14px;padding:8px;cursor:pointer;font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.16em;color:var(--fg-mute);background:none;border:1px solid rgba(255,255,255,.12)}
+.cm-zoom:hover{color:var(--fg-ink);border-color:rgba(232,197,112,.4)}
+.cm-log{display:flex;flex-direction:column;gap:4px;max-height:calc(100vh - 230px);overflow:auto}
+.cm-lrow{display:flex;align-items:center;gap:10px;padding:6px 8px;background:rgba(255,255,255,.03);border-left:3px solid rgba(255,255,255,.15);font-size:12px}
+.cm-lrow[data-cid]{cursor:pointer}
+.cm-lrow img{width:30px;aspect-ratio:63/88;object-fit:cover;border-radius:3px}
+.cm-lrow small{display:block;font-size:10px;color:var(--fg-dim);font-family:'Share Tech Mono',monospace;margin-top:2px}
+.cm-lrow.off{border-left-color:var(--cm-off)}.cm-lrow.on{border-left-color:var(--cm-on)}.cm-lrow.allow{border-left-color:var(--fg-gold2)}.cm-lrow.revoke{border-left-color:#a99cc4}
+.cm-li{width:30px;text-align:center;font-size:18px}
+/* players: decks that hold a switched-off card */
+.dk-box .legal.off{color:#f87171;border-color:rgba(248,113,113,.6)}
+.bld-strip.bld-off img{filter:grayscale(1) brightness(.5)}
+@media (max-width:980px){ #admin-card-manager-screen .fg-grid{max-height:none;min-height:0} .cm-stats{margin-left:0;width:100%} .cm-stat{flex:1;min-width:0} .cm-save{order:9;text-align:left} }
 /* profile pill */
 .pf2 .pf-top-cs{margin-left:0;cursor:pointer;font:inherit;color:inherit;border-color:rgba(168,85,247,.45);background:rgba(168,85,247,.1)}
 .pf2 .pf-top-cs img{border-radius:0;filter:drop-shadow(0 0 6px rgba(168,85,247,.7))}
@@ -10081,7 +10169,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.65 · Virora SSJ2 & SSB · Void Rift Shard · King Kong · Godzilla</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.66 · Card Control</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11185,6 +11273,15 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 // ═══════════════════════════════════════════════════════════════════════
 const GAME_BUILD='10.65'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.66', date:'2026-11-29',
+    rules:["WEB_BUILD '10.66'. GAME_BUILD stays '10.65' (no rules change: web and a 10.65 PC still play online).",
+      "CARD CONTROL — A DECK WITH A SWITCHED-OFF CARD CAN'T BE PLAYED: a saved deck holding any card in app_settings 'disabled_cards' can't start any game (vs AI / PvP deck select, online rooms / queue / wagers, Campaign own deck, 2v2, Trial, events, Arcade) for a non-admin, UNLESS the admin allowed that player for that card (card_control.allow[cid][userId]). Cards stay in the deck and the collection. Admins (ADMIN_USER_IDS) can always play everything. Starter (preset) decks are never blocked. The message lists the switched-off cards with the admin's reason (card_control.notes[cid]). deckOffCards(cards) = the unique switched-off cids not allowed for the current user ([] for admins).",
+      "isCardPlayable(cid, strict): admin → true; hidden playtest exclusive → false; on → true; off → true only for allowed players (never when strict). strict=true for generated pools (Draft/Sealed ltCardOk + ltHeralds, Trial recruits trCardOk). Packs (econPlayable), the Forge, Draft packs and fair online random decks still read disabled_cards directly: off means off there even for allowed players. (A local random deck 'from cards you own' uses isCardPlayable, so an allowed player can get the card there.)",
+      "PLAYER UI: deck boxes show '⛔ CARD OFF' instead of 60/60 (not counted as ready; My Decks' ready filter hides them); the deck select hero lists the switched-off cards; the Deck Builder greys those strips out with ⛔ and its bar says '⛔ N CARDS SWITCHED OFF'; online deck dropdowns add '⛔ card switched off'; Campaign's own-deck list skips them.",
+      "ADMIN → CARD CONTROL (was Card Manager), rebuilt on the Court Forge layout. Tabs CARDS / SETS / CHANGES. CARDS: filters (search, set, type, sort; rarity chips, color dots, status chips ALL / ON / OFF / EXCEPTIONS / NEEDS INFO), a bulk bar (tick a card's corner box or Shift-click → SWITCH OFF n / SWITCH ON n; ALL ON / ALL OFF with confirms), the grid (switched-off cards dimmed with a red SWITCHED OFF band; ON/OFF pill, 🔓n allowed players, 📝 reason) and a side panel (bottom sheet on phones): big card, '⛔ SWITCH OFF FOR PLAY' / '✓ SWITCH ON FOR PLAY', set dropdown, REASON (players see it), WHO HAS IT IN A DECK (username, deck names, copies, '🔓 LET THEM PLAY IT'), ALLOWED WHILE OFF chips (× takes it back) + add a player by username. Header stats: on / off / player exceptions (click to filter). Every change saves right away ('SAVED ✓'); CHANGES lists them newest first."],
+    data:["app_settings 'disabled_cards' unchanged: {cid:true}.",
+      "NEW app_settings 'card_control' (public read, admin write, like disabled_cards): {allow:{cid:{userId:username}}, notes:{cid:text up to 140}, log:[{t:ISO, cid or null, a:'off'|'on'|'allow'|'revoke'|'note', u?:username, n?:count for a bulk change}] newest first, up to 120}. Load it with disabled_cards at sign-in.",
+      "SERVER: VCU_Card_Control_Setup.sql adds RPC vcu_card_deck_users(p_cid text) → jsonb [{user_id, username, decks:[deck names], copies}], admin-only (vcu_is_admin()), reading every decks row. Without it the panel says to run the SQL; everything else works."] },
   { build:'10.65', date:'2026-11-28',
     cards:[
       {id:'virora_ssj2_bse', set:'base_set', number:'129/150', rarity:'legend', scan:'Sets/BASE SET/129-150 (Virora SSJ2).png', newAbilities:['Scatter Rampage','Blinding Light'],
@@ -14082,6 +14179,8 @@ function validateDeckForPlay(deckId){
     alert('❌ "'+deck.name+'" only has '+deck.cards.length+'/60 cards. A deck must be exactly 60 cards to play. Finish building it in the Deck Builder first.');
     return false;
   }
+  const _off=(typeof deckOffCards==='function')?deckOffCards(deck.cards):[];   // build 10.66: switched-off cards block the deck
+  if(_off.length){ alert(deckOffMsg(deck.name,_off)); return false; }
   return true;
 }
 
@@ -14204,6 +14303,7 @@ function selectDeck(player,deckId){
           +'<div style="flex:1;text-align:left">'
           +'<div style="font-size:13px;font-weight:700;color:#e2e8f0;margin-bottom:3px">'+deck.name+'</div>'
           +'<div style="font-size:10px;'+(deck.cards.length<60?'color:#f59e0b':' color:#6b7280')+';margin-bottom:4px">'+deck.cards.length+'/60 cards'+(deck.cards.length<60?' ⚠ needs '+(60-deck.cards.length)+' more':' ✓')+'</div>'
+          +(()=>{ const off=(typeof deckOffCards==='function')?deckOffCards(deck.cards):[]; return off.length?'<div style="font-size:10px;color:#f87171;margin-bottom:4px">⛔ '+off.length+' switched-off card'+(off.length===1?'':'s')+' — can\'t play this deck</div>':''; })()
           +(colorPips?'<div style="display:flex;gap:3px">'+colorPips+'</div>':'')
           +'</div>'
           +'<div style="font-size:10px;color:#22c55e;font-weight:700">✓</div>'
@@ -15941,6 +16041,7 @@ function launch2v2(){
     if(id!=='__random__'){
       const d=(typeof SAVED_DECKS!=='undefined')?SAVED_DECKS[id]:null;
       if(d&&d.cards&&d.cards.length<60){ alert(`"${d.name}" for ${seat.key} has only ${d.cards.length}/60 cards. Finish it in the Deck Builder or choose Random.`); return; }
+      if(d&&d.cards&&typeof deckOffCards==='function'){ const off=deckOffCards(d.cards); if(off.length){ alert(deckOffMsg(d.name,off)); return; } }
     }
   }
   if(_v2Setup.mode==='online'){
@@ -31878,7 +31979,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.65';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.66';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
@@ -32821,6 +32922,10 @@ function getCardPool(){
 // Admin always sees and can use everything regardless
 // ═══════════════════════════════════════════════════
 let _disabledCards = {};
+// CARD CONTROL (build 10.66): players the admin lets keep playing a switched-off card, reasons players see, and a change log.
+// app_settings 'card_control' = {allow:{cid:{uid:username}}, notes:{cid:text}, log:[{t,cid,a:'off'|'on'|'allow'|'revoke'|'note',u?,n?}]}
+let _cardCtl = {allow:{}, notes:{}, log:[]};
+function cardCtlNorm(v){ const o=(v&&typeof v==='object')?v:{}; return {allow:(o.allow&&typeof o.allow==='object')?o.allow:{}, notes:(o.notes&&typeof o.notes==='object')?o.notes:{}, log:Array.isArray(o.log)?o.log.slice(0,120):[]}; }
 
 async function loadDisabledCards(){
   if(!_celSB){console.log('[DisabledCards] no supabase client');return;}
@@ -32838,7 +32943,16 @@ async function loadDisabledCards(){
       _disabledCards = {};
     }
   }catch(e){ console.warn('[DisabledCards] load error:', e); }
+  try{ const r=await _celSB.from('app_settings').select('value').eq('key','card_control').maybeSingle();
+    if(r&&r.data&&r.data.value){ try{ _cardCtl=cardCtlNorm(JSON.parse(r.data.value)); }catch(e){ console.warn('[CardControl] parse error:',e); } } }catch(e){ console.warn('[CardControl] load error:',e); }
 }
+async function saveCardControl(){
+  if(!isAdmin()||!_celSB) return false;
+  try{ const {error}=await _celSB.from('app_settings').upsert({key:'card_control',value:JSON.stringify(_cardCtl),updated_at:new Date().toISOString()},{onConflict:'key'});
+    if(error){ console.error('[CardControl] SAVE BLOCKED:',error); alert('Save failed (card_control): '+error.message); return false; }
+    return true; }catch(e){ console.warn('[CardControl] save error:',e); return false; }
+}
+function cardCtlLog(cid,a,extra){ _cardCtl.log.unshift(Object.assign({t:new Date().toISOString(),cid:cid||null,a},extra||{})); if(_cardCtl.log.length>120) _cardCtl.log.length=120; }
 
 async function saveDisabledCards(){
   if(!isAdmin() || !_celSB) return;
@@ -33153,137 +33267,280 @@ async function saveNewsEditor(){
 // PLAYTEST EXCLUSIVES: invisible to anyone who isn't an admin and doesn't own a copy.
 function cardHiddenFor(cid){ const c=DB[cid]; if(!c||!c.exclusive) return false; if(typeof isAdmin==='function'&&isAdmin()) return false; return !((typeof registryCopies==='function'?registryCopies(cid):((typeof _collection!=='undefined'&&_collection[cid])||0))>0); }
 function pteBadge(cid,compact){ const c=DB[cid]; if(!c||c.exclusive!=='playtest') return ''; return compact?'<span class="pte-badge sm">★ PLAYTEST EXCLUSIVE</span>':'<div class="pte-badge"><b>★ PLAYTEST EXCLUSIVE ★</b><span>SUPER ULTRA RARE · ONLY GIVEN TO PLAYTESTERS</span></div>'; }
-function isCardPlayable(cardId){
+// CARD CONTROL (build 10.66): a switched-off card stays playable for the players the admin allowed for it.
+// strict = ignore those exceptions (generated pools: Draft, Trial recruits) — off means off there for everyone but admins.
+function cardAllowedFor(cid,uid){ uid=uid||(typeof _celUserId!=='undefined'?_celUserId:null); const a=_cardCtl&&_cardCtl.allow&&_cardCtl.allow[cid]; return !!(uid&&a&&a[uid]); }
+function isCardPlayable(cardId,strict){
   if(isAdmin()) return true;
   if(cardHiddenFor(cardId)) return false;
-  return !_disabledCards[cardId];
+  if(!_disabledCards[cardId]) return true;
+  return !strict&&cardAllowedFor(cardId);
+}
+// The switched-off cards in a deck that block THIS player from playing it (admins: never; allowed players: not for that card).
+function deckOffCards(cards){
+  if(typeof isAdmin==='function'&&isAdmin()) return [];
+  const seen={}, out=[];
+  (cards||[]).forEach(cid=>{ if(seen[cid]) return; seen[cid]=1; if(_disabledCards[cid]&&!cardAllowedFor(cid)) out.push(cid); });
+  return out;
+}
+function deckOffMsg(name,off,short){
+  const nm=c=>(DB[c]&&DB[c].name)||c, why=c=>{ const n=_cardCtl.notes&&_cardCtl.notes[c]; return n?' — '+n:''; }, them=off.length===1?'it':'them';
+  if(short) return '"'+name+'" has '+(off.length===1?nm(off[0])+', which is':off.length+' cards that are')+' switched off right now. Swap '+them+' out to play this deck.';
+  return '⛔ "'+name+'" can\'t be played right now. '+(off.length===1?'This card is':'These cards are')+' switched off:\n'
+    +off.slice(0,6).map(c=>'• '+nm(c)+why(c)).join('\n')+(off.length>6?'\n• …and '+(off.length-6)+' more':'')
+    +'\n\nThe deck stays saved and you keep your cards. Swap '+them+' out in the Deck Builder, or pick another deck.';
 }
 
-async function adminToggleCardDisabled(cardId){
+async function adminToggleCardDisabled(cardId){ if(!isAdmin()) return; await cmSetOff([cardId],!_disabledCards[cardId]); }
+// Switch cards off (true) or on (false) for everyone but admins — saves both settings and logs it.
+async function cmSetOff(ids,off){
   if(!isAdmin()) return;
-  if(_disabledCards[cardId]){
-    delete _disabledCards[cardId];
-  } else {
-    _disabledCards[cardId] = true;
-  }
-  await saveDisabledCards();
-  renderCardManagerList(); // refresh UI
+  ids=(ids||[]).filter(id=>DB[id]&&(!!_disabledCards[id])!==!!off); if(!ids.length) return;
+  ids.forEach(id=>{ if(off) _disabledCards[id]=true; else delete _disabledCards[id]; });
+  if(ids.length>3) cardCtlLog(null,off?'off':'on',{n:ids.length}); else ids.forEach(id=>cardCtlLog(id,off?'off':'on'));
+  cmSaving(true); await saveDisabledCards(); await saveCardControl(); cmSaving(false);
+  cmRender();
 }
-
 async function adminEnableAllCards(){
   if(!isAdmin()) return;
-  if(!confirm('Re-enable ALL disabled cards? Players will see them again immediately.')) return;
-  _disabledCards = {};
-  await saveDisabledCards();
-  renderCardManagerList();
-  alert('✓ All cards re-enabled.');
+  const ids=Object.keys(_disabledCards); if(!ids.length){ alert('Every card is already on.'); return; }
+  if(!confirm('Switch ALL '+ids.length+' switched-off card'+(ids.length===1?'':'s')+' back on? Players can use them again right away.')) return;
+  await cmSetOff(ids,false);
 }
-
 async function adminDisableAllCards(){
   if(!isAdmin()) return;
-  if(!confirm('⚠ Disable EVERY card except for admin? Players will have no cards available. Use this only to lock down the game temporarily.')) return;
-  getCardPool().forEach(cid => { _disabledCards[cid] = true; });
-  await saveDisabledCards();
-  renderCardManagerList();
-  alert('✓ All cards disabled for non-admins.');
+  if(!confirm('⚠ Switch off EVERY card for everyone but admins? Nobody else will be able to build or play. Use this only to lock the game down for a while.')) return;
+  await cmSetOff(getCardPool(),true);
 }
 
-function renderCardManagerList(){
-  const container = document.getElementById('admin-card-manager-list');
-  const stats = document.getElementById('admin-card-manager-stats');
-  if(!container) return;
-  const filter = (document.getElementById('admin-card-filter')?.value || '').toLowerCase().trim();
-  const typeFilter = document.getElementById('admin-card-type-filter')?.value || 'all';
-  const statusFilter = document.getElementById('admin-card-status-filter')?.value || 'all';
-  const setFilter = document.getElementById('admin-card-set-filter')?.value || 'all';
-  // Keep the Set filter dropdown options in sync with the registry
-  const setSel=document.getElementById('admin-card-set-filter');
-  if(setSel){
-    const want=['all','__none__'].concat(_cardSets.map(s=>s.id));
-    const have=[...setSel.options].map(o=>o.value);
-    if(want.join('|')!==have.join('|')){
-      const cur=setSel.value;
-      setSel.innerHTML='<option value="all">All Sets</option><option value="__none__">— Unassigned —</option>'
-        +_cardSets.map(s=>'<option value="'+s.id+'">'+s.name+'</option>').join('');
-      setSel.value=want.includes(cur)?cur:'all';
-    }
-  }
-
-  const allCards = Object.keys(DB).filter(id => {
-    const c = DB[id];
-    return c && !c.isToken && c.type !== 'token' && c.type !== 'system';
-  });
-
-  let enabledCount = 0, disabledCount = 0;
-  allCards.forEach(id => {
-    if(_disabledCards[id]) disabledCount++; else enabledCount++;
-  });
-  if(stats){
-    stats.innerHTML = '<span style="color:#22c55e">✓ '+enabledCount+' enabled</span> · <span style="color:#fca5a5">✗ '+disabledCount+' disabled</span> · <span style="color:#9ca3af">'+allCards.length+' total</span>';
-  }
-
-  // Filter
-  const filtered = allCards.filter(id => {
-    const c = DB[id];
-    if(typeFilter !== 'all'){ const _et=c.transformOnly?'transform':c.type; if(_et !== typeFilter) return false; }
-    if(statusFilter === 'enabled' && _disabledCards[id]) return false;
-    if(statusFilter === 'disabled' && !_disabledCards[id]) return false;
-    if(statusFilter === 'needsinfo'){ const m=(typeof cardMeta==='function')?cardMeta(id):{}; if(m.number&&getCardSet(id)&&m.quote&&m.bio) return false; }
-    if(setFilter !== 'all'){ const cs=getCardSet(id); if(setFilter==='__none__'){ if(cs) return false; } else if(cs!==setFilter) return false; }
-    if(filter){
-      const hay = (c.name + ' ' + (c.color || '') + ' ' + (c.race || '') + ' ' + (c.subtypes || []).join(' ')).toLowerCase();
-      if(!hay.includes(filter)) return false;
-    }
-    return true;
-  });
-
-  container.innerHTML = '';
-  if(filtered.length === 0){
-    container.innerHTML = '<div style="text-align:center;color:#6b7280;padding:30px;font-style:italic">No cards match filter.</div>';
-    return;
-  }
-
-  // Group by color for cleaner display
-  const sorted = filtered.sort((a,b) => {
-    const ca = DB[a], cb = DB[b];
-    if((ca.color||'') !== (cb.color||'')) return (ca.color||'').localeCompare(cb.color||'');
-    return ca.name.localeCompare(cb.name);
-  });
-
-  sorted.forEach(id => {
-    const c = DB[id];
-    const disabled = !!_disabledCards[id];
-    const curSet = getCardSet(id);
-    const colDef = c.color && COLOR_DEFS && COLOR_DEFS[c.color] ? COLOR_DEFS[c.color] : null;
-    const url = (typeof getImg === 'function') ? getImg(id) : null;
-    const row = document.createElement('div');
-    row.className = 'admin-card-row' + (disabled ? ' disabled' : '');
-    row.innerHTML =
-      '<div class="admin-card-thumb" onclick="showFullCard(\''+id+'\',null)" title="Click to zoom" style="cursor:zoom-in">'
-        + (url ? '<img src="'+url+'" alt=""/>' : '<span>'+(c.sym || '?')+'</span>')
-      + '</div>'
-      + '<div class="admin-card-info">'
-        + '<div class="admin-card-name">'+c.name+'</div>'
-        + '<div class="admin-card-meta">'
-          + (colDef ? '<span style="color:'+colDef.hex+'">●</span> ' : '')
-          + (c.type || '').toUpperCase()
-          + ' · cost '+(c.cost ?? '-')
-          + (c.atk!=null ? ' · '+c.atk+'/'+c.hp : '')
-          + (curSet ? ' · <span style="color:#c8a0ff">'+setLabel(curSet)+'</span>' : ' · <span style="color:#6b7280">No Set</span>')
-        + '</div>'
-        + '<div class="admin-card-id">'+id+'</div>'
-      + '</div>'
-      + '<select class="admin-input admin-card-set-select" title="Assign set" onchange="assignCardSet(\''+id+'\',this.value)" style="width:auto;min-width:130px;font-size:11px;padding:6px 8px">'
-        + '<option value=""'+(curSet===''?' selected':'')+'>— No Set —</option>'
-        + _cardSets.map(s=>'<option value="'+s.id+'"'+(curSet===s.id?' selected':'')+'>'+s.name+'</option>').join('')
-      + '</select>'
-      + '<button class="admin-card-action-btn zoom" onclick="showFullCard(\''+id+'\',null)" title="Zoom into card">🔍</button>'
-      + '<button class="admin-card-toggle-btn '+(disabled ? 'enable' : 'disable')+'" onclick="adminToggleCardDisabled(\''+id+'\')">'
-        + (disabled ? '✓ ENABLE' : '✗ DISABLE')
-      + '</button>';
-    container.appendChild(row);
-  });
+// ═══════════════════════════════════════════════════════════════════════════
+// CARD CONTROL (build 10.66) — the Card Manager rebuilt on the Forge's look. Grid + side panel: switch a card on/off
+// for play, its set, a reason players see, who has it in a deck (RPC vcu_card_deck_users — VCU_Card_Control_Setup.sql)
+// and the players allowed to keep playing it while it's off. Tabs: CARDS · SETS · CHANGES.
+// ═══════════════════════════════════════════════════════════════════════════
+let _cm={q:'',set:'all',type:'all',rar:'all',col:'all',st:'all',sort:'num',sel:null,pick:{},tab:'cards',users:{},shown:[]};
+const CM_TYPES=[['all','All types'],['base_char','Base Characters'],['char','Characters'],['transform','Transformations'],['team','Teams'],['herald','Heralds'],['location','Locations'],['equipment','Equipment'],['instant','Instants'],['energy_card','Energy Cards']];
+const CM_COLORS=[['purple','#a855f7'],['red','#ef4444'],['blue','#3b82f6'],['green','#22c55e'],['yellow','#facc15'],['black','#52525b'],['white','#f1f5f9']];
+function cmAll(){ return Object.keys(DB).filter(id=>{ const c=DB[id]; return c&&!c.isToken&&c.type!=='token'&&c.type!=='system'; }); }
+function cmType(id){ const c=DB[id]; return c.transformOnly?'transform':c.type; }
+function cmRar(id){ const c=DB[id]; if(c&&c.type==='herald') return 'herald'; return (typeof craftRarity==='function'?craftRarity(id):(c&&c.rarity))||'common'; }
+function cmHex(id){ const r=cmRar(id); return (typeof RARITY_DEFS!=='undefined'&&RARITY_DEFS[r]&&RARITY_DEFS[r].hex)||'#e8c570'; }
+function cmColors(id){ const c=DB[id]||{}; return Array.isArray(c.colors)&&c.colors.length?c.colors:(c.color?[c.color]:[]); }
+function cmAllowN(id){ const a=_cardCtl.allow[id]; return a?Object.keys(a).length:0; }
+function cmLastLog(id){ return (_cardCtl.log||[]).find(l=>l.cid===id&&(l.a==='off'||l.a==='on')); }
+function cmWhen(t){ const d=new Date(t); if(isNaN(d)) return ''; const days=Math.floor((Date.now()-d.getTime())/86400000);
+  return days<=0?'today':days===1?'yesterday':days<30?days+' days ago':'on '+d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}); }
+function cmEsc(v){ return String(v==null?'':v).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function cmSaving(on){ const el=document.getElementById('cm-save'); if(!el) return; el.textContent=on?'SAVING…':'SAVED ✓'; el.className='cm-save '+(on?'busy':'ok');
+  clearTimeout(cmSaving._t); if(!on) cmSaving._t=setTimeout(()=>{ el.textContent=''; el.className='cm-save'; },2200); }
+function cmEntries(){
+  let ids=cmAll();
+  if(_cm.set!=='all') ids=ids.filter(id=>{ const st=getCardSet(id); return _cm.set==='__none__'?!st:st===_cm.set; });
+  if(_cm.type!=='all') ids=ids.filter(id=>cmType(id)===_cm.type);
+  if(_cm.rar!=='all') ids=ids.filter(id=>cmRar(id)===_cm.rar);
+  if(_cm.col!=='all') ids=ids.filter(id=>cmColors(id).includes(_cm.col));
+  if(_cm.st==='on') ids=ids.filter(id=>!_disabledCards[id]);
+  else if(_cm.st==='off') ids=ids.filter(id=>_disabledCards[id]);
+  else if(_cm.st==='allow') ids=ids.filter(id=>cmAllowN(id)>0);
+  else if(_cm.st==='needsinfo') ids=ids.filter(id=>{ const m=(typeof cardMeta==='function')?cardMeta(id):{}; return !(m.number&&getCardSet(id)&&m.quote&&m.bio); });
+  if(_cm.q){ const q=_cm.q.toLowerCase(); ids=ids.filter(id=>{ const c=DB[id], m=(typeof cardMeta==='function')?cardMeta(id):{}; return (c.name+' '+id+' '+(m.number||'')+' '+(c.subtypes||[]).join(' ')+' '+(c.race||'')).toLowerCase().includes(q); }); }
+  const sets=(typeof _cardSets!=='undefined'?_cardSets:[]), setIdx=id=>{ const i=sets.findIndex(x=>x.id===getCardSet(id)); return i<0?999:i; };
+  const num=id=>{ const m=(typeof cardMeta==='function')?cardMeta(id):{}; return typeof cardNumberSort==='function'?cardNumberSort(m.number):0; };
+  const byNum=(a,b)=>setIdx(a)-setIdx(b)||num(a)-num(b)||DB[a].name.localeCompare(DB[b].name);   // set order (as in SETS), then card number
+  if(_cm.sort==='name') ids.sort((a,b)=>DB[a].name.localeCompare(DB[b].name));
+  else if(_cm.sort==='off') ids.sort((a,b)=>(+!!_disabledCards[b])-(+!!_disabledCards[a])||byNum(a,b));
+  else if(_cm.sort==='recent'){ const t=id=>{ const l=cmLastLog(id); return l?l.t:''; }; ids.sort((a,b)=>t(b).localeCompare(t(a))||byNum(a,b)); }
+  else ids.sort(byNum);
+  return ids;
 }
+function renderCardManagerList(){ cmRender(); }   // older callers (set changes) still use this name
+function cmRender(){
+  const sc=document.getElementById('admin-card-manager-screen'); if(!sc) return;
+  sc.dataset.tab=_cm.tab;
+  sc.querySelectorAll('[data-cmt]').forEach(b=>{ const on=b.dataset.cmt===_cm.tab; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); });
+  cmStats();
+  if(_cm.tab==='sets'){ renderCardSetManager(); return; }
+  if(_cm.tab==='log'){ cmRenderLog(); return; }
+  cmRenderFilters(); cmRenderGrid(); cmRenderPanel();
+}
+function cmTab(t){ if(_cm.tab===t) return; _cm.tab=t; cmCloseSheet(); cmRender(); }
+function cmSet(k,v){ _cm[k]=v; if(k==='q') cmRenderGrid(); else { cmRenderFilters(); cmRenderGrid(); } }
+function cmFilter(st){ _cm.st=st; _cm.tab='cards'; cmRender(); }
+function cmStats(){
+  const all=cmAll(), off=all.filter(id=>_disabledCards[id]).length, ex=Object.keys(_cardCtl.allow).reduce((n,c)=>n+cmAllowN(c),0);
+  const el=document.getElementById('cm-stats'); if(!el) return;
+  el.innerHTML=`<button type="button" class="cm-stat on" onclick="cmFilter('on')" title="Show the cards that are on"><b>${all.length-off}</b><small>ON FOR PLAY</small></button>`
+    +`<button type="button" class="cm-stat off" onclick="cmFilter('off')" title="Show the switched-off cards"><b>${off}</b><small>SWITCHED OFF</small></button>`
+    +`<button type="button" class="cm-stat ex" onclick="cmFilter('allow')" title="Show cards with allowed players"><b>${ex}</b><small>PLAYER EXCEPTIONS</small></button>`;
+}
+function cmRenderFilters(){
+  const sets=(typeof _cardSets!=='undefined'?_cardSets:[]);
+  const ss=document.getElementById('cm-set'); if(ss){ const want='all|'+sets.map(x=>x.id).join('|')+'|__none__';
+    if(ss.dataset.k!==want){ ss.innerHTML='<option value="all">All sets</option>'+sets.map(x=>`<option value="${cmEsc(x.id)}">${cmEsc(x.name)}</option>`).join('')+'<option value="__none__">— No set —</option>'; ss.dataset.k=want; }
+    ss.value=_cm.set; if(ss.value!==_cm.set){ _cm.set='all'; ss.value='all'; } }
+  const ts=document.getElementById('cm-type'); if(ts){ if(!ts.options.length) ts.innerHTML=CM_TYPES.map(([k,t])=>`<option value="${k}">${t}</option>`).join(''); ts.value=_cm.type; }
+  const so=document.getElementById('cm-sort'); if(so) so.value=_cm.sort;
+  const q=document.getElementById('cm-q'); if(q&&q.value!==_cm.q) q.value=_cm.q;
+  const RD=(typeof RARITY_DEFS!=='undefined'?RARITY_DEFS:{});
+  const rl=[['all','ALL','#e8c570'],['common','C'],['uncommon','U'],['rare','R'],['legend','L'],['mythic','M'],['secret','SR'],['herald','👑','#f7e3a6']];
+  const rar=document.getElementById('cm-rar'); if(rar) rar.innerHTML=rl.map(([k,t,c])=>`<button type="button" class="fg-chip${_cm.rar===k?' on':''}" style="--c:${c||(RD[k]||{}).hex||'#e8c570'}" title="${k==='all'?'All rarities':k==='herald'?'Heralds':cmEsc((RD[k]||{}).label||k)}" onclick="cmSet('rar','${k}')">${t}</button>`).join('');
+  const col=document.getElementById('cm-col'); if(col) col.innerHTML=`<button type="button" class="fg-chip fg-dot all${_cm.col==='all'?' on':''}" title="All colors" aria-label="All colors" onclick="cmSet('col','all')"></button>`
+    +CM_COLORS.map(([k,c])=>`<button type="button" class="fg-chip fg-dot${_cm.col===k?' on':''}" style="--c:${c}" title="${k[0].toUpperCase()+k.slice(1)}" aria-label="${k}" onclick="cmSet('col','${k}')"></button>`).join('');
+  const sl=[['all','ALL','#e8c570'],['on','✓ ON','#4ade80'],['off','⛔ OFF','#f87171'],['allow','🔓 EXCEPTIONS','#f7e3a6'],['needsinfo','📜 NEEDS INFO','#93c5fd']];
+  const st=document.getElementById('cm-st'); if(st) st.innerHTML=sl.map(([k,t,c])=>`<button type="button" class="fg-chip${_cm.st===k?' on':''}" data-st="${k}" style="--c:${c}" onclick="cmSet('st','${k}')"${k==='needsinfo'?' title="Missing a number, set, quote or bio in the Registry"':''}>${t}</button>`).join('');
+}
+function cmTileHtml(id){
+  const c=DB[id], m=(typeof cardMeta==='function')?cardMeta(id):{}, off=!!_disabledCards[id], al=cmAllowN(id), img=getImg(id), pk=!!_cm.pick[id];
+  return `<div role="button" tabindex="0" class="fg-tile cm-tile ${off?'cm-off':'cm-on'}${_cm.sel===id?' sel':''}${pk?' picked':''}" data-cid="${id}" onclick="cmPick('${id}',event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();cmPick('${id}',event)}">`
+    +`<div class="fg-art">${img?`<img src="${img}" alt="" loading="lazy">`:`<span class="cm-sym">${c.sym||'?'}</span>`}${off?'<i class="cm-band">SWITCHED OFF</i>':''}</div>`
+    +`<button type="button" class="cm-chk${pk?' on':''}" title="Select for a bulk change" aria-label="Select ${cmEsc(c.name)}" onclick="event.stopPropagation();cmTogglePick('${id}')">${pk?'✓':''}</button>`
+    +`<div class="fg-tname">${cmEsc(c.name)}</div>`
+    +`<div class="fg-tfoot"><span class="fg-gem" style="--rc:${cmHex(id)}"></span><span class="fg-tval cm-num">${m.number?cmEsc(m.number):'—'}</span>`
+    +(al?`<span class="cm-al" title="${al} player${al===1?'':'s'} can keep playing it while it's off">🔓${al}</span>`:'')
+    +(_cardCtl.notes[id]?'<span title="Has a reason">📝</span>':'')
+    +`<span class="cm-pill ${off?'off':'on'}">${off?'OFF':'ON'}</span></div></div>`;
+}
+function cmRenderGrid(){
+  const g=document.getElementById('cm-grid'); if(!g) return;
+  const ids=cmEntries(); _cm.shown=ids;
+  const offN=ids.filter(id=>_disabledCards[id]).length;
+  const cn=document.getElementById('cm-count'); if(cn) cn.textContent=`${ids.length} CARD${ids.length===1?'':'S'} · ${offN} SWITCHED OFF`;
+  cmRenderBulk();
+  g.innerHTML=ids.length?ids.map(cmTileHtml).join(''):'<div class="fg-empty">No cards match these filters.</div>';
+}
+function cmRenderBulk(){
+  const b=document.getElementById('cm-bulk'); if(!b) return;
+  const n=Object.keys(_cm.pick).filter(id=>DB[id]).length;
+  const sc=document.getElementById('admin-card-manager-screen'); if(sc) sc.classList.toggle('cm-picking',n>0);
+  b.innerHTML=`<span class="cm-bn">${n?`<b>${n}</b> SELECTED`:'BULK'}</span>`
+    +`<button type="button" onclick="cmPickShown()">SELECT ALL SHOWN</button>`
+    +(n?`<button type="button" onclick="cmPickClear()">CLEAR</button><button type="button" class="off" onclick="cmBulk(true)">⛔ SWITCH OFF ${n}</button><button type="button" class="on" onclick="cmBulk(false)">✓ SWITCH ON ${n}</button>`
+       :'<span class="cm-hint">Tick a card\'s corner box (or Shift-click it) to change many at once</span>')
+    +`<span class="cm-sp"></span><button type="button" class="on ghost" onclick="adminEnableAllCards()" title="Switch every card back on">✓ ALL ON</button><button type="button" class="off ghost" onclick="adminDisableAllCards()" title="Lock the game: every card off for everyone but admins">⛔ ALL OFF</button>`;
+}
+function cmPick(id,ev){
+  if(ev&&(ev.shiftKey||ev.ctrlKey||ev.metaKey)){ cmTogglePick(id); return; }
+  _cm.sel=id;
+  document.querySelectorAll('#cm-grid .fg-tile').forEach(t=>t.classList.toggle('sel',t.dataset.cid===id));
+  cmRenderPanel(true);
+  const a=document.getElementById('cm-panel'); if(a){ a.scrollTop=0; a.classList.add('open'); }
+  cmLoadUsers(id);
+}
+function cmTogglePick(id){
+  if(_cm.pick[id]) delete _cm.pick[id]; else _cm.pick[id]=1;
+  const t=document.querySelector(`#cm-grid .fg-tile[data-cid="${id}"]`);
+  if(t){ t.classList.toggle('picked',!!_cm.pick[id]); const k=t.querySelector('.cm-chk'); if(k){ k.classList.toggle('on',!!_cm.pick[id]); k.textContent=_cm.pick[id]?'✓':''; } }
+  cmRenderBulk();
+}
+function cmPickShown(){ (_cm.shown||[]).forEach(id=>{ _cm.pick[id]=1; }); cmRenderGrid(); }
+function cmPickClear(){ _cm.pick={}; cmRenderGrid(); }
+function cmCloseSheet(){ const a=document.getElementById('cm-panel'); if(a) a.classList.remove('open'); }
+async function cmBulk(off){
+  const ids=Object.keys(_cm.pick).filter(id=>DB[id]); if(!ids.length) return;
+  const ch=ids.filter(id=>!!_disabledCards[id]!==off);
+  if(!ch.length){ alert((ids.length===1?'It\'s':'They\'re')+' already '+(off?'off':'on')+'.'); return; }
+  if(!confirm((off?'Switch OFF ':'Switch ON ')+ch.length+' card'+(ch.length===1?'':'s')+' for everyone?'+(off?'\n\nSaved decks that hold them can\'t be played until they\'re swapped out (players you allowed are fine). Nobody loses their cards.':''))) return;
+  _cm.pick={}; await cmSetOff(ch,off);
+}
+async function cmToggle(id){
+  if(!isAdmin()||!DB[id]) return;
+  const off=!_disabledCards[id];
+  if(off){ const u=_cm.users[id], al=_cardCtl.allow[id]||{};
+    const n=u&&Array.isArray(u.list)?u.list.filter(p=>!al[p.user_id]&&!(typeof ADMIN_USER_IDS!=='undefined'&&ADMIN_USER_IDS.includes(p.user_id))).length:0;
+    if(n&&!confirm(`${n} player${n===1?' has':'s have'} ${DB[id].name} in a saved deck. Those decks can't be played until it's swapped out (or you allow them below).\n\nSwitch it off?`)) return; }
+  const go=document.getElementById('cm-go'); if(go) go.disabled=true;
+  await cmSetOff([id],off);
+}
+function cmRenderPanel(pop){
+  const a=document.getElementById('cm-panel'); if(!a) return; const id=_cm.sel;
+  const x='<button type="button" class="fg-x" aria-label="Close" onclick="cmCloseSheet()"></button>';
+  if(!id||!DB[id]){ a.innerHTML=x+'<div class="fg-blank"><div style="font-size:44px;opacity:.75">🎴</div><b>CHOOSE A CARD</b>Switch it on or off for play, see who has it in a deck, and pick players who can keep playing it while it\'s off.<br><br><span style="opacity:.8">Admins can always play every card.</span></div>'; return; }
+  const c=DB[id], m=(typeof cardMeta==='function')?cardMeta(id):{}, off=!!_disabledCards[id], r=cmRar(id), RD=(typeof RARITY_DEFS!=='undefined'?RARITY_DEFS:{});
+  const rl=r==='herald'?'HERALD':String((RD[r]||{}).label||r).toUpperCase();
+  const setId=getCardSet(id), tl=(CM_TYPES.find(t=>t[0]===cmType(id))||[0,c.type||''])[1];
+  const last=cmLastLog(id), allow=_cardCtl.allow[id]||{}, sets=(typeof _cardSets!=='undefined'?_cardSets:[]);
+  const stage=(typeof fgStage==='function')?fgStage(id,false,pop):'';
+  a.innerHTML=x+stage
+    +`<div class="fg-meta"><span class="fg-rl" style="color:${cmHex(id)}">◆ ${cmEsc(rl)}</span><h3>${cmEsc(c.name)}</h3><small>${m.number?'No. '+cmEsc(m.number)+' · ':''}${cmEsc(setId?setLabel(setId):'No set')} · ${cmEsc(tl)}</small><div class="cm-id">${id}</div></div>`
+    +`<div class="cm-state ${off?'off':'on'}"><b>${off?'⛔ SWITCHED OFF':'✓ ON FOR PLAY'}</b><small>${last?(last.a==='off'?'Switched off ':'Switched on ')+cmWhen(last.t):(off?'Nobody but admins (and allowed players) can play it':'Everyone can use it')}</small></div>`
+    +`<button type="button" class="fg-go ${off?'cm-go-on':'cm-go-off'}" id="cm-go" onclick="cmToggle('${id}')">${off?'✓ SWITCH ON FOR PLAY':'⛔ SWITCH OFF FOR PLAY'}</button>`
+    +`<p class="fg-note">${off?'It\'s out of packs, the Deck Builder, random decks, Draft and the Forge. Saved decks that hold it can\'t be played, except by the players you allow below. Nobody loses their copies.'
+        :'Switching it off takes it out of packs, the Deck Builder, random decks, Draft and the Forge, and stops saved decks that hold it from being played. Players keep their copies and their decks.'}</p>`
+    +`<div class="cm-sec"><div class="cm-h">SET</div><select class="cm-in" aria-label="Set" onchange="assignCardSet('${id}',this.value)"><option value="">— No set —</option>${sets.map(st=>`<option value="${cmEsc(st.id)}"${setId===st.id?' selected':''}>${cmEsc(st.name)}</option>`).join('')}</select></div>`
+    +`<div class="cm-sec"><div class="cm-h">REASON <small>players see it when a deck is blocked</small></div><textarea class="cm-in" id="cm-note" rows="2" maxlength="140" placeholder="e.g. Being rebalanced, back soon" onchange="cmSaveNote('${id}',this.value)">${cmEsc(_cardCtl.notes[id]||'')}</textarea></div>`
+    +`<div class="cm-sec"><div class="cm-h">WHO HAS IT IN A DECK <button type="button" class="cm-mini" title="Check again" onclick="cmLoadUsers('${id}',true)">↻</button></div><div id="cm-users">${cmUsersHtml(id)}</div></div>`
+    +`<div class="cm-sec"><div class="cm-h">ALLOWED WHILE OFF <small>can build with it and play decks that hold it</small></div>`
+      +`<div class="cm-allow" id="cm-allow">${Object.keys(allow).length?Object.entries(allow).map(([uid,nm])=>`<span class="cm-chip">🔓 ${cmEsc(nm||'player')}<button type="button" title="Take it back" aria-label="Take it back from ${cmEsc(nm||'player')}" onclick="cmRevoke('${id}','${cmEsc(uid)}')">×</button></span>`).join(''):'<span class="cm-dim">Nobody yet.</span>'}</div>`
+      +`<input class="cm-in" id="cm-find" type="search" placeholder="Add a player by username" autocomplete="off" oninput="cmFind(this.value)"><div id="cm-found"></div></div>`
+    +`<button type="button" class="cm-zoom" onclick="showFullCard('${id}',null)">🔍 VIEW FULL CARD</button>`;
+}
+async function cmLoadUsers(id,force){
+  const cur=_cm.users[id];
+  if(cur&&!force&&(cur.loading||Date.now()-cur.at<60000)){ cmPaintUsers(id); return; }
+  if(!_celSB){ _cm.users[id]={err:'offline',at:Date.now()}; cmPaintUsers(id); return; }
+  _cm.users[id]={loading:true,at:Date.now()}; cmPaintUsers(id);
+  try{ const {data,error}=await _celSB.rpc('vcu_card_deck_users',{p_cid:id});
+    if(error){ const t=(error.message||'')+' '+(error.code||''); _cm.users[id]={err:/PGRST202|42883|does not exist|schema cache|Could not find the function/i.test(t)?'nosql':(error.message||'error'),at:Date.now()}; }
+    else { let list=data; if(typeof list==='string'){ try{ list=JSON.parse(list); }catch(e){ list=[]; } } _cm.users[id]={list:Array.isArray(list)?list:[],at:Date.now()}; }
+  }catch(e){ _cm.users[id]={err:(e&&e.message)||'error',at:Date.now()}; }
+  cmPaintUsers(id);
+}
+function cmPaintUsers(id){ if(_cm.sel!==id) return; const el=document.getElementById('cm-users'); if(el) el.innerHTML=cmUsersHtml(id); }
+function cmUsersHtml(id){
+  const u=_cm.users[id];
+  if(!u||u.loading) return '<div class="cm-dim">Checking every saved deck…</div>';
+  if(u.err==='nosql') return '<div class="cm-warn">Run <b>VCU_Card_Control_Setup.sql</b> in Supabase once to see who has a card in a deck.</div>';
+  if(u.err==='offline') return '<div class="cm-dim">Sign in to check decks.</div>';
+  if(u.err) return '<div class="cm-warn">Couldn\'t check decks: '+cmEsc(u.err)+'</div>';
+  if(!u.list.length) return '<div class="cm-dim">Nobody has it in a saved deck.</div>';
+  const allow=_cardCtl.allow[id]||{}, off=!!_disabledCards[id];
+  return u.list.slice().sort((a,b)=>(b.copies||0)-(a.copies||0)).map(p=>{
+    const adm=typeof ADMIN_USER_IDS!=='undefined'&&ADMIN_USER_IDS.includes(p.user_id), ok=!!allow[p.user_id], decks=(p.decks||[]).map(String), cp=+p.copies||0;
+    const btn=adm?'<span class="cm-dim">plays anything</span>'
+      :ok?`<button type="button" class="cm-btn ok" title="Take it back" onclick="cmRevoke('${id}',this.dataset.uid)" data-uid="${cmEsc(p.user_id)}">🔓 ALLOWED · UNDO</button>`
+      :`<button type="button" class="cm-btn" data-uid="${cmEsc(p.user_id)}" data-un="${cmEsc(p.username||'player')}" onclick="cmAllow('${id}',this.dataset.uid,this.dataset.un)">${off?'🔓 LET THEM PLAY IT':'🔓 ALLOW'}</button>`;
+    return `<div class="cm-urow${ok?' ok':''}"><div><b>${cmEsc(p.username||'(no name)')}</b>${adm?' <span class="cm-tag">ADMIN</span>':''}<small title="${cmEsc(decks.join(', '))}">${decks.length} deck${decks.length===1?'':'s'}: ${cmEsc(decks.slice(0,3).join(', '))}${decks.length>3?'…':''} · ${cp} cop${cp===1?'y':'ies'}</small></div>${btn}</div>`;
+  }).join('')+(off?'':'<div class="cm-dim" style="margin-top:6px">It\'s on, so everyone can play it. These players\' decks would be blocked if you switch it off, unless you allow them.</div>');
+}
+async function cmAllow(id,uid,name){
+  if(!isAdmin()||!id||!DB[id]||!uid) return;
+  const nm=String(name||'player').slice(0,40); (_cardCtl.allow[id]=_cardCtl.allow[id]||{})[uid]=nm; cardCtlLog(id,'allow',{u:nm});
+  cmSaving(true); await saveCardControl(); cmSaving(false); cmRender();
+}
+async function cmRevoke(id,uid){
+  if(!isAdmin()) return; const a=_cardCtl.allow[id]; if(!a||!a[uid]) return;
+  const nm=a[uid]; delete a[uid]; if(!Object.keys(a).length) delete _cardCtl.allow[id]; cardCtlLog(id,'revoke',{u:nm});
+  cmSaving(true); await saveCardControl(); cmSaving(false); cmRender();
+}
+async function cmSaveNote(id,v){
+  if(!isAdmin()||!DB[id]) return; v=String(v||'').trim().slice(0,140); if((_cardCtl.notes[id]||'')===v) return;
+  if(v) _cardCtl.notes[id]=v; else delete _cardCtl.notes[id]; cardCtlLog(id,'note');
+  cmSaving(true); await saveCardControl(); cmSaving(false); cmRenderGrid();
+}
+let _cmFindT=null;
+function cmFind(q){
+  clearTimeout(_cmFindT); q=String(q||'').trim().replace(/[%_,()]/g,''); const out=document.getElementById('cm-found'); if(!out) return;
+  if(q.length<2){ out.innerHTML=''; return; }
+  _cmFindT=setTimeout(async()=>{
+    if(!_celSB){ out.innerHTML='<div class="cm-dim">Sign in to search players.</div>'; return; }
+    try{ const {data,error}=await _celSB.from('profiles').select('id,username').ilike('username',q+'%').limit(8);
+      if(error){ out.innerHTML='<div class="cm-warn">'+cmEsc(error.message)+'</div>'; return; }
+      const al=_cardCtl.allow[_cm.sel]||{}, rows=data||[];
+      out.innerHTML=rows.length?rows.map(p=>`<button type="button" class="cm-found" data-uid="${cmEsc(p.id)}" data-un="${cmEsc(p.username||'')}"${al[p.id]?' disabled':''} onclick="cmAllow(_cm.sel,this.dataset.uid,this.dataset.un)">🔓 ${cmEsc(p.username||'(no name)')}${al[p.id]?' · allowed':''}</button>`).join('')
+        :'<div class="cm-dim">No player names start with that.</div>';
+    }catch(e){ out.innerHTML='<div class="cm-warn">'+cmEsc((e&&e.message)||'error')+'</div>'; }
+  },250);
+}
+function cmRenderLog(){
+  const el=document.getElementById('cm-log'); if(!el) return; const L=_cardCtl.log||[];
+  if(!L.length){ el.innerHTML='<div class="fg-empty">No changes yet. Switching cards on or off, allowing players and reasons show up here.</div>'; return; }
+  const ic={off:'⛔',on:'✓',allow:'🔓',revoke:'↩',note:'📝'};
+  el.innerHTML=L.map(l=>{ const nm=l.cid?((DB[l.cid]&&DB[l.cid].name)||l.cid):((l.n||0)+' cards'), img=l.cid&&DB[l.cid]?getImg(l.cid):'', who=cmEsc(l.u||'a player'), N='<b>'+cmEsc(nm)+'</b>';
+    const txt=l.a==='allow'?`<b>${who}</b> can keep playing ${N} while it's off`:l.a==='revoke'?`<b>${who}</b> can no longer play ${N} while it's off`:l.a==='note'?`Reason changed for ${N}`:`${N} switched ${l.a==='off'?'off':'on'}`;
+    const d=new Date(l.t);
+    return `<div class="cm-lrow ${cmEsc(l.a)}"${l.cid&&DB[l.cid]?` data-cid="${l.cid}" onclick="_cm.tab='cards';cmRender();cmPick('${l.cid}')"`:''}>${img?`<img src="${img}" alt="">`:`<span class="cm-li">${ic[l.a]||'•'}</span>`}<div>${ic[l.a]||'•'} ${txt}<small>${cmWhen(l.t)}${isNaN(d)?'':' · '+d.toLocaleString()}</small></div></div>`; }).join('');
+}
+
 
 let _shopSet=null; // currently selected set in the Booster Packs tab (null = set list)
 
@@ -34959,7 +35216,7 @@ async function adminResetCampaignIntroWatched(){
 function openCardManager(){
   if(!isAdmin()){ alert('Admin only'); return; }
   showScreen('admin-card-manager-screen');
-  setTimeout(() => { renderCardSetManager(); renderCardManagerList(); }, 60);
+  setTimeout(() => { renderCardSetManager(); cmRender(); }, 60);   // Card Control (build 10.66)
 }
 
 
@@ -36775,6 +37032,7 @@ function onlineDeckError(id){
   if(!id||!SAVED_DECKS[id]) return 'Please select a deck first.'+(onlineRandomAllowed()?'':' Build one in the Deck Builder.');
   const n=(SAVED_DECKS[id].cards||[]).length;
   if(n<60) return '"'+SAVED_DECKS[id].name+'" has '+n+'/60 cards. A deck must have 60 cards to play online.';
+  { const off=(typeof deckOffCards==='function')?deckOffCards(SAVED_DECKS[id].cards):[]; if(off.length) return deckOffMsg(SAVED_DECKS[id].name,off,true); }   // build 10.66
   return '';
 }
 function onlineDefaultDeck(){
@@ -36786,7 +37044,7 @@ function onlineDefaultDeck(){
 function onlineSetPick(id){ _onlineDeckPick=id||null; try{ if(id) localStorage.setItem('loc_online_deck',id); }catch(e){} }
 function onlineDeckOptions(cur){
   let h=onlineRandomAllowed()?`<option value="__random__"${cur==='__random__'?' selected':''}>🎲 Random Deck · new 60 cards each match</option>`:'';
-  h+=Object.entries(SAVED_DECKS||{}).map(([id,d])=>`<option value="${prEsc(id)}"${cur===id?' selected':''}>${prEsc(d.name)} (${(d.cards||[]).length} cards)</option>`).join('');
+  h+=Object.entries(SAVED_DECKS||{}).map(([id,d])=>`<option value="${prEsc(id)}"${cur===id?' selected':''}>${prEsc(d.name)} (${(d.cards||[]).length} cards)${(typeof deckOffCards==='function'&&deckOffCards(d.cards).length)?' ⛔ card switched off':''}</option>`).join('');
   return h;
 }
 function onlineDeckCards(id){
@@ -38069,7 +38327,7 @@ function showMatchDetail(match){
   // Populate own-deck select
   const ownSel=document.getElementById('campaign-my-deck-select');
   if(ownSel){
-    const decks=Object.entries(SAVED_DECKS).filter(([id,d])=>d.cards&&d.cards.length>=60);
+    const decks=Object.entries(SAVED_DECKS).filter(([id,d])=>d.cards&&d.cards.length>=60&&!(typeof deckOffCards==='function'&&deckOffCards(d.cards).length));
     ownSel.innerHTML=decks.length
       ?decks.map(([id,d])=>'<option value="'+id+'">'+d.name+' ('+d.cards.length+' cards)</option>').join('')
       :'<option value="">No valid 60-card decks</option>';
@@ -38098,6 +38356,7 @@ function startCampaignMatch(){
       alert('Please select a valid 60-card deck or choose the starter deck.');
       return;
     }
+    { const off=(typeof deckOffCards==='function')?deckOffCards(SAVED_DECKS[deckId].cards):[]; if(off.length){ alert(deckOffMsg(SAVED_DECKS[deckId].name,off)); return; } }
     playerDeck=[...SAVED_DECKS[deckId].cards];
   } else {
     playerDeck=generateRandomDeck();
@@ -39835,7 +40094,7 @@ window.addEventListener('load',async()=>{
       <section class="adm-card">
         <h3 class="adm-h">Creator tools</h3>
         <div class="adm-tiles">
-          <button type="button" class="adm-tile" onclick="openCardManager()"><span class="adm-ico">🎴</span><b>Card Manager</b><span>Add and edit cards, sets and images</span></button>
+          <button type="button" class="adm-tile" onclick="openCardManager()"><span class="adm-ico">🎴</span><b>Card Control</b><span>Switch cards on or off for play, player exceptions, sets</span></button>
           <button type="button" class="adm-tile" onclick="openGiftCenter()"><span class="adm-ico">🎁</span><b>Gift Center</b><span>Send rewards, messages and codes</span></button>
           <button type="button" class="adm-tile" onclick="if(typeof openNewsEditor==='function')openNewsEditor()"><span class="adm-ico">📰</span><b>News</b><span>Edit the main menu news slides</span></button>
           <button type="button" class="adm-tile" onclick="if(typeof mmArtManage==='function')mmArtManage()"><span class="adm-ico">🖼</span><b>Menu Art</b><span>Menu card art and backdrop</span></button>
@@ -40550,57 +40809,55 @@ window.addEventListener('load',async()=>{
 <!-- ═══════════════════════════════════════════════════
      ADMIN CARD MANAGER SCREEN
      ═══════════════════════════════════════════════════ -->
-<div id="admin-card-manager-screen" class="screen" style="padding:62px 32px 24px;max-width:1280px;margin:0 auto">
-  <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
-    <button class="btn-gray btn-sm" onclick="showScreen('admin-screen')">← Back</button>
-    <div>
-      <div style="font-family:'Cinzel',serif;font-size:22px;letter-spacing:4px;color:#fbbf24">🎴 CARD MANAGER</div>
-      <div style="font-size:12px;color:#9ca3af;letter-spacing:2px;margin-top:3px">Disable cards to remove them from packs, deck builder, and random decks for all non-admin players. Assign each card to a Set below.</div>
-    </div>
-    <div style="margin-left:auto" id="admin-card-manager-stats">—</div>
-  </div>
-
-  <!-- MANAGE SETS -->
-  <div class="admin-section" style="margin-bottom:14px">
-    <div style="font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:2px;color:#fbbf24;margin-bottom:10px">🗂 MANAGE SETS</div>
-    <div id="card-set-manager-list" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"></div>
-    <div style="display:flex;gap:8px;align-items:center">
-      <input id="new-set-name" class="admin-input" type="text" placeholder="New set name (e.g. Void Prism)" style="max-width:260px"/>
-      <button class="admin-action-btn" onclick="adminAddCardSet()" style="width:auto;padding:9px 16px;font-size:11px">+ ADD SET</button>
-    </div>
-  </div>
-
-  <div class="admin-section">
-    <div class="admin-card-manager-controls">
-      <input id="admin-card-filter" class="admin-input" type="text" placeholder="🔍 Search cards by name, color, race…" oninput="renderCardManagerList()"/>
-      <select id="admin-card-type-filter" class="admin-input" onchange="renderCardManagerList()" style="width:auto;min-width:160px">
-        <option value="all">All Types</option>
-        <option value="base_char">Base Characters</option>
-        <option value="char">Characters</option>
-        <option value="transform">🔄 Transformations</option>
-        <option value="team">Teams</option>
-        <option value="herald">Heralds</option>
-        <option value="location">Locations</option>
-        <option value="equipment">Equipment</option>
-        <option value="instant">Instants</option>
-        <option value="energy_card">Energy Cards</option>
-      </select>
-      <select id="admin-card-status-filter" class="admin-input" onchange="renderCardManagerList()" style="width:auto;min-width:160px">
-        <option value="all">All Status</option>
-        <option value="enabled">✓ Enabled Only</option>
-        <option value="disabled">✗ Disabled Only</option>
-        <option value="needsinfo">📜 Missing Registry Info</option>
-      </select>
-      <select id="admin-card-set-filter" class="admin-input" onchange="renderCardManagerList()" style="width:auto;min-width:160px">
-        <option value="all">All Sets</option>
-        <option value="__none__">— Unassigned —</option>
-      </select>
-      <div style="display:flex;gap:6px">
-        <button class="admin-action-btn" onclick="adminEnableAllCards()" style="width:auto;padding:10px 16px;font-size:11px">✓ ENABLE ALL</button>
-        <button class="admin-action-btn danger" onclick="adminDisableAllCards()" style="width:auto;padding:10px 16px;font-size:11px">✗ DISABLE ALL</button>
+<div id="admin-card-manager-screen" class="screen" data-tab="cards">
+  <div class="cm-bg" aria-hidden="true"></div>
+  <div class="fg-wrap">
+    <header class="fg-top">
+      <button class="fg-back" type="button" onclick="cmCloseSheet();showScreen('admin-screen')">← BACK</button>
+      <div class="fg-title"><h2>CARD CONTROL</h2><small>SWITCH CARDS ON OR OFF FOR PLAY · ADMINS CAN ALWAYS PLAY EVERYTHING</small></div>
+      <span class="cm-save" id="cm-save" aria-live="polite"></span>
+      <div class="cm-stats" id="cm-stats"></div>
+    </header>
+    <nav class="fg-modes cm-tabs" role="tablist" aria-label="Card Control">
+      <button type="button" role="tab" data-cmt="cards" class="on" onclick="cmTab('cards')"><i>🎴</i><span>CARDS<small>On or off for play</small></span></button>
+      <button type="button" role="tab" data-cmt="sets" onclick="cmTab('sets')"><i>🗂</i><span>SETS<small>Create and rename sets</small></span></button>
+      <button type="button" role="tab" data-cmt="log" onclick="cmTab('log')"><i>📜</i><span>CHANGES<small>What changed and when</small></span></button>
+    </nav>
+    <div class="cm-pane" data-pane="cards">
+      <div class="fg-main">
+        <section class="fg-browse" aria-label="Cards">
+          <div class="fg-filters">
+            <input id="cm-q" type="search" placeholder="Search name, number or id" aria-label="Search cards" oninput="cmSet('q',this.value)">
+            <select id="cm-set" aria-label="Set" onchange="cmSet('set',this.value)"></select>
+            <select id="cm-type" aria-label="Type" onchange="cmSet('type',this.value)"></select>
+            <select id="cm-sort" aria-label="Sort" onchange="cmSet('sort',this.value)"><option value="num">Sort: number</option><option value="name">Sort: name</option><option value="off">Sort: off first</option><option value="recent">Sort: recently changed</option></select>
+          </div>
+          <div class="fg-filters">
+            <div class="fg-chips" id="cm-rar" aria-label="Rarity"></div>
+            <div class="fg-chips" id="cm-col" aria-label="Color"></div>
+            <div class="fg-chips cm-st" id="cm-st" aria-label="Status"></div>
+          </div>
+          <div class="cm-bulk" id="cm-bulk"></div>
+          <div class="fg-count" id="cm-count"></div>
+          <div class="fg-grid" id="cm-grid"></div>
+        </section>
+        <aside class="fg-anvil" id="cm-panel" aria-live="polite"></aside>
       </div>
     </div>
-    <div id="admin-card-manager-list" style="max-height:70vh;overflow-y:auto;padding-right:6px"></div>
+    <div class="cm-pane" data-pane="sets">
+      <section class="fg-browse">
+        <div class="cm-h">🗂 MANAGE SETS</div>
+        <div id="card-set-manager-list" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <input id="new-set-name" class="cm-in" type="text" placeholder="New set name (e.g. Void Prism)" style="max-width:280px"/>
+          <button class="cm-btn" type="button" onclick="adminAddCardSet()">+ ADD SET</button>
+        </div>
+        <p class="fg-note" style="text-align:left">Pick a card's set in its panel on the CARDS tab.</p>
+      </section>
+    </div>
+    <div class="cm-pane" data-pane="log">
+      <section class="fg-browse"><div class="cm-log" id="cm-log"></div></section>
+    </div>
   </div>
 </div>
 
@@ -40845,6 +41102,7 @@ function dkColors(cards){ const s=[]; (cards||[]).forEach(cid=>{ (typeof cardCol
 function dkLegal(deck){
   const n=(deck&&deck.cards||[]).length;
   if(deck&&deck.preset) return {cls:'starter',txt:'STARTER · 60'};
+  if(typeof deckOffCards==='function'&&deckOffCards(deck&&deck.cards).length) return {cls:'off',txt:'⛔ CARD OFF'};   // build 10.66
   if(n===60) return {cls:'ok',txt:'60/60 ✓'};
   if(n>60) return {cls:'warn',txt:n+'/60 ✖'};
   return {cls:'warn',txt:n+'/60 ⚠'};
@@ -40868,6 +41126,8 @@ function dkBoxHtml(id,deck,opts){
   </div>`;
 }
 // All decks the player can see: saved (editable) + starter presets (read-only).
+// Ready to play: a starter, or a saved 60-card deck with no switched-off card (build 10.66)
+function dkReady(d){ return !!d&&(!!d.preset||((d.cards||[]).length===60&&!(typeof deckOffCards==='function'&&deckOffCards(d.cards).length))); }
 function dkAllDecks(){
   const out=[];
   Object.entries(SAVED_DECKS).forEach(([id,d])=>{ if(d&&Array.isArray(d.cards)) out.push({id,deck:d}); });
@@ -40905,7 +41165,7 @@ function mdSort(s){ _md.sort=s; document.querySelectorAll('#decks-screen .dk-pil
 function mdList(){
   let list=dkAllDecks();
   if(_md.q) list=list.filter(x=>x.deck.name.toLowerCase().includes(_md.q)||(DB[dkHeraldCid(x.deck.cards)]?.name||'').toLowerCase().includes(_md.q));
-  if(_md.legal) list=list.filter(x=>x.deck.preset||(x.deck.cards||[]).length===60);
+  if(_md.legal) list=list.filter(x=>dkReady(x.deck));
   const hn=x=>DB[dkHeraldCid(x.deck.cards)]?.name||'~';
   list.sort((a,b)=>{
     if(!!b.deck.fav!==!!a.deck.fav) return b.deck.fav?1:-1;
@@ -40921,7 +41181,7 @@ function renderMyDecks(){
   const list=mdList();
   if(_md.sel&&!list.some(x=>x.id===_md.sel)&&!SAVED_DECKS[_md.sel]&&!(typeof PRESET_DECKS!=='undefined'&&PRESET_DECKS[_md.sel])) _md.sel=null;
   const all=dkAllDecks();
-  const sub=document.getElementById('md-sub'); if(sub) sub.textContent=`${Object.keys(SAVED_DECKS).length} DECKS · ${all.filter(x=>x.deck.preset||x.deck.cards.length===60).length} READY TO PLAY`;
+  const sub=document.getElementById('md-sub'); if(sub) sub.textContent=`${Object.keys(SAVED_DECKS).length} DECKS · ${all.filter(x=>dkReady(x.deck)).length} READY TO PLAY`;
   const lp=document.getElementById('md-legal'); if(lp) lp.classList.toggle('on',_md.legal);
   let html=`<div class="dk-box new" onclick="mdNew()"><div class="plus">+</div><div class="t">NEW DECK</div><div class="s">or import a deck code</div></div>`
     +`<div class="dk-box new" onclick="mdRandom()" title="A random deck built only from cards you own — edit it, then save"><div class="plus">🎲</div><div class="t">RANDOM DECK</div><div class="s">from cards you own</div></div>`;
@@ -41223,7 +41483,8 @@ function renderBuilderDeck(){
   ['deck-count-display','deck-count-display-m','deck-count-display-p'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent=total; });
   // deck bar
   const cnt=document.getElementById('bld-cnt'); if(cnt){ cnt.innerHTML=`${total}<small>/60</small>`; cnt.className='cnt'+(total===60?' ok':total>60?' over':''); }
-  const sub=document.getElementById('bld-cnt-sub'); if(sub) sub.textContent=total===0?'EMPTY':total===60?'READY TO PLAY':total>60?(total-60)+' OVER THE LIMIT':'NEEDS '+(60-total)+' MORE';
+  const _bOff=(typeof deckOffCards==='function')?deckOffCards(builderDeck.map(e=>e.cid)):[], _offS={}; _bOff.forEach(c=>{ _offS[c]=1; });   // build 10.66
+  const sub=document.getElementById('bld-cnt-sub'); if(sub) sub.textContent=total===0?'EMPTY':total===60?(_bOff.length?'⛔ '+_bOff.length+' CARD'+(_bOff.length===1?'':'S')+' SWITCHED OFF':'READY TO PLAY'):total>60?(total-60)+' OVER THE LIMIT':'NEEDS '+(60-total)+' MORE';
   const cards=[]; builderDeck.forEach(e=>{ for(let i=0;i<e.count;i++) cards.push(e.cid); });
   const heraldCid=dkHeraldCid(cards);
   if(builderDeck._cover&&!cards.includes(builderDeck._cover)) builderDeck._cover=null;
@@ -41246,9 +41507,9 @@ function renderBuilderDeck(){
     html+=`<div class="bld-col"><div class="hd"><span>${DK_TYPE_LABEL[type]||type.toUpperCase()}</span><b>${n}</b></div>`;
     entries.forEach(e=>{
       const c=DB[e.cid]; const v=e.variant&&e.variant!=='none'?e.variant:'';
-      html+=`<div class="bld-strip${v?' f-'+v:''}" onclick="bldPreview('${e.cid}','${e.variant||'none'}')" oncontextmenu="event.preventDefault();showFullCard('${e.cid}',null,'${e.variant||'none'}')" title="${dkEsc(c.name)}${v?' · '+VARIANT_META[v].label:''}">
+      html+=`<div class="bld-strip${v?' f-'+v:''}${_offS[e.cid]?' bld-off':''}" onclick="bldPreview('${e.cid}','${e.variant||'none'}')" oncontextmenu="event.preventDefault();showFullCard('${e.cid}',null,'${e.variant||'none'}')" title="${dkEsc(c.name)}${v?' · '+VARIANT_META[v].label:''}">
         ${dkImgOrSym(e.cid,'')}
-        <div class="bar"><span class="cost">${type==='herald'?'H':(c.cost||0)}</span><span class="n">${dkEsc(c.name)}${v?' ✦':''}${offColorForHerald(heraldCid,e.cid)?'<span style="color:#f87171" title="Off-color for your Herald: Unstable under Herald / Strict Color Rules"> ⚠</span>':''}</span></div>
+        <div class="bar"><span class="cost">${type==='herald'?'H':(c.cost||0)}</span><span class="n">${dkEsc(c.name)}${v?' ✦':''}${_offS[e.cid]?'<span style="color:#f87171" title="Switched off right now: this deck can\'t be played until it\'s swapped out"> ⛔</span>':''}${offColorForHerald(heraldCid,e.cid)?'<span style="color:#f87171" title="Off-color for your Herald: Unstable under Herald / Strict Color Rules"> ⚠</span>':''}</span></div>
         <div class="ctl"><button style="background:#374151" onclick="event.stopPropagation();removeCardFromBuilder('${e.cid}','${e.variant||'none'}')">−</button><button style="background:#7c3aed" onclick="event.stopPropagation();addCardToBuilder('${e.cid}','${e.variant||'none'}')">+</button></div>
         <div class="x">×${e.count}</div>
       </div>`;
@@ -41318,6 +41579,7 @@ function ds2Hero(){
   st.innerHTML=`<div class="ds2-lbl">PLAYER 1 · DECK</div><div class="ds2-name">${dkEsc(d.name)}</div>
     <div class="kv"><span>HERALD</span><span>${h?dkEsc(DB[h].name):'none'}</span></div>
     <div class="kv"><span>CARDS</span><span style="color:${d.preset||d.cards.length===60?'#4ade80':'#f59e0b'}">${d.cards.length} / 60</span></div>
+    ${(()=>{ const off=(!d.preset&&typeof deckOffCards==='function')?deckOffCards(d.cards):[]; return off.length?`<div class="kv"><span>SWITCHED OFF</span><span style="color:#f87171" title="This deck can't be played until these are swapped out">⛔ ${off.slice(0,3).map(c=>dkEsc(DB[c]?.name||c)).join(', ')}${off.length>3?'…':''}</span></div>`:''; })()}
     <div class="kv"><span>COLORS</span><span>${dkEsc(cols)}</span></div>
     ${d.updatedAt?`<div class="kv"><span>UPDATED</span><span>${new Date(d.updatedAt).toLocaleDateString()}</span></div>`:''}
     <div style="flex:1"></div>
@@ -44345,7 +44607,7 @@ function trRng(seed){ let a=(seed>>>0)||1; return ()=>{ a|=0; a=a+0x6D2B79F5|0; 
 function trShuffle(a,r){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function trPick(a,r){ return a[Math.floor(r()*a.length)]; }
 function trEsc(s){ return typeof escapeHtml==='function'?escapeHtml(String(s==null?'':s)):String(s); }
-function trCardOk(id){ const c=DB[id]; return !!c&&!c.isToken&&c.type!=='token'&&c.type!=='system'&&!c.exclusive&&!c.fusion&&!c.fusionMethodCard&&(typeof isCardPlayable!=='function'||isCardPlayable(id)); }
+function trCardOk(id){ const c=DB[id]; return !!c&&!c.isToken&&c.type!=='token'&&c.type!=='system'&&!c.exclusive&&!c.fusion&&!c.fusionMethodCard&&(typeof isCardPlayable!=='function'||isCardPlayable(id,true)); }
 function trHeraldFor(cols,r){
   const hs=Object.keys(DB).filter(id=>DB[id].type==='herald'&&trCardOk(id));
   const fit=hs.filter(id=>cardColors(id).some(x=>cols.includes(x)));
@@ -44779,10 +45041,10 @@ function ltCardOk(id){
   if(c.type==='energy_card'&&!c.specialEnergy) return false;           // basic Energy is free in the deck builder
   if(c.fusion||c.fusionMethodCard) return false;
   if(c.exclusive&&c.exclusive!=='event') return false;                  // gift-only / Battle Pass cards stay out; event sets are fine
-  return typeof isCardPlayable!=='function'||isCardPlayable(id);        // switched off in Card Manager → never
+  return typeof isCardPlayable!=='function'||isCardPlayable(id,true);   // switched off in Card Control → never (player exceptions don't count here)
 }
 function ltPool(setId){ return Object.keys(DB).filter(id=>ltCardOk(id)&&getCardSet(id)===setId); }
-function ltHeralds(sets){ return Object.keys(DB).filter(id=>{ const c=DB[id]; return c&&c.type==='herald'&&!c.isToken&&sets.includes(getCardSet(id))&&(typeof isCardPlayable!=='function'||isCardPlayable(id)); }); }
+function ltHeralds(sets){ return Object.keys(DB).filter(id=>{ const c=DB[id]; return c&&c.type==='herald'&&!c.isToken&&sets.includes(getCardSet(id))&&(typeof isCardPlayable!=='function'||isCardPlayable(id,true)); }); }
 function ltSets(){
   const list=(typeof _cardSets!=='undefined'&&_cardSets.length)?_cardSets:[{id:'base_set',name:'Base Set'}];
   return list.filter(s=>s.id!=='shop').map(s=>({id:s.id,name:s.name,cards:ltPool(s.id).length,heralds:ltHeralds([s.id]).length})).filter(s=>s.cards>0);
