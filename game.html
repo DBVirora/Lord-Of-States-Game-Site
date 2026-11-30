@@ -10170,7 +10170,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.69 · toll fixes · Blade of Udun · Winter's Approach</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.70 · Iyana</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11272,8 +11272,13 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 //   build, date, cards: [{id, set, number, rarity, scan, newAbilities:[labels]}],
 //   abilities: [labels whose rules changed], screens: [what UI changed], data: [other].
 // ═══════════════════════════════════════════════════════════════════════
-const GAME_BUILD='10.69'; // rules version — must match the opponent's client (web or PC) for online play
+const GAME_BUILD='10.70'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.70', date:'2026-11-30',
+    cards:[{id:'iyana_bse', set:'base_set', number:'118/150', rarity:'common', scan:'Sets/BASE SET/118-150 (Iyana).png', newAbilities:['Violet Fist'], note:"Iyana · Character · Yellow · Common · cost 4 · 3/4 · subtypes ['Martial Artist','Human'] · quote 'Every fighter has a fault line. I find it.' Main menu art: 'Main Menu Images/Iyana.jpg'."}],
+    abilities:["VIOLET FIST (Iyana, triggered): in executeCombatDamage (next to Sun's Judgment) — when she is the attacker and the defender is Paralyzed, the attack deals +3 (log '🟣 Violet Fist'). Damage only, like Sun's Judgment. CPU: aiAttackOptionsFor adds the +3 to her power against a Paralyzed target (so it sees the kill)."],
+    rules:["GAME_BUILD '10.70' (new card: web ↔ PC online needs both on 10.70). WEB_BUILD '10.70'."],
+    data:["Scan: Sets/BASE SET/118-150 (Iyana).png."] },
   { build:'10.69', date:'2026-11-30',
     rules:["GAME_BUILD '10.69' (rules fixes: web ↔ PC online needs both on 10.69). WEB_BUILD '10.69'.",
       "TOLL + CARD COST: an Instant that pays on confirm (Pink Kamehameha, Blade of Udun, Twin Tornadoes, Winter's Approach, Dark Sorcery of Felzyn) passes opts.playCost = ()=>(paid?0:cost) to openEnemyTargetPicker. The picker's button is enabled only when Energy ≥ toll + card cost (own toll: 2 + cost; Gyudagan: tollNeed + cost); the tag says 'need N⚡ with the card'. On click the picker sets _tollExtra = playCost() around canPayEvasionToll, which returns false WITHOUT charging (log 'Need N⚡ — X to get past … and Y for the card.') when Energy < tollNeed + _tollExtra. Before: the toll was taken, then the card couldn't be paid → Energy lost, card still in hand.",
@@ -12594,6 +12599,7 @@ const DEFAULTS={
   grave_coronation_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/090-150%20(Grave%20Coronation).png',
   heartroot_talisman_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/099-150%20(Heartroot%20Talisman).png',
   velody_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/051-150%20(Velody).png',
+  iyana_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/118-150%20(Iyana).png',
   navi_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/055-150%20(Navi).png',
   dark_sorcery_felzyn_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/093-150%20(Dark%20Sorcery%20Of%20Felzyn).png',
   ember_knuckle_wraps_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/094-150%20(Ember%20Knuckle%20Wraps).png',
@@ -13184,6 +13190,10 @@ const DB={
       {label:'Arcane Ascension',type:'passive',cost:0,text:'The first transformation you play each turn costs 1 less Energy.'}],transforms:[]},
   // ── SAIYAN PUP (BSE 053/150) — build 10.51. Yellow Common. Zoomies = Burst Speed. Fetch: when it attacks, if you control another
   //    Saiyan character, draw 1 (triggerFetch from the shared on-attack hook triggerFlameSpiral).
+  // ── IYANA (118/150) — build 10.70. Yellow Common. Violet Fist: her attack on a Paralyzed character is +3 (executeCombatDamage).
+  iyana_bse:{id:'iyana_bse',rarity:'common',name:'Iyana',color:'yellow',charName:'Iyana',subtypes:['Martial Artist','Human'],type:'char',race:'Martial Artist Human',cost:4,atk:3,hp:4,sym:'IYA',setId:'base_set',cardNumber:'118/150',keywords:[],nextForms:[],
+    quote:'Every fighter has a fault line. I find it.',
+    abilities:[{label:'Violet Fist',type:'triggered',cost:0,text:'When Iyana attacks a Paralyzed character, she gets +3 ATK for that attack.'}],transforms:[]},
   // ── VELODY (051/150) — build 10.68. White Common. Astral Calling (entry): look at the top 3; you may put a Royal Saiyan card from among
   //    them into your hand; the rest go on the bottom (velodyCalling).
   velody_bse:{id:'velody_bse',rarity:'common',name:'Velody',color:'white',charName:'Velody',subtypes:['Royal','Saiyan','Astrial'],type:'char',race:'Royal Saiyan Astrial',cost:4,atk:2,hp:5,sym:'VEL',setId:'base_set',cardNumber:'051/150',
@@ -18015,6 +18025,8 @@ function executeCombatDamage(ap,auid,dp,duid){
   const _pb=primalBreakerRoll(afc); atkDmg+=_pb.bonus; const _pierce=_pb.pierce; // 🎲 Tynie
   if(!_pierce) atkDmg=applyWaterStance(dfc, afc, atkDmg); // 🌊 Nisha: an attack on her is 3 weaker (Primal Breaker ignores it)
   // ☀️ SUN'S JUDGMENT (Falcore): its attack on a Paralyzed character deals +2.
+  // 🟣 VIOLET FIST (Iyana, build 10.70): her attack on a Paralyzed character is +3.
+  if(hasAbilityLabel(afc,'Violet Fist')&&statusActive(dfc,'paralyze')){ atkDmg+=3; log(`🟣 Violet Fist: ${DB[afc.cid]?.name} finds the Paralyzed ${DB[dfc.cid]?.name}'s fault line — +3!`,'dmg'); }
   if(hasAbilityLabel(afc,"Sun's Judgment")&&statusActive(dfc,'paralyze')){ atkDmg+=2; log(`☀️ Sun's Judgment: ${DB[afc.cid]?.name} strikes the Paralyzed ${DB[dfc.cid]?.name} for +2!`,'dmg'); }
   // 💥 LEGENDARY ESCALATION (Keon): the banked bonus goes into this attack, then it's spent.
   if(afc._esc>0&&hasAbilityLabel(afc,'Legendary Escalation')){ atkDmg+=afc._esc; log(`💥 Legendary Escalation: ${ac.name} unloads +${afc._esc} damage!`,'dmg'); afc._esc=0; }
@@ -26189,6 +26201,7 @@ function aiAttackOptionsFor(p, afc){
   const pool=guardians.length?guardians:enemies;
   pool.forEach(({fc:t,p:tp})=>{
     const toll=seismicSense(afc)?0:((hasGodlyEvasion(t)||hasAbilityLabel(t,'Velocity Blitz'))?2:0); if(toll&&pl.energy<toll) return;
+    const power=effPower(afc)+(hasAbilityLabel(afc,'Violet Fist')&&statusActive(t,'paralyze')?3:0);   // build 10.70 · Iyana
     const kills=power>=t.currentHP&&!(hasKW(t,'resolve')&&t.currentHP>1);
     const retaliation=(kills&&hasKW(afc,'pursuit'))||primalMuzzled(t,afc)?0:effPower(t)+powerImpactBonus(t);
     const dies=retaliation>=afc.currentHP;
@@ -32563,7 +32576,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.69';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.70';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
