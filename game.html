@@ -7153,6 +7153,7 @@ body.he-shake{ animation:he-shake .45s linear 1; }
 .tc-tile:hover{transform:translateY(-3px);border-color:#22c55e}
 .tc-tile img{width:100%;display:block;border-radius:6px}
 .tc-tile.on{border-color:#22c55e;opacity:.6}
+.tc-tile.tc-no{cursor:default;opacity:.45;filter:grayscale(.6)}.tc-tile.tc-no:hover{transform:none;border-color:var(--border)}
 .tc-ph{height:150px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#6b7280}
 .tc-nm{font-size:9.5px;color:#c4c0dc;text-align:center;margin-top:4px;line-height:1.3}
 .tc-n{position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:#16a34a;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
@@ -10169,7 +10170,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.67 · Grave Coronation · Heartroot Talisman · Rick Sanchez</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.68 · Velody · Navi · Felzyn · Ember Knuckle Wraps · Sparring Weights · Ki Lens · Billy (SSB) · Ilaria</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11271,8 +11272,35 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 //   build, date, cards: [{id, set, number, rarity, scan, newAbilities:[labels]}],
 //   abilities: [labels whose rules changed], screens: [what UI changed], data: [other].
 // ═══════════════════════════════════════════════════════════════════════
-const GAME_BUILD='10.67'; // rules version — must match the opponent's client (web or PC) for online play
+const GAME_BUILD='10.68'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.68', date:'2026-11-30',
+    cards:[
+      {id:'velody_bse', set:'base_set', number:'051/150', rarity:'common', scan:'Sets/BASE SET/051-150 (Velody).png', newAbilities:['Astral Calling'], note:"Velody · Character · White · Common · cost 4 · 2/5 · subtypes ['Royal','Saiyan','Astrial'] · race 'Royal Saiyan Astrial'. Main menu art: 'Main Menu Images/Velody.jpg'."},
+      {id:'navi_bse', set:'base_set', number:'055/150', rarity:'common', scan:'Sets/BASE SET/055-150 (Navi).png', newAbilities:['Light Rush'], note:"Navi · Character · Yellow · Common · cost 3 · 4/3 · Saiyan, Human. Main menu art: 'Main Menu Images/Navi.jpg'."},
+      {id:'dark_sorcery_felzyn_bse', set:'base_set', number:'093/150', rarity:'uncommon', scan:'Sets/BASE SET/093-150 (Dark Sorcery Of Felzyn).png', newAbilities:["Felzyn's Offering"], note:'Dark Sorcery of Felzyn · Instant · Purple · Uncommon · cost 2 · HAND_CHOICE_INSTANTS. No main menu art yet.'},
+      {id:'ember_knuckle_wraps_bse', set:'base_set', number:'094/150', rarity:'common', scan:'Sets/BASE SET/094-150 (Ember Knuckle Wraps).png', newAbilities:['Searing Knuckles'], note:"Ember Knuckle Wraps · Equipment · Red · Common · cost 2 · persistent · EQUIP_GIVES [1,0]. Main menu art: 'Main Menu Images/ember knuckle wraps.jpg'."},
+      {id:'sparring_weights_bse', set:'base_set', number:'098/150', rarity:'common', scan:'Sets/BASE SET/098-150 (Sparring Weights).png', newAbilities:['Drop the Weights'], note:"Sparring Weights · Equipment · White · Common · cost 2 · persistent · +2 Health (EQUIP_GIVES [0,2]). Main menu art: 'Main Menu Images/Sparring Weights.jpg'."},
+      {id:'ki_lens_bse', set:'base_set', number:'100/150', rarity:'common', scan:'Sets/BASE SET/100-150 (Ki Lens).png', newAbilities:['Power Scan'], note:"Ki Lens · Equipment · Blue · Common · cost 2 · persistent · no stats. Main menu art: 'Main Menu Images/ki lens.jpg'."},
+      {id:'billy_ssb_bse', set:'base_set', number:'132/150', rarity:'legend', scan:'Sets/BASE SET/132-150 (Billy SSB).png', newAbilities:['Gyudagan','Skyfall Freeze'], note:"Billy (SSB) · Transformation · Blue · Legend · cost 8 · 7/10 · Saiyan, God · charLine 'billy', formTier 'ssb', path 'god', transformOnly (billy_ssg_bse.nextForms ['ssb']). Main menu art: 'Main Menu Images/Billy SSB.jpg'."},
+      {id:'ilaria_bse', set:'base_set', number:'134/150', rarity:'legend', scan:'Sets/BASE SET/134-150 (Ilaria).png', newAbilities:['Abyssal Discord','Reign of Ruin'], note:"Ilaria · Character · Purple · Legend · cost 7 · 7/8 · subtypes ['Chaos Lord']. Main menu art: 'Main Menu Images/Ilaria.jpg'."}],
+    abilities:[
+      "ASTRAL CALLING (Velody, on entry): take the top 3 (TOP = end of the deck array). People: a window of the 3 (Royal Saiyan cards clickable — isRoyalSaiyanCard — others greyed) + 'Take none'; closing = take none. The picked card goes to the hand, the rest to the bottom. CPU: the best Royal Saiyan by _lookTopScore, else none. The log names only the card taken.",
+      "LIGHT RUSH (Navi, triggered): combatDamageHooks — his combat damage > 0 to a character that survives → Paralyze (the Pressure Points rule).",
+      "FELZYN'S OFFERING (Dark Sorcery of Felzyn, instant, charge on confirm): pick one of your characters (people: chooser shows its Attack), then a target opposing character (openEnemyTargetPicker: tolls / Drunken Stance / Space as usual) → paid → doSacrifice(sac, floor(printed cost / 2)) → the target takes the sacrifice's current Attack (dealDamage) → if the target left the field, draw 1. Closing either window: nothing paid. CPU aiFelzyn: only for a kill; best (14 + 1.2·target value + 4) − sacrifice value (token = 1), score 20 + that when ≥ 8.",
+      "SEARING KNUCKLES (Ember Knuckle Wraps): +1 Attack (EQUIP_GIVES); combatDamageHooks — the holder's combat damage > 0 to a character that survives → Burn.",
+      "DROP THE WEIGHTS (Sparring Weights): +2 Health on attach. Activated, cost 0, attackPhase:true (usable in your main or attack phase, untapped holder): discard one Sparring Weights from the holder → −2 Health (dies at 0), +3 Attack until the end of the turn (fc._weights, tempStatDelta, reset in endTurnFx). Doesn't set usedAbilityThisTurn (no tap for a free ability, the skip-attack bonus stays). People get a confirm when it would destroy the holder. Chip 🏋 Drop the Weights. CPU: only when the holder can attack and +3 turns an attack into a kill (holder Health > 2).",
+      "SEARING KNUCKLES +1 Attack is added in _applyEquipCore (like Void Rift Shard).",
+      "POWER SCAN (Ki Lens, granted to the holder; 2⚡ every other turn — abilityUsed.power_scan_turn, checked before paying; the picker refunds when closed): opposing characters with currentATK > the holder's currentATK → tapped=true and fc._kiLock={skip:1}: untapAll(owner) skips it once (log 'stays tapped this turn') and untaps it the turn after (lock removed). Chip 🔍 Power Scan. CPU: the strongest reachable attacker (Attack ≥ 4) not already locked.",
+      "GYUDAGAN (Billy (SSB), passive): gyudaganOf(target, attacker) = a Gyudagan card on the target's owner's field with _gyuTurn ≠ G.turn (target must be a character; attacker must be an opponent). It joins the ability-toll family: hasAbilityToll = own toll (Godly Evasion family / Air Scooter) OR Gyudagan; tollNeed = 2 per toll (so 4 with both); canPayEvasionToll(ap, t[, attack]) charges tollNeed and marks _gyuTurn = G.turn (first time each turn, paid or not); attacks only count Godly Evasion. Can't pay → gyudaganCancel: the ability is canceled (nothing refunded; the target picker closes) and, when the canceled thing was an ACTIVATED ability (_lastAblCtx, set in activateAbility, cleared by onHandClick / startTurnFx), Billy gets a copy in gainedAbilities {…ability, sourceCid, _gyuCopy:{owner, seen}}: used once (removed when it's paid; a refunded cancel puts it back), otherwise removed at the end of its owner's next turn (seen at startTurnFx(owner), dropped at endTurnFx(owner)). The copy only happens while that ability is still resolving (_abilityUndo live) or from the target picker it opened (_gyuCtx), so pickers opened by anything else never copy. People's target picker: own toll unaffordable → disabled; Gyudagan unaffordable → an ACTIVATED ability may still pick it ('🌀 Gyudagan +2⚡ · you can't pay — it will be canceled'), anything else (an Instant from hand, an entry effect) can't pick it ('need N⚡'). CPU target checks use tollAffordable (never pays while looking).",
+      "SKYFALL FREEZE (Billy (SSB), 3⚡ every other turn — abilityUsed.skyfall_freeze_turn, before paying): target opposing character → applyStatus freeze (1 turn); if its card is a transformation (transformOnly / fusionTransform) → draw 1 (even if the Freeze is resisted). CPU: a transformation first, then the strongest unfrozen attacker.",
+      "ABYSSAL DISCORD (Ilaria, 3⚡ once per turn — normal ability flow; closing the picker refunds): target opposing character; not Confused → Confuse (3 turns); already Confused → fc._abyss={owner, seen}: isAbilitySealed → no activated abilities (menu hidden, CPU skips) until the end of its owner's next turn (seen at startTurnFx(owner), cleared at endTurnFx(owner)). Chip 🌀 Abyssal Discord. CPU: shut down a Confused foe with an activated ability (24+), else Confuse the strongest attacker (14 + its Attack, max +10).",
+      "REIGN OF RUIN (Ilaria, triggered): in rollAttackStatuses' Confusion self-hit (tails → 2 to itself), before the kill check: each opponent of that character's owner draws 1 per Reign of Ruin card on their field."],
+    rules:["GAME_BUILD '10.68' (new cards: web ↔ PC online needs both on 10.68). WEB_BUILD '10.68'.",
+      "CPU FIX: CPU target scoring for Divine Mirror, Skyscraper Smash / Evolved Atomic Breath, Blinding Light, Stellar Barrage and Portal Gun no longer PAYS a Godly Evasion / Air Scooter toll while it's only looking (tollAffordable); the toll is paid once, when the target is picked. All CPU '!hasAbilityToll(t)||energy>=2' checks now use tollNeed(t)."],
+    data:["Scans: Sets/BASE SET/051 (Velody), 055 (Navi), 093 (Dark Sorcery Of Felzyn), 094 (Ember Knuckle Wraps), 098 (Sparring Weights), 100 (Ki Lens), 132 (Billy SSB), 134 (Ilaria).",
+      "Fields: fc._weights, fc._kiLock {skip}, fc._abyss {owner, seen}, fc._gyuTurn, gainedAbilities[]._gyuCopy {owner, seen}.",
+      "No printed quotes on the eight cards."] },
   { build:'10.67', date:'2026-11-29',
     cards:[
       {id:'grave_coronation_bse', set:'base_set', number:'090/150', rarity:'mythic', scan:'Sets/BASE SET/090-150 (Grave Coronation).png', newAbilities:['Crown From Ashes'],
@@ -12558,6 +12586,14 @@ const DEFAULTS={
   void_toll_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/084-150%20(Void%20Toll).png',
   grave_coronation_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/090-150%20(Grave%20Coronation).png',
   heartroot_talisman_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/099-150%20(Heartroot%20Talisman).png',
+  velody_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/051-150%20(Velody).png',
+  navi_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/055-150%20(Navi).png',
+  dark_sorcery_felzyn_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/093-150%20(Dark%20Sorcery%20Of%20Felzyn).png',
+  ember_knuckle_wraps_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/094-150%20(Ember%20Knuckle%20Wraps).png',
+  sparring_weights_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/098-150%20(Sparring%20Weights).png',
+  ki_lens_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/100-150%20(Ki%20Lens).png',
+  billy_ssb_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/132-150%20(Billy%20SSB).png',
+  ilaria_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/134-150%20(Ilaria).png',
   void_rift_shard_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/095-150%20(Void%20Rift%20Shard).png',
   virora_ssj2_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/129-150%20(Virora%20SSJ2).png',
   virora_ssb_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/130-150%20(Virora%20SSB).png',
@@ -12773,8 +12809,16 @@ const DB={
 
   // ── Billy (SSG) — Base Set 006 — God path (Billy base → SSG). Green Saiyan. ──
   billy_ssg_bse:{id:'billy_ssg_bse',rarity:'rare',name:'Billy (SSG)',color:'black',charName:'Billy',charLine:'billy',formTier:'ssg',subtypes:['Saiyan'],type:'char',race:'Saiyan',cost:7,atk:5,hp:6,sym:'SSG',transformOnly:true,setId:'base_set',cardNumber:'006/150',
-    nextForms:[],path:'god',
+    nextForms:['ssb'],path:'god',
     abilities:[{label:'Godly Kamui',type:'activated',cost:6,text:"You may choose 1 character on the opponent's field for 6 energy. You may exile them to the Rift. If so Billy (SSG) is destroyed."},{label:'Saiyan God Healing',type:'triggered',cost:0,text:'Every turn you may flip a coin. If heads you may choose any character on your field to regain +2 health.'}]},
+
+  // ── BILLY (SSB) (132/150) — build 10.68. Blue Legend transformation (god path, from Billy (SSG)). Gyudagan: the first time each turn an
+  //    opponent's ability targets one of your characters it's canceled unless its controller pays 2 more Energy (a toll: hasAbilityToll /
+  //    canPayEvasionToll); canceled → Billy (SSB) gets a one-use copy until the end of your next turn. Skyfall Freeze (3⚡ every other turn):
+  //    Freeze a target opposing character; if it's a transformation, draw 1.
+  billy_ssb_bse:{id:'billy_ssb_bse',rarity:'legend',name:'Billy (SSB)',color:'blue',charName:'Billy',charLine:'billy',formTier:'ssb',subtypes:['Saiyan','God'],type:'char',race:'Saiyan God',cost:8,atk:7,hp:10,sym:'SSB',transformOnly:true,setId:'base_set',cardNumber:'132/150',keywords:[],nextForms:[],path:'god',
+    abilities:[{label:'Gyudagan',type:'passive',cost:0,text:"The first time each turn an opponent's ability targets one of your characters, cancel it unless its controller pays 2 more Energy. If it's canceled, Billy (SSB) can copy it: use it once before the end of your next turn, paying its cost."},
+      {label:'Skyfall Freeze',type:'activated',cost:3,limit:'every_other_turn',text:"Pay 3 Energy: Freeze target opposing character. If it's a transformation, draw 1 card. (Every other turn)"}],transforms:[]},
 
   // ── Aoliath (Base Set 007–008) — green Saiyan; Base → SSJ (Saiyan path) ──
   aoliath_base_bse:{id:'aoliath_base_bse',rarity:'common',name:'Aoliath',color:'red',charName:'Aoliath',charLine:'aoliath',formTier:'base',subtypes:['Saiyan'],type:'base_char',race:'Saiyan',cost:1,atk:2,hp:2,sym:'A',setId:'base_set',cardNumber:'007/150',
@@ -13133,6 +13177,19 @@ const DB={
       {label:'Arcane Ascension',type:'passive',cost:0,text:'The first transformation you play each turn costs 1 less Energy.'}],transforms:[]},
   // ── SAIYAN PUP (BSE 053/150) — build 10.51. Yellow Common. Zoomies = Burst Speed. Fetch: when it attacks, if you control another
   //    Saiyan character, draw 1 (triggerFetch from the shared on-attack hook triggerFlameSpiral).
+  // ── VELODY (051/150) — build 10.68. White Common. Astral Calling (entry): look at the top 3; you may put a Royal Saiyan card from among
+  //    them into your hand; the rest go on the bottom (velodyCalling).
+  velody_bse:{id:'velody_bse',rarity:'common',name:'Velody',color:'white',charName:'Velody',subtypes:['Royal','Saiyan','Astrial'],type:'char',race:'Royal Saiyan Astrial',cost:4,atk:2,hp:5,sym:'VEL',setId:'base_set',cardNumber:'051/150',
+    abilities:[{label:'Astral Calling',type:'triggered',cost:0,text:'When Velody enters, look at the top 3 cards of your deck. You may put a Royal Saiyan card from among them into your hand. Put the rest on the bottom.'}],transforms:[]},
+  // ── NAVI (055/150) — build 10.68. Yellow Common. Light Rush: when Navi deals combat damage to a character that survives, Paralyze it.
+  navi_bse:{id:'navi_bse',rarity:'common',name:'Navi',color:'yellow',charName:'Navi',subtypes:['Saiyan','Human'],type:'char',race:'Saiyan Human',cost:3,atk:4,hp:3,sym:'NAVI',setId:'base_set',cardNumber:'055/150',
+    abilities:[{label:'Light Rush',type:'triggered',cost:0,text:'When Navi deals combat damage to a character, Paralyze it.'}],transforms:[]},
+  // ── ILARIA (134/150) — build 10.68. Purple Legend, Chaos Lord. Abyssal Discord (3⚡ once per turn): Confuse a target opposing character; if it
+  //    was already Confused it also can't use abilities until the end of its owner's next turn (fc._abyss → isAbilitySealed). Reign of Ruin:
+  //    whenever a Confused opposing character hits itself (rollAttackStatuses), draw 1 per Ilaria.
+  ilaria_bse:{id:'ilaria_bse',rarity:'legend',name:'Ilaria',color:'purple',charName:'Ilaria',subtypes:['Chaos Lord'],type:'char',race:'Chaos Lord',cost:7,atk:7,hp:8,sym:'ILA',setId:'base_set',cardNumber:'134/150',
+    abilities:[{label:'Abyssal Discord',type:'activated',cost:3,limit:'once_per_turn',text:"Pay 3 Energy: Confuse target opposing character. If it was already Confused, it also can't use abilities until the end of its owner's next turn. (Once per turn)"},
+      {label:'Reign of Ruin',type:'triggered',cost:0,text:'Whenever a Confused opposing character damages itself, draw 1 card.'}],transforms:[]},
   saiyan_pup_bse:{id:'saiyan_pup_bse',rarity:'common',name:'Saiyan Pup',color:'yellow',charName:'Saiyan Pup',subtypes:['Beast','Saiyan'],type:'char',race:'Beast Saiyan',cost:2,atk:2,hp:1,sym:'PUP',setId:'base_set',cardNumber:'053/150',keywords:['burst_speed'],nextForms:[],
     quote:"Planet Sadala's friendliest K9. First to every fight, last to stop wagging.",
     abilities:[{label:'Zoomies',type:'passive',cost:0,text:'Burst Speed (this card can attack the turn it enters your field).'},
@@ -13144,6 +13201,11 @@ const DB={
   //    (isSaiyanChar — Royal Saiyans count). Not targeted (executeInstantEffect).
   rebuild_sadala_bse:{id:'rebuild_sadala_bse',rarity:'common',name:'Rebuild Sadala',color:'green',charName:'Rebuild Sadala',subtypes:['Instant'],type:'instant',race:'Instant',cost:2,atk:0,hp:0,sym:'🏗️',setId:'base_set',cardNumber:'083/150',nextForms:[],
     abilities:[{label:'Raise the Banners',type:'instant',cost:0,text:'Heal 1 on each of your characters. Your Saiyans heal 2 instead.'}],transforms:[]},
+  // ── DARK SORCERY OF FELZYN (093/150) — build 10.68. Purple Uncommon Instant. Felzyn's Offering: pick one of your characters and a target
+  //    opposing character (charge on confirm) → the character is sacrificed (doSacrifice) → the target takes damage equal to its Attack; if
+  //    that destroys it, you draw 1.
+  dark_sorcery_felzyn_bse:{id:'dark_sorcery_felzyn_bse',rarity:'uncommon',name:'Dark Sorcery of Felzyn',color:'purple',charName:'Dark Sorcery of Felzyn',subtypes:['Instant'],type:'instant',race:'Instant',cost:2,atk:0,hp:0,sym:'🌑',setId:'base_set',cardNumber:'093/150',nextForms:[],
+    abilities:[{label:"Felzyn's Offering",type:'instant',cost:0,text:'Sacrifice one of your characters: Deal damage equal to its ATK to target opposing character. If this destroys that character, draw 1 card.'}],transforms:[]},
   // ── GRAVE CORONATION (090/150) — build 10.67. Purple Mythic Instant. Crown From Ashes: sacrifice one of your characters (doSacrifice,
   //    tokens count) → your Broken Herald flips face up (graveCoronationRestore) with half its max Health, rounded up, and its abilities
   //    back; it can't duel this turn (h._crownTurn). Prizes / Life already lost stay lost. One per game (pl._graveCoronation). Charge on confirm.
@@ -13508,6 +13570,18 @@ const DB={
   //    equipped character attacks, the defending character gets −2 Attack until end of turn (triggerRiftEdge, _fury).
   void_rift_shard_bse:{id:'void_rift_shard_bse',rarity:'uncommon',color:'purple',name:'Void Rift Shard',charName:'Void Rift Shard',subtypes:['Equipment'],type:'equipment',persistent:true,race:'Equipment',cost:3,atk:0,hp:0,sym:'🔮',setId:'base_set',cardNumber:'095/150',nextForms:[],
     abilities:[{label:'Rift-Bound Edge',type:'passive',cost:0,text:'Equipped character gets +1 Attack. Whenever it attacks, the defending character gets −2 Attack until end of turn.'}],transforms:[]},
+  // ── EMBER KNUCKLE WRAPS (094/150) — build 10.68. Red Common Equipment. Searing Knuckles: +1 Attack (EQUIP_GIVES); whenever the holder
+  //    deals combat damage to a character that survives, it's Burned (combatDamageHooks → triggerSearingKnuckles).
+  ember_knuckle_wraps_bse:{id:'ember_knuckle_wraps_bse',rarity:'common',name:'Ember Knuckle Wraps',color:'red',charName:'Ember Knuckle Wraps',subtypes:['Equipment'],type:'equipment',persistent:true,race:'Equipment',cost:2,atk:0,hp:0,sym:'🥊',setId:'base_set',cardNumber:'094/150',
+    abilities:[{label:'Searing Knuckles',type:'passive',cost:0,text:'The equipped character gets +1 ATK. When it deals combat damage to a character, that character is Burned.'}],transforms:[]},
+  // ── SPARRING WEIGHTS (098/150) — build 10.68. White Common Equipment. Drop the Weights: +2 Health (_applyEquipCore / EQUIP_GIVES); during
+  //    your turn (main or attack phase) the holder may discard it: the +2 Health goes, +3 Attack until end of turn (fc._weights). Free; no tap.
+  sparring_weights_bse:{id:'sparring_weights_bse',rarity:'common',name:'Sparring Weights',color:'white',charName:'Sparring Weights',subtypes:['Equipment'],type:'equipment',persistent:true,race:'Equipment',cost:2,atk:0,hp:0,sym:'🏋',setId:'base_set',cardNumber:'098/150',
+    abilities:[{label:'Drop the Weights',type:'activated',cost:0,attackPhase:true,text:'The equipped character gets +2 HP. During your turn, you may discard this card to give the equipped character +3 ATK until end of turn.'}],transforms:[]},
+  // ── KI LENS (100/150) — build 10.68. Blue Common Equipment. Power Scan (granted to the holder; 2⚡ every other turn — abilityUsed.power_scan_turn):
+  //    tap a target opposing character with higher Attack than the holder; it skips its owner's next untap (fc._kiLock) and untaps on the turn after.
+  ki_lens_bse:{id:'ki_lens_bse',rarity:'common',name:'Ki Lens',color:'blue',charName:'Ki Lens',subtypes:['Equipment'],type:'equipment',persistent:true,race:'Equipment',cost:2,atk:0,hp:0,sym:'🔍',setId:'base_set',cardNumber:'100/150',
+    abilities:[{label:'Power Scan',type:'activated',cost:2,limit:'every_other_turn',text:"Pay 2 Energy: Tap target opposing character with higher ATK than the equipped character. It stays tapped until its owner's turn after next. (Every other turn)"}],transforms:[]},
   // ── HEARTROOT TALISMAN (099/150) — build 10.67. Green Common Equipment. Wellspring Pulse (2⚡, once per turn — the holder uses it):
   //    heal one of your characters 3, or your Herald 5 instead (not a Broken Herald; your Herald only once per turn by Wellspring Pulse: pl._wellHerald).
   heartroot_talisman_bse:{id:'heartroot_talisman_bse',rarity:'common',name:'Heartroot Talisman',color:'green',charName:'Heartroot Talisman',subtypes:['Equipment'],type:'equipment',persistent:true,race:'Equipment',cost:2,atk:0,hp:0,sym:'💚',setId:'base_set',cardNumber:'099/150',
@@ -14939,7 +15013,7 @@ function tempStatDelta(f){ let a=0,h=0;
   a-=(f.surfacerAtkDebuff||0); h-=(f.surfacerHpDebuff||0);
   if(f._ph) a-=(f._ph.atk||0); if(f._kb) a-=(f._kb.atk||0);
   a-=(f._fury||0)+(f._theftDn||0); a+=(f._theftUp||0); // 🐾 Elise (build 10.33)
-  a+=(f._heatAbs||0); if(f._decree){ a+=f._decree.amt||0; h+=f._decree.amt||0; } if(f._santa){ a+=f._santa.amt||0; h+=f._santa.amt||0; } // 🔥 Red Hulk · 👑 Evolved Decree (build 10.34)
+  a+=(f._heatAbs||0)+(f._weights||0); if(f._decree){ a+=f._decree.amt||0; h+=f._decree.amt||0; } if(f._santa){ a+=f._santa.amt||0; h+=f._santa.amt||0; } // 🔥 Red Hulk · 👑 Evolved Decree (build 10.34)
   if(Array.isArray(f._wotr)) f._wotr.forEach(w=>{ a-=(w.atk||0); h-=(w.hp||0); });
   if(Array.isArray(f._ewall)) f._ewall.forEach(w=>{ h+=(w.hp||0); });
   return {a,h}; }
@@ -14973,7 +15047,7 @@ function primalBreakerRoll(afc){
 // SEISMIC SENSE (Toph): her attacks ignore Guardian, Godly Evasion / Velocity Blitz tolls and dodge flips (Godly Reflexes, Godly Movement).
 function seismicSense(fc){ return !!(fc&&hasAbilityLabel(fc,'Seismic Sense')); }
 // EQUIPMENT REMOVAL (Metalbending): what one copy of an Equipment gave (attach bonuses in _applyEquipCore), so taking it off removes it.
-const EQUIP_GIVES={void_rift_shard_bse:[1,0],aquatic_hearth:[0,5],destroyers_gift:[5,12],crystal_73:[0,5],wca_overdrive_belt_promo:[2,3],void_crystal_bse:[2,2],the_dark_hold_bse:[3,0],potara_earrings_bse:[1,1],twin_soul_bands_test:[1,1],infinity_gauntlet_promo:[1,2],infinity_stones_promo:[2,2]};
+const EQUIP_GIVES={ember_knuckle_wraps_bse:[1,0],sparring_weights_bse:[0,2],void_rift_shard_bse:[1,0],aquatic_hearth:[0,5],destroyers_gift:[5,12],crystal_73:[0,5],wca_overdrive_belt_promo:[2,3],void_crystal_bse:[2,2],the_dark_hold_bse:[3,0],potara_earrings_bse:[1,1],twin_soul_bands_test:[1,1],infinity_gauntlet_promo:[1,2],infinity_stones_promo:[2,2]};
 function removeEquipFrom(p, fc, eqId, why){
   const i=(fc.attachments||[]).indexOf(eqId); if(i<0) return false;
   let g=EQUIP_GIVES[eqId];
@@ -15112,6 +15186,28 @@ function combatDamageHooks(srcFc, srcP, tgtFc, tgtP, dmg){
   triggerBloodstoneSkin(tgtFc, tgtP, srcFc, srcP, dmg);
   triggerGammaHeat(srcFc, srcP, tgtFc, tgtP, dmg);
   triggerThunderstorm(srcFc, srcP, tgtFc, tgtP, dmg);
+  triggerLightRush(srcFc, srcP, tgtFc, tgtP, dmg);        // ⚡ Navi (build 10.68)
+  triggerSearingKnuckles(srcFc, srcP, tgtFc, tgtP, dmg);  // 🥊 Ember Knuckle Wraps (build 10.68)
+}
+// LIGHT RUSH (Navi): his combat damage Paralyzes a character that survives (the Pressure Points rule).
+function triggerLightRush(srcFc, srcP, tgtFc, tgtP, dmg){
+  if(!(dmg>0)||!srcFc||!tgtFc||!hasAbilityLabel(srcFc,'Light Rush')||!isChar(DB[tgtFc.cid])) return;
+  if(!G.players[tgtP]||!G.players[tgtP].field.some(f=>f.uid===tgtFc.uid)) return;
+  const _fx=(typeof fxPush==='function')?fxPush(srcFc.cid,'Light Rush',srcFc.uid):null;
+  try{ if(applyStatus(tgtFc,'paralyze')) log(`⚡ Light Rush: ${DB[srcFc.cid]?.name} paralyzes ${DB[tgtFc.cid]?.name}.`,'dmg'); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+}
+// SEARING KNUCKLES (Ember Knuckle Wraps): the holder's combat damage Burns a character that survives.
+function triggerSearingKnuckles(srcFc, srcP, tgtFc, tgtP, dmg){
+  if(!(dmg>0)||!srcFc||!tgtFc||!(srcFc.attachments||[]).includes('ember_knuckle_wraps_bse')||!isChar(DB[tgtFc.cid])) return;
+  if(!G.players[tgtP]||!G.players[tgtP].field.some(f=>f.uid===tgtFc.uid)) return;
+  const _fx=(typeof fxPush==='function')?fxPush('ember_knuckle_wraps_bse','Searing Knuckles',srcFc.uid):null;
+  try{ if(applyStatus(tgtFc,'burn')) log(`🥊 Searing Knuckles: ${DB[tgtFc.cid]?.name} is Burned.`,'dmg'); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+}
+// REIGN OF RUIN (Ilaria): a Confused character just hit itself → each opposing Ilaria's controller draws 1 (per Ilaria).
+function triggerReignOfRuin(victimP){
+  [1,2,3,4].forEach(q=>{ const P=G.players[q]; if(!P||q===victimP||(typeof _fusionOpps==='function'&&!_fusionOpps(q).includes(victimP))) return;
+    (P.field||[]).filter(f=>hasAbilityLabel(f,'Reign of Ruin')).forEach(f=>{ const _fx=(typeof fxPush==='function')?fxPush(f.cid,'Reign of Ruin',f.uid):null;
+      try{ drawCard(q); log(`🌀 Reign of Ruin: ${pname(q)} draws 1.`,'gain'); } finally{ if(typeof fxPop==='function') fxPop(_fx); } }); });
 }
 // BLOODSTONE SKIN (Pavi (Vampire), Earth Stance): whenever this card is dealt combat damage, the character that dealt
 // it is Poisoned (even if the hit destroys her). Only while she is in Earth Stance.
@@ -15225,7 +15321,7 @@ function divineMirrorEnd(f){
 function aiDivineMirrorBest(p, fc, targets){
   const pl=G.players[p]; if(!pl) return null; let best=null;
   const ready=!fc.tapped&&!(fc.attacksThisTurn>0)&&(fc.turnPlayed<G.turn||hasKW(fc,'burst_speed'));
-  (targets||[]).forEach(t=>{ if(hasDrunkenStance(t)||spaceShielded(t)||(hasAbilityToll(t)&&!canPayEvasionToll(p,t))) return;
+  (targets||[]).forEach(t=>{ if(hasDrunkenStance(t)||spaceShielded(t)||!tollAffordable(p,t,3)) return;
     divineMirrorOptions(fc,t).forEach(a=>{ let sc=-1;
       if(a.type==='activated'){ if(!(a.cost>0)&&ready&&!DB[fc.cid]?.noTapOnAbility) return;   // a free ability would tap her — not while she can still attack
         const e0=pl.energy; pl.energy=Math.max(0,e0-3); try{ sc=aiScoreAbility(p,fc,Object.assign({},a,{sourceCid:t.cid}),'mirror'); }catch(e){ sc=-1; } finally{ pl.energy=e0; } sc-=6; }
@@ -15239,7 +15335,7 @@ function aiDivineMirrorBest(p, fc, targets){
 function aiAtomicTargets(p){ const o=[]; ((typeof _fusionOpps==='function')?_fusionOpps(p):[p===1?2:1]).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ const d=DB[f.cid]; if(isChar(d)||isLoc(d)) o.push({fc:f,p:op,loc:isLoc(d)}); })); return o; }
 function aiSkyscraperPick(p, list, nLoc, nChar){
   const pl=G.players[p]; let best=null, bs=-1e9; nLoc=nLoc||3; nChar=nChar||2;
-  (list||[]).forEach(x=>{ const f=x.fc; if(!x.loc&&(hasDrunkenStance(f)||spaceShielded(f)||(hasAbilityToll(f)&&!canPayEvasionToll(p,f)))) return;
+  (list||[]).forEach(x=>{ const f=x.fc; if(!x.loc&&(hasDrunkenStance(f)||spaceShielded(f)||!tollAffordable(p,f))) return;
     const n=x.loc?nLoc:nChar, hp=f.currentHP||0, kill=hp<=Math.max(0,n-(x.loc?0:(f.nullify||0)));
     const s=x.loc?(kill?18+(DB[f.cid]?.cost||0)*2:6+(DB[f.cid]?.cost||0)):(kill?20+aiFcValue(f):4+effPower(f)/2);
     if(s>bs){ bs=s; best=x; } });
@@ -15294,6 +15390,7 @@ function isEquipHexed(tfc,eqId){
 function isAbilitySealed(fc){
   if(fc&&fc._kb)return true; // Kinetic Bind (Magnus SSB)
   if(isImprisoned(fc))return true; // 🔒 Aetherak Prison
+  if(fc&&fc._abyss)return true; // 🌀 Ilaria's Abyssal Discord (build 10.68)
   if(!fc||!fc._soulCage)return false;
   const sourceUid=fc._soulCage.sourceUid;
   for(const pn of [1,2]){
@@ -15474,6 +15571,7 @@ function fxEffectsOf(fc){
   if(fc._lensThaw&&statusActive(fc,'freeze')) cond(fc._lensThaw.ico||'🔭',fc._lensThaw.lbl||'Glacial Lens','Frozen until the end of '+pname(fc._lensThaw.by)+"'s next turn.",null);
   if(fc._haunt>0) cond('🌑','Haunted Avatar','+'+fc._haunt+' Attack until the end of this turn.',null);
   if(fc._heatAbs>0) cond('🔥','Heat Absorption','+'+fc._heatAbs+' Attack until the end of this turn.',null);
+  if(fc._weights>0) cond('🏋','Drop the Weights','+'+fc._weights+' Attack until the end of this turn.',null);   // build 10.68
   if(fc._fury>0) cond('🐾',fc._furyL||'Fury','−'+fc._fury+' Attack until the end of this turn.',null);
   if(fc._theftDn>0) cond('🐾','Primal Theft','Its Attack was stolen: −'+fc._theftDn+' until the end of this turn.',byLabel('Primal Theft'));
   if(fc._theftUp) cond('🐾','Primal Theft','Its Attack is a stolen '+(fc.currentATK||0)+' until the end of this turn.',null);
@@ -15512,6 +15610,9 @@ function fxEffectsOf(fc){
   if(fc._henshin>0) cond('🎬','Henshin-a-go-go, Baby!','+'+fc._henshin+" Attack, and opposing characters can't deal damage to it this turn.",null);
   if(fc._frostWard) cond('❄️','Frostbloom Ward',"Can't be targeted by opposing abilities until its owner's next turn.",null);
   if(fc._hopWard) cond('🌀','Dimension Hop',"Can't be targeted by opposing abilities until its owner's next turn.",null);   // build 10.67
+  if(fc._abyss) cond('🌀','Abyssal Discord',"Can't use abilities until the end of its owner's next turn.",null);   // build 10.68
+  if(fc._kiLock) cond('🔍','Power Scan',"Stays tapped through its owner's next turn (Ki Lens), then untaps.",null);   // build 10.68
+  if(Array.isArray(fc.gainedAbilities)) fc.gainedAbilities.filter(a=>a&&a._gyuCopy).forEach(a=>cond('🌀','Gyudagan copy: '+a.label,"Copied from a canceled ability — use it once before the end of your next turn, paying its cost.",null));   // build 10.68
   if(fc._beer>0) cond('🍺','Liquid Courage','+'+fc._beer+' Attack until the end of this turn.',null);
   if(fc._riseImp>0) cond('🕷','Rise of the Imperfect','+'+fc._riseImp+' Attack until the end of this turn, and it can attack twice.',null);
   if(hasAbilityLabel(fc,'Spider-Sense')) cond('🕷','Spider-Sense',fc._spiderTurn===_braceTurnKey()?'Used this turn — ready again next turn.':'Ready: the first damage it takes this turn is reduced by 2.',null);
@@ -18420,15 +18521,54 @@ function hasDrunkenStance(fc){
 }
 // Returns true if attackerPlayer may target targetFc, paying the 2⚡ toll if
 // Godly Evasion applies. Charges + logs when paid; returns false if unaffordable.
-function canPayEvasionToll(attackerPlayer, targetFc){
-  if(!hasAbilityToll(targetFc)) return true;
+// Build 10.68: Billy (SSB)'s Gyudagan adds 2 more (first time each turn). Not paid → the ability is canceled (_gyuCanceled) and Billy can copy it.
+// attack=true (attacking a Godly Evasion card): only the card's own toll counts.
+function canPayEvasionToll(attackerPlayer, targetFc, attack){
+  _gyuCanceled=false;
+  if(attack?!hasGodlyEvasion(targetFc):!hasAbilityToll(targetFc)) return true;
   const pl=G.players[attackerPlayer];
-  if(pl.energy>=2){ pl.energy-=2; _trimColorEnergy(pl); log(`Paid 2⚡ to get past ${tollLabel(targetFc)} on ${DB[targetFc.cid].name}.`,'info'); return true; }
+  const own=attack?true:ownAbilityToll(targetFc), gy=attack?null:gyudaganOf(targetFc,attackerPlayer), need=(own?2:0)+(gy?2:0);
+  if(!need) return true;
+  if(gy) gy._gyuTurn=G.turn;   // Gyudagan: only the first time each turn, paid or not
+  if(pl.energy>=need){ pl.energy-=need; _trimColorEnergy(pl);
+    log(`Paid ${need}⚡ to get past ${[own?tollLabel(targetFc,true):null,gy?'Gyudagan':null].filter(Boolean).join(' + ')} on ${DB[targetFc.cid].name}.`,'info'); return true; }
+  if(gy) gyudaganCancel(gy, attackerPlayer, targetFc);
   return false;
 }
 // AIR SCOOTER (Aang): opponents pay 2⚡ to target him with an ABILITY (attacks are free). The Godly Evasion family charges both.
-function hasAbilityToll(fc){ return !!fc&&(hasGodlyEvasion(fc)||hasAbilityLabel(fc,'Air Scooter')); }
-function tollLabel(fc){ return ['Godly Evasion','God Step','Moonlit Veil','Air Scooter'].find(l=>hasAbilityLabel(fc,l))||'Godly Evasion'; }
+function ownAbilityToll(fc){ return !!fc&&(hasGodlyEvasion(fc)||hasAbilityLabel(fc,'Air Scooter')); }
+function hasAbilityToll(fc){ return !!fc&&(ownAbilityToll(fc)||!!gyudaganOf(fc)); }
+function tollLabel(fc,ownOnly){ const l=['Godly Evasion','God Step','Moonlit Veil','Air Scooter'].find(x=>hasAbilityLabel(fc,x)); if(l) return l; return (!ownOnly&&gyudaganOf(fc))?'Gyudagan':'Godly Evasion'; }
+// Energy needed to target fc with an ability right now (own toll 2 + Gyudagan 2). CPU checks use this so looking never pays.
+function tollNeed(fc){ return (ownAbilityToll(fc)?2:0)+(gyudaganOf(fc)?2:0); }
+function tollAffordable(p, fc, extra){ return !hasAbilityToll(fc)||((G.players[p]&&G.players[p].energy)||0)>=tollNeed(fc)+(extra||0); }
+// ── GYUDAGAN (Billy (SSB), build 10.68) ──
+// _lastAblCtx: the activated ability being resolved (set in activateAbility). It only counts while that ability is still resolving
+// (_abilityUndo is live), or when a target picker opened by it hands it over (_gyuCtx) — so a picker opened by anything else never copies.
+let _gyuCanceled=false, _lastAblCtx=null, _gyuCtx=undefined;
+function _gyuCurCtx(){ return _gyuCtx!==undefined?_gyuCtx:(_abilityUndo?_lastAblCtx:null); }
+function gyudaganOf(t, ap){
+  if(!t||!G||!G.players||!DB[t.cid]||!isChar(DB[t.cid])) return null;
+  const o=(typeof ownerOfCard==='function')?ownerOfCard(t.uid):null; if(o==null) return null;
+  if(ap!=null&&(ap===o||(typeof _fusionOpps==='function'&&!_fusionOpps(ap).includes(o)))) return null;
+  return (G.players[o].field||[]).find(f=>hasAbilityLabel(f,'Gyudagan')&&f._gyuTurn!==G.turn)||null;
+}
+function gyudaganCancel(gy, ap, t){
+  _gyuCanceled=true;
+  const o=ownerOfCard(gy.uid), ctx=_gyuCurCtx(), _fx=(typeof fxPush==='function')?fxPush(gy.cid,'Gyudagan',gy.uid):null;
+  try{
+    log(`🌀 Gyudagan: ${pname(ap)} couldn't pay 2 more Energy — the ability targeting ${DB[t.cid]?.name} is canceled.`,'dmg');
+    if(!ctx||ctx.p!==ap||ctx.turn!==G.turn||!ctx.abl||ctx.abl.type!=='activated'||ctx.abl.label==='Gyudagan'||ctx.abl._gyuCopy) return;
+    if(hasAbilityLabel(gy,ctx.abl.label)){ log(`🌀 Gyudagan: ${DB[gy.cid]?.name} already has ${ctx.abl.label}.`,'info'); return; }
+    if(!Array.isArray(gy.gainedAbilities)) gy.gainedAbilities=[];
+    gy.gainedAbilities.push(Object.assign({},ctx.abl,{sourceCid:ctx.cid,sourceName:DB[ctx.cid]?.name,_gyuCopy:{owner:o,seen:false}}));
+    log(`🌀 Gyudagan: ${DB[gy.cid]?.name} copies ${ctx.abl.label} — ${pname(o)} can use it once before the end of their next turn, paying its cost.`,'gain');
+  } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+}
+function gyudaganDropCopy(fc, abl, why){
+  if(!fc||!Array.isArray(fc.gainedAbilities)) return; const i=fc.gainedAbilities.indexOf(abl); if(i<0) return;
+  fc.gainedAbilities.splice(i,1); if(why) log(`🌀 Gyudagan: ${DB[fc.cid]?.name}'s copy of ${abl.label} ${why}.`,'info');
+}
 // AIR BLAST (Aang): fc._airBlastUntil = the last G.turn on which it can't attack (its controller's next turn).
 function airBlasted(fc){ return !!(fc&&fc._airBlastUntil!=null&&G&&G.turn<=fc._airBlastUntil); }
 
@@ -18873,7 +19013,7 @@ function resolveAttack(ap,auid,dp,duid){
   // GODLY EVASION check: must pay 2⚡ to attack a protected character
   if(_seis){ if(hasGodlyEvasion(dfc)||hasAbilityLabel(dfc,'Velocity Blitz')||(guardians.length&&!guardians.find(f=>f.uid===duid))) log(`🪨 Seismic Sense: ${DB[afc.cid].name} feels every step — no toll, no Guardian, no dodge.`,'info'); }
   else if(hasGodlyEvasion(dfc)){
-    if(!canPayEvasionToll(ap, dfc)){
+    if(!canPayEvasionToll(ap, dfc, true)){
       log(`${DB[dfc.cid].name} has Godly Evasion — need 2⚡ to attack it.`,'dmg');
       return;
     }
@@ -19086,6 +19226,7 @@ function executeInstantEffect(p, cardId){
 
 
 function onHandClick(p,uid,fc){
+  _lastAblCtx=null;   // a card from hand isn't an activated ability (Gyudagan only copies those)
   if(G.activePlayer!==p||G.phase!=='main'){showFullCard(fc.cid,null);return;}
   if(G.is2v2 && G.onlineMode2v2 && !iControlActive()){showFullCard(fc.cid,null);return;}
   const pl=G.players[p];
@@ -19187,7 +19328,7 @@ function onHandClick(p,uid,fc){
       };
       const tgts=foes.map(x=>x.fc);
       if((typeof seqIsLocalHuman==='function'?seqIsLocalHuman(p):p===1)&&!(G&&G._aiAuto)){ openEnemyTargetPicker(tgts, fire, {title:c.name, desc:`Choose an enemy character — it takes ${pinkKameDamage(p)} damage.`, sourcePlayer:p, sourceUid:fco.uid}); }
-      else { const n=pinkKameDamage(p); const pool=tgts.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||G.players[p].energy>=c.cost+2));
+      else { const n=pinkKameDamage(p); const pool=tgts.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||G.players[p].energy>=c.cost+tollNeed(f)));
         if(!pool.length){ log('AI: no valid target for '+c.name+'.','info'); return; }
         const t=pool.filter(f=>(f.currentHP||0)<=n).sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0]||pool.slice().sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0];
         if(hasAbilityToll(t)&&!canPayEvasionToll(p,t)) return; fire(t.uid); }
@@ -19230,7 +19371,7 @@ function onHandClick(p,uid,fc){
         if(seqIsLocalHuman(p)&&!G._aiAuto) seqChoose('🌪️ Twin Tornadoes','Choose a second opposing character to take 2 damage (or Skip).',rest.map(x=>({label:DB[x.fc.cid].name,sub:'❤️'+(x.fc.currentHP||0)+' · ⚔'+(x.fc.currentATK||0),val:x.fc.uid})),(u)=>second(u),()=>blow([a]));
         else { const t=aiTornadoPick(rest.map(x=>x.fc)); second(t&&t.uid); } };
       if(seqIsLocalHuman(p)&&!G._aiAuto) openEnemyTargetPicker(foes().map(x=>x.fc), first, {sourcePlayer:p, sourceUid:fco.uid, title:'🌪️ Twin Tornadoes', desc:'Deal 2 damage to an opposing character — then you can pick a second one.'});
-      else { const pool=foes().map(x=>x.fc).filter(f=>ok2(f)&&(!hasAbilityToll(f)||G.players[p].energy>=c.cost+2)); const t=aiTornadoPick(pool);
+      else { const pool=foes().map(x=>x.fc).filter(f=>ok2(f)&&(!hasAbilityToll(f)||G.players[p].energy>=c.cost+tollNeed(f))); const t=aiTornadoPick(pool);
         if(!t){ log('AI: no valid target for '+c.name+'.','info'); return; } if(hasAbilityToll(t)&&!canPayEvasionToll(p,t)) return; first(t.uid); }
       return;
     }
@@ -19263,6 +19404,31 @@ function onHandClick(p,uid,fc){
       if(seqIsLocalHuman(p)&&!G._aiAuto) seqChoose('🌀 Void Toll','Destroy one of your characters. You gain Energy equal to half its cost, rounded up.',
         mine().map(f=>({label:DB[f.cid].name, sub:`+${gainOf(f)}⚡ · ❤️${f.currentHP||0} · ⚔${f.currentATK||0}`, val:f.uid})), (uid)=>pay(uid), ()=>{});
       else { const v=aiVoidToll(p); const t=v?v.uid:mine().slice().sort((a,b)=>aiFcValue(a)-aiFcValue(b))[0].uid; pay(t); }
+      return;
+    }
+    // DARK SORCERY OF FELZYN (build 10.68): Felzyn's Offering — pick one of your characters, then a target; paid on the target pick.
+    if(c.id==='dark_sorcery_felzyn_bse'){
+      const mine=()=>pl.field.filter(f=>isChar(DB[f.cid]));
+      const foes=()=>{ const o=[]; hocEnemies(p).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ if(isChar(DB[f.cid])) o.push({fc:f,p:op}); })); return o; };
+      if(!mine().length){ log("Dark Sorcery of Felzyn: you have no character to sacrifice.",'dmg'); return; }
+      if(!foes().length){ log('Dark Sorcery of Felzyn: there is no opposing character to hit.','dmg'); return; }
+      const go=(sacUid, tuid)=>{
+        const sac=mine().find(f=>f.uid===sacUid), t=foes().find(x=>x.fc.uid===tuid); if(!sac||!t){ renderAll(); return; }
+        if(!commitPlay()){ renderAll(); return; } pl.discard.push(c.id);
+        const n=Math.max(0,sac.currentATK||0), nm=DB[sac.cid]?.name;
+        log(`🌑 Felzyn's Offering: ${pname(p)} sacrifices ${nm} — ${DB[t.fc.cid]?.name} takes ${n}.`,'dmg');
+        doSacrifice(sacUid,Math.floor((DB[sac.cid]?.cost||0)/2),p);
+        const _fx=(typeof fxPush==='function')?fxPush(c.id,"Felzyn's Offering",fco.uid):null;
+        try{ if(n>0) dealDamage(t.p,tuid,n); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+        if(!(G.players[t.p].field||[]).some(f=>f.uid===tuid)){ drawCard(p); log(`🌑 Felzyn's Offering: it's destroyed — ${pname(p)} draws 1.`,'gain'); }
+        if(typeof recalcPassives==='function') recalcPassives(); closeAllModals(); renderAll(); if(typeof checkWin==='function') checkWin(); };
+      if(seqIsLocalHuman(p)&&!G._aiAuto){
+        seqChoose("🌑 Dark Sorcery of Felzyn","Sacrifice one of your characters: a target opposing character takes damage equal to its Attack. If that destroys it, you draw 1.",
+          mine().map(f=>({label:DB[f.cid].name, sub:`⚔${f.currentATK||0} damage · ❤️${f.currentHP||0}`+(DB[f.cid]?.isToken?' · token':''), val:f.uid})),
+          (sacUid)=>{ const sac=mine().find(f=>f.uid===sacUid); if(!sac) return;
+            openEnemyTargetPicker(foes().map(x=>x.fc),(tuid)=>go(sacUid,tuid),{sourcePlayer:p,title:"🌑 Felzyn's Offering",desc:`${DB[sac.cid].name} is sacrificed: the target takes ${sac.currentATK||0}.`,sourceUid:fco.uid}); }, ()=>{});
+      } else { const v=aiFelzyn(p); if(!v){ log('AI: no good target for Dark Sorcery of Felzyn.','info'); return; }
+        if(hasAbilityToll(v.t)&&!canPayEvasionToll(p,v.t)) return; go(v.sac.uid,v.t.uid); }
       return;
     }
     // GRAVE CORONATION (build 10.67): Crown From Ashes — sacrifice one of your characters, your Broken Herald comes back (once per game).
@@ -19326,7 +19492,7 @@ function onHandClick(p,uid,fc){
 
 // Instants that ask for a target before they resolve (charge on confirm in onHandClick).
 function aiTornadoPick(list){ const k=(list||[]).filter(f=>(f.currentHP||0)<=Math.max(0,2-(f.nullify||0))).sort((a,b)=>aiFcValue(b)-aiFcValue(a)); return k[0]||(list||[]).slice().sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0]||null; }
-const HAND_CHOICE_INSTANTS=new Set(['grave_coronation_bse','void_toll_bse','vuruna_latte_bse','twin_tornadoes_bse','winters_approach_hoc','saiyan_blood','zephyranth_fruit_bse','vermynth_fruit_bse','royal_matcha_bse','virora_matcha_bse','virora_beer_bse','glacynth_fruit_bse','pink_kamehameha_bse','blade_of_udun_bse','past_perfect_bse']);
+const HAND_CHOICE_INSTANTS=new Set(['dark_sorcery_felzyn_bse','grave_coronation_bse','void_toll_bse','vuruna_latte_bse','twin_tornadoes_bse','winters_approach_hoc','saiyan_blood','zephyranth_fruit_bse','vermynth_fruit_bse','royal_matcha_bse','virora_matcha_bse','virora_beer_bse','glacynth_fruit_bse','pink_kamehameha_bse','blade_of_udun_bse','past_perfect_bse']);
 // GENERIC ENEMY TARGET PICKER — pick one enemy character, run callback(uid)
 function openEnemyTargetPicker(targets, callback, opts){
   opts = opts || {};
@@ -19339,6 +19505,7 @@ function openEnemyTargetPicker(targets, callback, opts){
     if(hasAbilityToll(t)&&!canPayEvasionToll(opts.sourcePlayer||G.activePlayer||2,t)) return;
     closeAllModals(); renderAll(); callback(t.uid); return;
   }
+  const _gyuPick=_abilityUndo?_lastAblCtx:null;   // 🌀 the activated ability that opened this picker (Gyudagan can copy it)
   const _undo=_abilityUndo; _abilityUndo=null; // an activated ability opened this picker: closing it refunds the ability
   // DRUNKEN STANCE: absolutely untargetable by opponent abilities — remove from list.
   const _before = targets.length;
@@ -19355,17 +19522,23 @@ function openEnemyTargetPicker(targets, callback, opts){
   targets.forEach(cf=>{
     const c=DB[cf.cid];
     const evasion=hasAbilityToll(cf);
-    const canAfford=!evasion || G.players[sourcePlayer].energy>=2;
+    const _gyu=gyudaganOf(cf,sourcePlayer), _own=ownAbilityToll(cf), _gyuShort=G.players[sourcePlayer].energy<tollNeed(cf);
+    // own toll unaffordable → can't pick. Gyudagan unaffordable → an activated ability may pick it (it's canceled, Billy can copy it);
+    // anything else (an Instant from hand, an entry effect) can't — it would lose nothing.
+    const canAfford=(!_own || G.players[sourcePlayer].energy>=2) && (!_gyu || !_gyuShort || !!_gyuPick);
     const btn=document.createElement('button');btn.className='btn-gray btn-sm';btn.style.cssText='width:100%;margin-bottom:5px;text-align:left;padding:8px 10px;display:flex;justify-content:space-between;align-items:center'; btn.dataset.tuid=cf.uid;
     if(!canAfford){ btn.disabled=true; btn.style.opacity='.5'; }
-    const evasionTag = evasion ? `<span style="font-size:9px;color:#fbbf24;margin-left:6px">🛡 2⚡ toll</span>` : '';
+    const evasionTag = (_own ? `<span style="font-size:9px;color:#fbbf24;margin-left:6px">🛡 2⚡ toll</span>` : '')
+      + (_gyu ? `<span style="font-size:9px;color:#7dd3fc;margin-left:6px" title="Gyudagan: pay 2 more Energy or the ability is canceled (Billy (SSB) can copy it)">🌀 Gyudagan +2⚡${_gyuShort?(_gyuPick?' · you can\'t pay — it will be canceled':' · need '+tollNeed(cf)+'⚡'):''}</span>` : '');
     btn.innerHTML=`<span>${c.name}${evasionTag}</span><span style="color:#22c55e">♥${cf.currentHP}</span>`;
     if(_tutLock && cf.cid!==_tutAttackTargetCid){ btn.disabled=true; btn.style.opacity='.4'; btn.style.cursor='not-allowed'; btn.innerHTML=btn.innerHTML.replace('</span>',' 🔒</span>'); }
     btn.onclick=()=>{
       // Enforce Godly Evasion: pay 2⚡ to target, or block if unaffordable.
       if(evasion){
-        if(!canPayEvasionToll(sourcePlayer, cf)){
-          log(`${c.name} has ${tollLabel(cf)} — need 2⚡ to target it.`,'dmg');
+        let _ok; _gyuCtx=_gyuPick; try{ _ok=canPayEvasionToll(sourcePlayer, cf); } finally{ _gyuCtx=undefined; }
+        if(!_ok){
+          if(_gyuCanceled){ takeModalCancel(); closeAllModals(); renderAll(); return; }   // 🌀 Gyudagan canceled it — nothing comes back
+          log(`${c.name} has ${tollLabel(cf)} — need ${tollNeed(cf)}⚡ to target it.`,'dmg');
           return;
         }
       }
@@ -19501,7 +19674,7 @@ function pinkKameDamage(p){ return (G.players[p]?.field||[]).some(f=>isViroraCha
 // 🌀 Korra (Spirit of Raava) — CPU mode for Elemental Cycle: a KO with 3 → damage; else Freeze its biggest untapped attacker (4+ Attack);
 // else untap its best tapped character that has an activated ability ready; else 3 damage to the most valuable target.
 function aiElementalMode(p,enemies,frz,tapped){
-  const ok=(f)=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||G.players[p].energy>=2);
+  const ok=(f)=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||G.players[p].energy>=tollNeed(f));
   const es=enemies.filter(ok), fs=frz.filter(ok);
   const k=es.filter(f=>(f.currentHP||0)<=Math.max(0,3-(f.nullify||0))).sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0]; if(k) return {mode:'dmg',t:k};
   const fz=fs.filter(f=>!f.tapped&&(f.currentATK||0)>=4).sort((a,b)=>(b.currentATK||0)-(a.currentATK||0))[0]; if(fz) return {mode:'frz',t:fz};
@@ -19926,6 +20099,8 @@ function onEntry(p,fc){
         else log(`🎅 Sack Snatch: ${pname(_opp)} has no Energy to take.`,'info'); }
       finally{ if(typeof fxPop==='function') fxPop(_fx); } }
   }
+  // ── VELODY: Astral Calling (build 10.68) — on entry: look at the top 3, you may put a Royal Saiyan card into your hand, the rest on the bottom.
+  if(hasAbilityLabel(fc,'Astral Calling')) velodyCalling(p, fc);
   // ── KING KONG: Skyscraper Smash (build 10.65) — on entry: 3 damage to a target opposing Location, or 2 to a target opposing character.
   if(hasAbilityLabel(fc,'Skyscraper Smash')){
     const _p=p, _src=fc;
@@ -19957,7 +20132,7 @@ function onEntry(p,fc){
         finally{ if(typeof fxPop==='function') fxPop(_fx); }
         renderAll(); };
       if(seqIsLocalHuman(_p)&&!G._aiAuto) openEnemyTargetPicker(list.map(x=>x.fc),conf,{sourcePlayer:_p,title:'🌌 Nebula Snare',desc:'Choose an opposing character to Confuse.'});
-      else { const pool=list.map(x=>x.fc).filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&!statusActive(f,'confuse')&&!hasAbilityLabel(f,'Vortex Shield')&&(!hasAbilityToll(f)||G.players[_p].energy>=2));
+      else { const pool=list.map(x=>x.fc).filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&!statusActive(f,'confuse')&&!hasAbilityLabel(f,'Vortex Shield')&&(!hasAbilityToll(f)||G.players[_p].energy>=tollNeed(f)));
         const t=pool.slice().sort((a,b)=>effPower(b)-effPower(a))[0]; if(!t){ log('🌌 Nebula Snare: no opposing character worth Confusing.','info'); renderAll(); return; }
         if(hasAbilityToll(t)&&!canPayEvasionToll(_p,t)) return; conf(t.uid); }
     });
@@ -19979,7 +20154,7 @@ function onEntry(p,fc){
     if(!list.length) log('🩸 Crown of Thorns: no opposing characters.','info');
     else if(seqIsLocalHuman(_p)&&!G._aiAuto) openEnemyTargetPicker(list.map(x=>x.fc),hit,{sourcePlayer:_p,title:'🩸 Crown of Thorns',desc:'Choose an opposing character: it loses 2 Health and becomes Paralyzed.'});
     else { // CPU: a kill if it can get one (biggest first), else the strongest character not already Paralyzed
-      const pool=list.map(x=>x.fc).filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||G.players[_p].energy>=2));
+      const pool=list.map(x=>x.fc).filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||G.players[_p].energy>=tollNeed(f)));
       const kill=pool.filter(f=>(f.currentHP||0)<=2).sort((a,b)=>effPower(b)-effPower(a))[0];
       const t=kill||pool.slice().sort((a,b)=>((statusActive(a,'paralyze')?1:0)-(statusActive(b,'paralyze')?1:0))||(effPower(b)-effPower(a)))[0];
       if(!t){ log('🩸 Crown of Thorns: no opposing character it can target.','info'); renderAll(); }
@@ -20232,7 +20407,9 @@ function resetPerTurnAbilityLocks(p){
 // UNTAP all of a player's cards (field + herald) at the start of their turn.
 function untapAll(p){
   const pl=G.players[p]; if(!pl)return;
-  pl.field.forEach(f=>{ if((f.fatigue||0)>0){ f.tapped=true; f._fatOn=true; return; } if(f.tapped){ f.tapped=false; } }); // 💤 Fatigued (split fusion materials) stay tapped
+  pl.field.forEach(f=>{ if((f.fatigue||0)>0){ f.tapped=true; f._fatOn=true; return; }
+    if(f._kiLock){ if(f._kiLock.skip>0){ f._kiLock.skip--; f.tapped=true; log(`🔍 Power Scan: ${DB[f.cid]?.name} stays tapped this turn.`,'info'); return; } delete f._kiLock; }   // 🔍 Ki Lens (build 10.68)
+    if(f.tapped){ f.tapped=false; } }); // 💤 Fatigued (split fusion materials) stay tapped
   if(pl.herald && pl.herald.tapped){ pl.herald.tapped=false; }
   // Clear per-turn activated-ability locks so once-per-turn abilities work each turn.
   resetPerTurnAbilityLocks(p);
@@ -20278,6 +20455,8 @@ function _applyEquipCore(fc,eq){
   if(eq.id==='reapers_scythe_hoc'){fc.currentATK+=2;fc.atkBonus+=2;log('Harvest Blade: +2 Attack.','gain');}
   if(eq.id==='potara_earrings_bse'){fc.currentATK+=1;fc.atkBonus+=1;fc.currentHP+=1;fc.hpBonus+=1;log('Twin Bands: +1/+1.','gain');}
   if(eq.id==='void_rift_shard_bse'){fc.currentATK+=1;fc.atkBonus+=1;log('Rift-Bound Edge: +1 Attack.','gain');}   // build 10.65
+  if(eq.id==='ember_knuckle_wraps_bse'){fc.currentATK+=1;fc.atkBonus+=1;log('Searing Knuckles: +1 Attack.','gain');}   // build 10.68
+  if(eq.id==='sparring_weights_bse'){fc.currentHP+=2;fc.hpBonus+=2;log('Sparring Weights: +2 Health.','gain');}   // build 10.68
   if(eq.id==='twin_soul_bands_test'){fc.currentATK+=1;fc.atkBonus+=1;fc.currentHP+=1;fc.hpBonus+=1;log('Soul Link: +1/+1.','gain');}
   if(eq.id===INF_G){fc.currentATK+=1;fc.atkBonus+=1;fc.currentHP+=2;fc.hpBonus+=2;log('Gauntlet: +1/+2.','gain');}
   if(eq.id===INF_S){fc.currentATK+=2;fc.atkBonus+=2;fc.currentHP+=2;fc.hpBonus+=2;log('Six Stones: +2/+2.','gain');}
@@ -20935,10 +21114,13 @@ function activateAbility(fc,abl){
   _abilityUndo=_snap?()=>{ _pl.energy=_snap.e; _pl.colorEnergy=_snap.ce; _pl.usedAbilityThisTurn=_snap.uat; fc.abilityUsed=_snap.used; fc.tapped=_snap.tap;
     log(`${abl&&abl.label||'Ability'}: cancelled — nothing was spent.`,'info'); }:null;
   if(_pl) _pl.usedAbilityThisTurn=false;
+  _lastAblCtx=(fc&&abl)?{p:G.activePlayer, uid:fc.uid, cid:fc.cid, abl, turn:G.turn}:null;   // 🌀 Gyudagan copies what was canceled (build 10.68)
+  if(abl&&abl._gyuCopy&&_abilityUndo){ const _u0=_abilityUndo; _abilityUndo=()=>{ _u0(); if(Array.isArray(fc.gainedAbilities)&&!fc.gainedAbilities.includes(abl)) fc.gainedAbilities.push(abl); }; }
   try{ return _activateAbilityCore(fc,abl); }
   finally{
     _abilityUndo=null;
     const fired=!!(_pl&&_pl.usedAbilityThisTurn);
+    if(abl&&abl._gyuCopy&&fc&&(fired||document.querySelector('.modal-overlay.open:not(#fullcard-modal)'))) gyudaganDropCopy(fc,abl,'is used up');   // one use (a refunded cancel puts it back)
     if(fired) msAbility(G.activePlayer); // end-of-match stats
     if(_pl) _pl.usedAbilityThisTurn=_prev||fired;
     if(fired && fc && !_wasTapped){
@@ -21005,6 +21187,7 @@ function _activateAbilityCore(fc,abl){
   if(fc.tapped && !(abl&&abl.label==='Rewind')){ log(`${DB[fc.cid]?.name} is tapped — it can't use abilities until your next turn.`,'dmg'); return; } // Rewind's job is to untap
   // FROZEN: a frozen card cannot attack OR use abilities (e.g. Godly Restriction).
   if(statusActive(fc,'freeze')){ log(`${DB[fc.cid]?.name} is frozen — it can't use abilities.`,'dmg'); return; }
+  if(fc._abyss){ log(`🌀 Abyssal Discord: ${DB[fc.cid]?.name} can't use abilities until the end of its owner's next turn.`,'dmg'); return; }   // build 10.68
   // SOUL CAGE (Raven): a sealed card cannot use any activated abilities.
   if(isAbilitySealed(fc)){ log(`${DB[fc.cid]?.name} is sealed by Soul Cage — it can't use abilities.`,'dmg'); return; }
   // ── VOLARIS (PRISM) special routing — intercept before energy spend ──
@@ -21315,7 +21498,7 @@ function _activateAbilityCore(fc,abl){
     if(seqIsLocalHuman(ap)&&!G._aiAuto){ openEnemyTargetPicker(foes.map(x=>x.fc),hit,{sourcePlayer:ap,title:'🌠 Starbreaker Blast',desc:'Choose an opposing character: 3 damage.'}); }
     else { // AI: a kill first (best one), otherwise its most valuable target
       const kill=(x)=>(x.fc.currentHP||0)<=Math.max(0,3-(x.fc.nullify||0))?1:0;
-      const pool=foes.filter(x=>!hasDrunkenStance(x.fc)&&(!hasAbilityToll(x.fc)||pl.energy>=2)); const best=(pool.length?pool:foes).slice().sort((a,b)=>(kill(b)-kill(a))||(aiFcValue(b.fc)-aiFcValue(a.fc)))[0];
+      const pool=foes.filter(x=>!hasDrunkenStance(x.fc)&&(!hasAbilityToll(x.fc)||pl.energy>=tollNeed(x.fc))); const best=(pool.length?pool:foes).slice().sort((a,b)=>(kill(b)-kill(a))||(aiFcValue(b.fc)-aiFcValue(a.fc)))[0];
       openEnemyTargetPicker([best.fc],hit,{sourcePlayer:ap,title:'Starbreaker Blast'}); }
     return;
   }
@@ -21433,7 +21616,7 @@ function _activateAbilityCore(fc,abl){
       try{ if(applyStatus(t,'freeze',2)){ t._lensThaw={by:ap,ends:2}; log(`🔭 Glacial Lens: ${DB[t.cid].name} is Frozen until the end of ${pname(ap)}'s next turn.`,'gain'); } } finally{ if(typeof fxPop==='function') fxPop(_fx); }
       renderAll(); };
     if(seqIsLocalHuman(ap)&&!G._aiAuto){ openEnemyTargetPicker(foes,freeze,{sourcePlayer:ap,title:'🔭 Glacial Lens',desc:'Freeze an opposing character with cost 3 or less until the end of your next turn.'}); }
-    else { const pool=foes.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||pl.energy>=2)); const best=(pool.length?pool:foes).slice().sort((a,b)=>effPower(b)-effPower(a))[0];
+    else { const pool=foes.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||pl.energy>=tollNeed(f))); const best=(pool.length?pool:foes).slice().sort((a,b)=>effPower(b)-effPower(a))[0];
       openEnemyTargetPicker([best],freeze,{sourcePlayer:ap,title:'Glacial Lens'}); }
     return;
   }
@@ -21462,7 +21645,68 @@ function _activateAbilityCore(fc,abl){
       if(seqIsLocalHuman(ap)&&!G._aiAuto) seqChoose('🔮 Snow Globe Keepsake','Choose a second opposing character to Confuse (or Skip).',rest.map(f=>({label:DB[f.cid].name,sub:'⚔'+(f.currentATK||0)+(statusActive(f,'confuse')?' · already Confused':''),val:f.uid})),(u)=>second(u),()=>renderAll());
       else { const t=aiSnowGlobePick(rest); second(t&&t.uid); } };
     if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(foes(),first,{sourcePlayer:ap,title:'🔮 Snow Globe Keepsake',desc:'Choose an opposing character to Confuse — then you can pick a second one.'});
-    else { const pool=foes().filter(f=>ok2(f)&&(!hasAbilityToll(f)||pl.energy>=2)); const t=aiSnowGlobePick(pool); openEnemyTargetPicker([t||foes()[0]],first,{sourcePlayer:ap,title:'Snow Globe Keepsake'}); }
+    else { const pool=foes().filter(f=>ok2(f)&&(!hasAbilityToll(f)||pl.energy>=tollNeed(f))); const t=aiSnowGlobePick(pool); openEnemyTargetPicker([t||foes()[0]],first,{sourcePlayer:ap,title:'Snow Globe Keepsake'}); }
+    return;
+  }
+  // ── SPARRING WEIGHTS: Drop the Weights (build 10.68) — free, during your turn: discard one Sparring Weights from the holder; it loses the
+  //    +2 Health and gets +3 Attack until end of turn. Not counted as a paid ability (no tap, no lost skip bonus). People confirm if it would die.
+  if(abl.label==='Drop the Weights'){
+    const ap=G.activePlayer, pl=G.players[ap];
+    if(ownerOfCard(fc.uid)!==ap||!(fc.attachments||[]).includes('sparring_weights_bse')){ log('Drop the Weights: no Sparring Weights on it.','dmg'); return; }
+    const drop=()=>{ const i=(fc.attachments||[]).indexOf('sparring_weights_bse'); if(i<0||!pl.field.includes(fc)){ renderAll(); return; }
+      const _fx=(typeof fxPush==='function')?fxPush('sparring_weights_bse','Drop the Weights',fc.uid):null;
+      try{ fc.attachments.splice(i,1); pl.discard.push('sparring_weights_bse');
+        fc.hpBonus=(fc.hpBonus||0)-2; fc.currentHP=(fc.currentHP||0)-2;
+        fc._weights=(fc._weights||0)+3; fc.currentATK=(fc.currentATK||0)+3; fc.atkBonus=(fc.atkBonus||0)+3;
+        log(`🏋 Drop the Weights: ${DB[fc.cid]?.name} discards Sparring Weights — −2 Health, +3 Attack until the end of the turn (now ${fc.currentATK}/${Math.max(0,fc.currentHP)}).`,'gain');
+        if(fc.currentHP<=0) killCard(ap,fc); }
+      finally{ if(typeof fxPop==='function') fxPop(_fx); }
+      if(typeof recalcPassives==='function') recalcPassives(); closeAllModals(); renderAll(); if(typeof checkWin==='function') checkWin(); };
+    if((fc.currentHP||0)<=2&&seqIsLocalHuman(ap)&&!G._aiAuto){ closeAllModals();
+      seqChoose('🏋 Drop the Weights',`${DB[fc.cid]?.name} has ${fc.currentHP} Health — losing the +2 Health from Sparring Weights destroys it.`,[{label:'Drop them anyway',sub:'+3 Attack, then it\'s destroyed',val:1}],()=>drop(),()=>{}); return; }
+    drop(); return;
+  }
+  // ── KI LENS: Power Scan (build 10.68) — 2⚡ every other turn (the holder): tap a target opposing character with higher Attack than the
+  //    holder; it skips its owner's next untap (fc._kiLock.skip = 1). Pays itself: the cooldown is checked before any Energy is spent.
+  if(abl.label==='Power Scan'){
+    const last=fc.abilityUsed&&fc.abilityUsed.power_scan_turn;
+    if(last!=null&&(G.turn-last)<2){ log(`Power Scan: wait ${2-(G.turn-last)} more turn(s).`,'dmg'); return; }
+    const ap=G.activePlayer, pl=G.players[ap]; const tg=powerScanTargets(ap,fc);
+    if(!tg.length){ log(`Power Scan: no opposing character with more Attack than ${DB[fc.cid]?.name} (${fc.currentATK||0}).`,'dmg'); return; }
+    if(pl.energy<2){ log('Not enough energy (need 2⚡).','dmg'); return; }
+    if(!spendEnergyAbility(ap,2,'blue')) return;
+    if(!fc.abilityUsed) fc.abilityUsed={}; fc.abilityUsed.power_scan_turn=G.turn; pl.usedAbilityThisTurn=true;
+    if(isMe(ap) && typeof bumpStat==='function') bumpStat('abilities_used',1);
+    closeAllModals();
+    const zap=(uid)=>{ const t=tg.find(x=>x.fc.uid===uid); const tf=t&&(G.players[t.p].field||[]).find(f=>f.uid===uid); if(!tf){ renderAll(); return; }
+      const _fx=(typeof fxPush==='function')?fxPush('ki_lens_bse','Power Scan',fc.uid):null;
+      try{ tf.tapped=true; tf._kiLock={skip:1}; log(`🔍 Power Scan: ${DB[tf.cid]?.name} is tapped and stays tapped until ${pname(t.p)}'s turn after next.`,'dmg'); }
+      finally{ if(typeof fxPop==='function') fxPop(_fx); }
+      renderAll(); };
+    if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(tg.map(x=>x.fc),zap,{sourcePlayer:ap,title:'🔍 Power Scan',desc:`Choose an opposing character with more than ${fc.currentATK||0} Attack: it's tapped and stays tapped until its owner's turn after next.`});
+    else { const best=aiPowerScanPick(ap,tg); openEnemyTargetPicker([(best||tg[0]).fc],zap,{sourcePlayer:ap,title:'Power Scan'}); }
+    return;
+  }
+  // ── BILLY (SSB): Skyfall Freeze (build 10.68) — 3⚡ every other turn: Freeze a target opposing character; a transformation → draw 1.
+  if(abl.label==='Skyfall Freeze'){
+    const last=fc.abilityUsed&&fc.abilityUsed.skyfall_freeze_turn;
+    if(last!=null&&(G.turn-last)<2){ log(`Skyfall Freeze: wait ${2-(G.turn-last)} more turn(s).`,'dmg'); return; }
+    const ap=G.activePlayer, pl=G.players[ap]; const tg=[]; _fusionOpps(ap).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ if(isChar(DB[f.cid])) tg.push({fc:f,p:op}); }));
+    if(!tg.length){ log('Skyfall Freeze: no opposing characters.','dmg'); return; }
+    if(pl.energy<3){ log('Not enough energy (need 3⚡).','dmg'); return; }
+    if(!spendEnergyAbility(ap,3,DB[fc.cid]?.color||'blue')) return;
+    if(!fc.abilityUsed) fc.abilityUsed={}; fc.abilityUsed.skyfall_freeze_turn=G.turn; pl.usedAbilityThisTurn=true;
+    if(isMe(ap) && typeof bumpStat==='function') bumpStat('abilities_used',1);
+    closeAllModals();
+    const frz=(uid)=>{ const t=tg.find(x=>x.fc.uid===uid); const tf=t&&(G.players[t.p].field||[]).find(f=>f.uid===uid); if(!tf){ renderAll(); return; }
+      const tfm=isTransformationCard(tf.cid);
+      const _fx=(typeof fxPush==='function')?fxPush(fc.cid,'Skyfall Freeze',fc.uid):null;
+      try{ if(applyStatus(tf,'freeze')) log(`❄ Skyfall Freeze: ${DB[tf.cid]?.name} is Frozen.`,'dmg');
+        if(tfm){ drawCard(ap); log(`❄ Skyfall Freeze: it's a transformation — ${pname(ap)} draws 1.`,'gain'); } }
+      finally{ if(typeof fxPop==='function') fxPop(_fx); }
+      renderAll(); };
+    if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(tg.map(x=>x.fc),frz,{sourcePlayer:ap,title:'❄ Skyfall Freeze',desc:"Choose an opposing character to Freeze. If it's a transformation, you draw 1."});
+    else { const best=aiSkyfallPick(ap,tg); openEnemyTargetPicker([(best||tg[0]).fc],frz,{sourcePlayer:ap,title:'Skyfall Freeze'}); }
     return;
   }
   // ── RICK SANCHEZ (Herald): Portal Gun (build 10.67) — 3⚡ every other turn: shuffle a target opposing character with printed cost 4
@@ -21525,7 +21769,7 @@ function _activateAbilityCore(fc,abl){
       seqAreaHits(rest,1,src,{after:()=>{ if(typeof recalcPassives==='function') recalcPassives(); }});
       renderAll(); };
     if(seqIsLocalHuman(ap)&&!G._aiAuto){ openEnemyTargetPicker(foes.map(x=>x.fc),hit,{sourcePlayer:ap,title:"🔥 Heir's Flare",desc:'Deal 2 damage to an opposing character and 1 damage to each other opposing character.'}); }
-    else { const all=foes.map(x=>x.fc), pool=all.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||pl.energy>=2));
+    else { const all=foes.map(x=>x.fc), pool=all.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||pl.energy>=tollNeed(f)));
       const kill=pool.filter(f=>(f.currentHP||0)<=Math.max(0,2-(f.nullify||0))).sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0];
       const best=kill||(pool.length?pool:all).slice().sort((a,b)=>effPower(b)-effPower(a))[0];
       openEnemyTargetPicker([best],hit,{sourcePlayer:ap,title:"Heir's Flare"}); }
@@ -21591,7 +21835,7 @@ function _activateAbilityCore(fc,abl){
     if(seqIsLocalHuman(ap)&&!G._aiAuto){
       openEnemyTargetPicker(enemies,blast,{sourcePlayer:ap,title:'💨 Air Blast',desc:"Choose an opposing character: it's tapped and can't attack until your next turn."});
     } else {
-      const pool=enemies.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&!airBlasted(f)&&(!hasAbilityToll(f)||pl.energy>=2));
+      const pool=enemies.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&!airBlasted(f)&&(!hasAbilityToll(f)||pl.energy>=tollNeed(f)));
       const best=(pool.length?pool:enemies).slice().sort((a,b)=>effPower(b)-effPower(a))[0];
       openEnemyTargetPicker([best],blast,{sourcePlayer:ap,title:'Air Blast'});
     }
@@ -21622,7 +21866,7 @@ function _activateAbilityCore(fc,abl){
     if(seqIsLocalHuman(ap)&&!G._aiAuto){
       openEnemyTargetPicker(enemies,bind,{sourcePlayer:ap,title:'Lasso of Truth',desc:"Choose an opposing character. It can't attack until the end of its controller's next turn, and they reveal their hand to you."});
     } else {
-      const pool=enemies.filter(f=>!hasDrunkenStance(f)&&!isLassoed(f)&&(!hasAbilityToll(f)||pl.energy>=2));
+      const pool=enemies.filter(f=>!hasDrunkenStance(f)&&!isLassoed(f)&&(!hasAbilityToll(f)||pl.energy>=tollNeed(f)));
       const best=(pool.length?pool:enemies).slice().sort((a,b)=>effPower(b)-effPower(a))[0];
       openEnemyTargetPicker([best],bind,{sourcePlayer:ap,title:'Lasso of Truth'});
     }
@@ -22939,7 +23183,7 @@ function runAbilityEffect(fc, abl, pl){
     if(seqIsLocalHuman(ap)&&!G._aiAuto){
       openEnemyTargetPicker(enemies,go,{sourcePlayer:ap,title:das?'🌑 Dark Avatar State':'⛓ Chainbreaker',desc:das?'Destroy an opposing character. Each of your other characters loses 2 Health.':'Deal 3 damage to an opposing character. Nightmare Korra heals for the damage dealt.'});
     } else {
-      const pool=enemies.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||G.players[ap].energy>=2)); const P2=pool.length?pool:enemies;
+      const pool=enemies.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||G.players[ap].energy>=tollNeed(f))); const P2=pool.length?pool:enemies;
       const kill=(f)=>(f.currentHP||0)<=Math.max(0,3-(f.nullify||0))?1:0;
       const best=das?P2.slice().sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0]:P2.slice().sort((a,b)=>(kill(b)-kill(a))||(aiFcValue(b)-aiFcValue(a)))[0];
       openEnemyTargetPicker([best],go,{sourcePlayer:ap,title:label});
@@ -22947,6 +23191,23 @@ function runAbilityEffect(fc, abl, pl){
     return;
   }
   // ── VIEWTIFUL JOE (Herald): Mach Speed (2⚡ once per turn) / Henshin-a-go-go, Baby! (6⚡ once per game) — pick one of your characters.
+  // ── ILARIA: Abyssal Discord (build 10.68) — Confuse a target opposing character; if it was already Confused it also can't use abilities
+  //    until the end of its owner's next turn (fc._abyss = {owner, seen}). Paid by the normal ability code; closing the picker refunds.
+  if(label==='Abyssal Discord'){
+    const ap=G.activePlayer; const tg=[]; _fusionOpps(ap).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ if(isChar(DB[f.cid])) tg.push({fc:f,p:op}); }));
+    if(!tg.length){ if(_abilityUndo) _abilityUndo(); log('Abyssal Discord: no opposing characters — not used.','dmg'); renderAll(); return; }
+    const hit=(uid)=>{ const t=tg.find(x=>x.fc.uid===uid); const tf=t&&(G.players[t.p].field||[]).find(f=>f.uid===uid); if(!tf){ renderAll(); return; }
+      const was=statusActive(tf,'confuse');
+      const _fx=(typeof fxPush==='function')?fxPush(fc.cid,'Abyssal Discord',fc.uid):null;
+      try{
+        if(was){ tf._abyss={owner:t.p,seen:false}; log(`🌀 Abyssal Discord: ${DB[tf.cid]?.name} was already Confused — it can't use abilities until the end of ${pname(t.p)}'s next turn.`,'dmg'); }
+        else if(applyStatus(tf,'confuse')) log(`🌀 Abyssal Discord: ${DB[tf.cid]?.name} is Confused.`,'dmg');
+      } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+      renderAll(); };
+    if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(tg.map(x=>x.fc),hit,{sourcePlayer:ap,title:'🌀 Abyssal Discord',desc:"Choose an opposing character to Confuse. If it's already Confused, it can't use abilities until the end of its owner's next turn."});
+    else { const best=aiAbyssalPick(ap,tg); openEnemyTargetPicker([(best||tg[0]).fc],hit,{sourcePlayer:ap,title:'Abyssal Discord'}); }
+    return;
+  }
   // ── HEARTROOT TALISMAN: Wellspring Pulse (build 10.67) — heal one of your characters 3, or your Herald 5 (not Broken; your Herald
   //    only once per turn by Wellspring Pulse — pl._wellHerald = G.turn). The holder uses it; skipping the choice gives the 2 back.
   if(label==='Wellspring Pulse'){
@@ -23089,7 +23350,7 @@ function runAbilityEffect(fc, abl, pl){
       finally{ if(typeof fxPop==='function') fxPop(_fx); }
       if(typeof recalcPassives==='function') recalcPassives(); renderAll(); };
     if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(enemies.map(x=>x.fc),hit,{sourcePlayer:ap,title:'☀️ Blinding Light',desc:'Choose an opposing character: it becomes Confused and gets −2 Attack until end of turn.'});
-    else { const pool=enemies.filter(x=>!hasDrunkenStance(x.fc)&&!spaceShielded(x.fc)&&(!hasAbilityToll(x.fc)||canPayEvasionToll(ap,x.fc))); const P2=pool.length?pool:enemies;
+    else { const pool=enemies.filter(x=>!hasDrunkenStance(x.fc)&&!spaceShielded(x.fc)&&tollAffordable(ap,x.fc)); const P2=pool.length?pool:enemies;
       const best=P2.slice().sort((a,b)=>((statusActive(a.fc,'confuse')?1:0)-(statusActive(b.fc,'confuse')?1:0))||(effPower(b.fc)-effPower(a.fc)))[0];
       openEnemyTargetPicker([best.fc],hit,{sourcePlayer:ap,title:'Blinding Light'}); }
     return;
@@ -23107,7 +23368,7 @@ function runAbilityEffect(fc, abl, pl){
       if(typeof recalcPassives==='function') recalcPassives(); renderAll(); if(typeof checkWin==='function') checkWin(); };
     if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(enemies.map(x=>x.fc),hit,{sourcePlayer:ap,title:'🌠 Stellar Barrage',desc:"Choose an opposing character: 2 damage, or 4 if it's Confused."});
     else { const kill=(x)=>(x.fc.currentHP||0)<=Math.max(0,amtOf(x.fc)-(x.fc.nullify||0))?1:0;
-      const pool=enemies.filter(x=>!hasDrunkenStance(x.fc)&&!spaceShielded(x.fc)&&(!hasAbilityToll(x.fc)||canPayEvasionToll(ap,x.fc))); const P2=pool.length?pool:enemies;
+      const pool=enemies.filter(x=>!hasDrunkenStance(x.fc)&&!spaceShielded(x.fc)&&tollAffordable(ap,x.fc)); const P2=pool.length?pool:enemies;
       const best=P2.slice().sort((a,b)=>(kill(b)-kill(a))||(amtOf(b.fc)-amtOf(a.fc))||(aiFcValue(b.fc)-aiFcValue(a.fc)))[0];
       openEnemyTargetPicker([best.fc],hit,{sourcePlayer:ap,title:'Stellar Barrage'}); }
     return;
@@ -23283,7 +23544,7 @@ function runAbilityEffect(fc, abl, pl){
     if(seqIsLocalHuman(ap)&&!G._aiAuto){
       openEnemyTargetPicker(enemies,steal,{sourcePlayer:ap,title:'🐾 Primal Theft',desc:"Steal an opposing character's Attack until end of turn: Elise's Attack becomes its Attack, and its Attack becomes 0. Elise loses 2 Health."});
     } else {
-      const pool=enemies.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||G.players[ap].energy>=2)); const P2=pool.length?pool:enemies;
+      const pool=enemies.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||G.players[ap].energy>=tollNeed(f))); const P2=pool.length?pool:enemies;
       const best=P2.slice().sort((a,b)=>(b.currentATK||0)-(a.currentATK||0))[0];
       openEnemyTargetPicker([best],steal,{sourcePlayer:ap,title:'Primal Theft',desc:'Steal its Attack.'});
     }
@@ -23306,7 +23567,7 @@ function runAbilityEffect(fc, abl, pl){
       openEnemyTargetPicker(enemies,hit,{sourcePlayer:ap,title:'🌺 Scarlet Nova',desc:'Deal 2 damage to an opposing character. It is Confused.'});
     } else {
       const kill=(f)=>(f.currentHP||0)<=Math.max(0,2-(f.nullify||0))?1:0;
-      const pool=enemies.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||G.players[ap].energy>=2)); const P2=pool.length?pool:enemies;
+      const pool=enemies.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||G.players[ap].energy>=tollNeed(f))); const P2=pool.length?pool:enemies;
       const best=P2.slice().sort((a,b)=>(kill(b)-kill(a))||((statusActive(a,'confuse')?1:0)-(statusActive(b,'confuse')?1:0))||(effPower(b)-effPower(a)))[0];
       openEnemyTargetPicker([best],hit,{sourcePlayer:ap,title:'Scarlet Nova',desc:'Deal 2 damage.'});
     }
@@ -23329,7 +23590,7 @@ function runAbilityEffect(fc, abl, pl){
       openEnemyTargetPicker(enemies,hit,{sourcePlayer:ap,title:'💎 Sapphire Nova',desc:'Deal 3 damage to an opposing character. It gets −2 Attack until the end of your next turn.'});
     } else {
       const kill=(f)=>(f.currentHP||0)<=Math.max(0,3-(f.nullify||0))?1:0;
-      const pool=enemies.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||G.players[ap].energy>=2)); const P2=pool.length?pool:enemies;
+      const pool=enemies.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||G.players[ap].energy>=tollNeed(f))); const P2=pool.length?pool:enemies;
       const best=P2.slice().sort((a,b)=>(kill(b)-kill(a))||(kill(b)?aiFcValue(b)-aiFcValue(a):effPower(b)-effPower(a)))[0];
       openEnemyTargetPicker([best],hit,{sourcePlayer:ap,title:'Sapphire Nova',desc:'Deal 3 damage.'});
     }
@@ -23412,7 +23673,7 @@ function runAbilityEffect(fc, abl, pl){
         try{ t.tapped=true; applyStatus(t,'confuse',(STATUS_META.confuse&&STATUS_META.confuse.dur)||3); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
         log(`🦌 Runaway Reindeer: heads — ${DB[t.cid].name} is tapped and Confused!`,'gain'); renderAll(); };
       if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(f0,hit,{sourcePlayer:ap,title:'🦌 Runaway Reindeer',desc:'Heads! Choose an opposing character: it is tapped and becomes Confused.'});
-      else { const pool=f0.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&!hasAbilityLabel(f,'Vortex Shield')&&(!hasAbilityToll(f)||G.players[ap].energy>=2));
+      else { const pool=f0.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&!hasAbilityLabel(f,'Vortex Shield')&&(!hasAbilityToll(f)||G.players[ap].energy>=tollNeed(f)));
         const fresh=pool.filter(f=>!statusActive(f,'confuse')); const t=(fresh.length?fresh:pool).slice().sort((a,b)=>effPower(b)-effPower(a))[0];
         if(!t){ log('🦌 Runaway Reindeer: no opposing character to snare.','info'); renderAll(); return; }
         if(hasAbilityToll(t)&&!canPayEvasionToll(ap,t)){ renderAll(); return; } hit(t.uid); }
@@ -23543,7 +23804,7 @@ function runAbilityEffect(fc, abl, pl){
         openEnemyTargetPicker(targets, (chosenUid)=>{ dealDamage(oppNum, chosenUid, 4); log('Light Sphere: 4 damage!','dmg'); renderAll(); }, {sourcePlayer:G.activePlayer});
       } else {
         // Fallback: hit lowest-HP enemy that isn't evasion-protected (or pay toll)
-        const reachable=targets.filter(f=>!hasAbilityToll(f)||G.players[G.activePlayer].energy>=2);
+        const reachable=targets.filter(f=>!hasAbilityToll(f)||G.players[G.activePlayer].energy>=tollNeed(f));
         if(!reachable.length){ log('Light Sphere: target is protected by Godly Evasion (need 2⚡).','dmg'); renderAll(); return; }
         const tgt = reachable.reduce((a,b)=>b.currentHP<a.currentHP?b:a);
         if(hasAbilityToll(tgt)) canPayEvasionToll(G.activePlayer,tgt);
@@ -24322,7 +24583,7 @@ function celestialConfinement(p,loc){
   const jail=(uid)=>{ const op=ownerOf(uid); const t=op&&G.players[op].field.find(f=>f.uid===uid); if(!t||!(G.players[p]?.field||[]).some(f=>f.uid===loc.uid)){ renderAll(); return; }
     t._prison={src:loc.uid,by:p}; log(`🏛️ Celestial Confinement: ${DB[t.cid].name} is imprisoned — it can't attack, retaliate or use abilities while Aetherak Prison stands.`,'gain'); renderAll(); };
   if(seqIsLocalHuman(p)&&!G._aiAuto){ openEnemyTargetPicker(foes,jail,{sourcePlayer:p,title:'🏛️ Celestial Confinement',desc:'Imprison an opposing character with cost 5 or less. While Aetherak Prison stays, it can\'t attack, retaliate or use abilities.'}); return; }
-  const pool=foes.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&!isImprisoned(f)&&(!hasAbilityToll(f)||(G.players[p].energy||0)>=2)); const P2=pool.length?pool:foes;
+  const pool=foes.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&!isImprisoned(f)&&(!hasAbilityToll(f)||(G.players[p].energy||0)>=tollNeed(f))); const P2=pool.length?pool:foes;
   const best=P2.slice().sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0]; const _sv=G._aiAuto; G._aiAuto=true;
   try{ openEnemyTargetPicker([best],jail,{sourcePlayer:p,title:'Celestial Confinement'}); } finally{ G._aiAuto=_sv; }
 }
@@ -24558,6 +24819,7 @@ function rollAttackStatuses(p, fc){
     fc.currentHP-=2;
     if(typeof showDmgPopup==='function')showDmgPopup(p,'-2',fc.uid);
     fc.tapped=true; fc.attacksThisTurn=(fc.attacksThisTurn||0)+1;
+    try{ triggerReignOfRuin(p); }catch(e){ console.warn('[Reign of Ruin]',e); }   // 🌀 Ilaria (build 10.68)
     if(fc.currentHP<=0){ killCard(p,fc); }
     return false;
   }
@@ -24568,6 +24830,9 @@ function startTurnFx(player){
   if(typeof fxCtx==='function') fxCtx(null,'Turn',null,{turn:true});
   if(G&&G.trial&&typeof trTurnStart==='function') trTurnStart(player);   // build 10.18: Energy Font
   tickPrismBarrier(player); // 💠 Crystal (SSJ): Prism Barriers this player placed last ran "before your next turn"
+  _lastAblCtx=null;
+  [1,2,3,4].forEach(q=>(G.players[q]?.field||[]).forEach(f=>{ if(f._abyss&&f._abyss.owner===player) f._abyss.seen=true;   // 🌀 Ilaria: "until the end of its owner's next turn" (build 10.68)
+    if(Array.isArray(f.gainedAbilities)) f.gainedAbilities.forEach(a=>{ if(a&&a._gyuCopy&&a._gyuCopy.owner===player) a._gyuCopy.seen=true; }); }));   // 🌀 Gyudagan copies last through your next turn
   [1,2,3,4].forEach(q=>(G.players[q]?.field||[]).forEach(f=>{ if(f._hopWard===player){ f._hopWard=0; log(`🌀 ${DB[f.cid]?.name}'s Dimension Hop protection ends.`,'info'); } })); // 🌀 Rick Sanchez (build 10.67)
   [1,2,3,4].forEach(q=>(G.players[q]?.field||[]).forEach(f=>{ if(f._frostWard===player){ f._frostWard=0; log(`❄ ${DB[f.cid]?.name}'s Frostbloom Ward fades.`,'info'); } })); // ❄ Glacynth Fruit
   if(typeof applyStatusDoT==='function') applyStatusDoT(player); // Burn/Poison chip at turn start
@@ -24762,9 +25027,12 @@ function endTurnFx(p){
     if(f.krhAtk||f.krhHp){ f.currentATK=Math.max(0,(f.currentATK||0)-(f.krhAtk||0)); f.atkBonus=(f.atkBonus||0)-(f.krhAtk||0); f.hpBonus=(f.hpBonus||0)-(f.krhHp||0); f.currentHP=Math.max(1,(f.currentHP||0)-(f.krhHp||0)); f.krhAtk=0; f.krhHp=0; } // King's Right Hand +1/+3 ends
     if(f._fury){ f.currentATK=(f.currentATK||0)+f._fury; f.atkBonus=(f.atkBonus||0)+f._fury; f._fury=0; f._furyL=null; } // 🐾 Elise's Fury ends with the turn
     divineMirrorEnd(f); // 🪞 Virora (SSB): Divine Mirror copies last until the end of the turn (build 10.65)
+    if(f._abyss&&f._abyss.owner===p&&f._abyss.seen){ delete f._abyss; log(`🌀 ${DB[f.cid]?.name} can use abilities again (Abyssal Discord ends).`,'info'); }   // build 10.68
+    if(Array.isArray(f.gainedAbilities)) f.gainedAbilities.filter(a=>a&&a._gyuCopy&&a._gyuCopy.owner===p&&a._gyuCopy.seen).forEach(a=>gyudaganDropCopy(f,a,'fades unused'));   // build 10.68
     if(f._theftDn){ f.currentATK=(f.currentATK||0)+f._theftDn; f.atkBonus=(f.atkBonus||0)+f._theftDn; f._theftDn=0; log(`🐾 ${DB[f.cid]?.name} gets its Attack back (Primal Theft ends).`,'info'); }
     if(f._theftUp){ f.currentATK=Math.max(0,(f.currentATK||0)-f._theftUp); f.atkBonus=(f.atkBonus||0)-f._theftUp; f._theftUp=0; }
     if(f._heatAbs){ f.currentATK=Math.max(0,(f.currentATK||0)-f._heatAbs); f.atkBonus=(f.atkBonus||0)-f._heatAbs; f._heatAbs=0; } // 🔥 Red Hulk: Heat Absorption ends with the turn
+    if(f._weights){ f.currentATK=Math.max(0,(f.currentATK||0)-f._weights); f.atkBonus=(f.atkBonus||0)-f._weights; f._weights=0; } // 🏋 Drop the Weights ends with the turn (build 10.68)
     if(f._santa&&f._santa.by===p&&--f._santa.ends<=0) endSecretSanta(f); // 🎁 Virora (Santa): until the end of your next turn
     if(f._decree&&f._decree.by===p&&--f._decree.ends<=0) endEvolvedDecree(f); // 👑 Theoden (SSBE): until the end of your next turn
     if(f._lensThaw&&f._lensThaw.by===p&&--f._lensThaw.ends<=0){ f._lensLbl=f._lensThaw.lbl; delete f._lensThaw; if(statusActive(f,'freeze')){ delete f.statuses.freeze; if(f.statusSrc) delete f.statusSrc.freeze; log(`❄️ ${f._lensLbl||'Glacial Lens'}: ${DB[f.cid]?.name} thaws.`,'info'); } }
@@ -25315,6 +25583,61 @@ function aiLatteScore(p){
 // VOID TOLL (build 10.60) — the CPU pays the toll only with 2+ characters out, and only (a) to afford a better character in hand
 // that it can't pay for now, giving up one worth well under it, or (b) to cash in a character about to die anyway
 // (1 Health with Burn or Poison on it). → {uid, score} | null
+// ── Build 10.68 helpers ──
+function isTransformationCard(cid){ const d=DB[cid]; return !!d&&(!!d.transformOnly||!!d.fusionTransform||d.type==='transformation'); }
+// VELODY — Astral Calling: the top 3 (TOP = end of the deck array); Royal Saiyan cards can go to the hand; the rest go on the bottom.
+function velodyCalling(p, src){
+  const pl=G.players[p]; if(!pl) return; const n=Math.min(3,(pl.deck||[]).length);
+  if(!n){ log('✨ Astral Calling: the deck is empty.','info'); return; }
+  const ok=cid=>typeof isRoyalSaiyanCard==='function'&&isRoyalSaiyanCard(DB[cid]);
+  const fin=(top,i)=>{ const _fx=(typeof fxPush==='function')?fxPush(src&&src.cid||'velody_bse','Astral Calling',src&&src.uid):null;
+    try{ let took=null; if(i!=null&&i>=0&&ok(top[i])){ took=top[i]; const f=newFC(took); if(f) pl.hand.push(f); }
+      const rest=top.filter((c,k)=>!(took&&k===i)); pl.deck.unshift(...rest);
+      log(`✨ Astral Calling: ${pname(p)} ${took?'puts '+(DB[took]?.name||'a Royal Saiyan')+' into their hand':'takes nothing'}${rest.length?' and puts '+rest.length+' on the bottom':''}.`,took?'gain':'info'); }
+    finally{ if(typeof fxPop==='function') fxPop(_fx); } renderAll(); };
+  const take=()=>pl.deck.splice(pl.deck.length-n,n).reverse();
+  if(!(seqIsLocalHuman(p)&&!(G&&G._aiAuto))){ const top=take(); log(`✨ Astral Calling: ${pname(p)} looks at the top ${n} card${n>1?'s':''} of their deck.`,'info');
+    let bi=-1; top.forEach((cid,i)=>{ if(ok(cid)&&(bi<0||_lookTopScore(pl,cid)>_lookTopScore(pl,top[bi]))) bi=i; }); fin(top,bi); return; }
+  seqPush(done=>{ if(!G||G.gameOver){ done(); return; }
+    const top=take(); log(`✨ Astral Calling: ${pname(p)} looks at the top ${n} card${n>1?'s':''} of their deck.`,'info');
+    const any=top.some(ok); let fired=false;
+    const body=document.createElement('div');
+    body.innerHTML=`<div class="tc-desc">The top ${top.length} cards of your deck (top card first). ${any?'You may put a <b>Royal Saiyan</b> card into your hand.':'None of them is a Royal Saiyan card.'} The rest go on the bottom.</div>`
+      +`<div class="tc-row">${top.map((cid,i)=>tcCardTile(cid,ok(cid)?'':' tc-no').replace('class="tc-tile','data-i="'+i+'" class="tc-tile')).join('')}</div>`
+      +`<button type="button" class="btn-gray" data-vl="none" style="margin-top:10px;width:100%;padding:8px">${any?'Take none — all to the bottom':'Put them on the bottom'}</button>`;
+    const pick=(i)=>{ if(fired) return; fired=true; takeModalCancel(); closeAllModals(); fin(top,i); done(); };
+    body.querySelectorAll('.tc-tile').forEach(t=>{ const i=+t.dataset.i; t.oncontextmenu=e=>{ e.preventDefault(); try{ showFullCard(t.dataset.cid,null); }catch(er){} }; if(ok(top[i])) t.onclick=()=>pick(i); });
+    body.querySelector('[data-vl="none"]').onclick=()=>pick(-1);
+    showModalEl('✨ Astral Calling',body,{forceHuman:true});
+    armModalCancel(()=>{ if(!fired){ fired=true; fin(top,-1); done(); } });   // closing = take nothing
+  });
+}
+function powerScanTargets(ap, holder){
+  const a=holder?(holder.currentATK||0):0, o=[];
+  _fusionOpps(ap).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ if(isChar(DB[f.cid])&&(f.currentATK||0)>a) o.push({fc:f,p:op}); }));
+  return o;
+}
+// CPU: Power Scan → the biggest attacker it can reach that isn't already locked down. Skyfall Freeze → a transformation first (the draw),
+// then the strongest attacker that isn't Frozen. Abyssal Discord → an already-Confused foe with an ability to shut down, else the
+// strongest attacker that can still be Confused. Felzyn → the best sacrifice-for-target trade (a kill first).
+function _aiReach(p, f, extra){ return !hasDrunkenStance(f)&&!spaceShielded(f)&&tollAffordable(p,f,extra||0); }
+function aiPowerScanPick(p, list){ const ok=(list||[]).filter(x=>_aiReach(p,x.fc)&&!x.fc._kiLock); return ok.slice().sort((a,b)=>effPower(b.fc)-effPower(a.fc)||aiFcValue(b.fc)-aiFcValue(a.fc))[0]||null; }
+function aiSkyfallPick(p, list){ const ok=(list||[]).filter(x=>_aiReach(p,x.fc)&&!statusActive(x.fc,'freeze')&&!hasAbilityLabel(x.fc,'Vortex Shield'));
+  return ok.slice().sort((a,b)=>(isTransformationCard(b.fc.cid)-isTransformationCard(a.fc.cid))||effPower(b.fc)-effPower(a.fc))[0]||null; }
+function _aiHasActive(f){ return (DB[f.cid]?.abilities||[]).concat(f.gainedAbilities||[]).some(a=>a&&a.type==='activated'); }
+function aiAbyssalPick(p, list){ const ok=(list||[]).filter(x=>_aiReach(p,x.fc)&&!x.fc._abyss);
+  const sil=ok.filter(x=>statusActive(x.fc,'confuse')&&_aiHasActive(x.fc)).sort((a,b)=>aiFcValue(b.fc)-aiFcValue(a.fc))[0]; if(sil) return Object.assign({_s:'silence'},sil);
+  const con=ok.filter(x=>!statusActive(x.fc,'confuse')&&!hasAbilityLabel(x.fc,'Vortex Shield')&&!hasAbilityLabel(x.fc,'Spirit Ward')).sort((a,b)=>effPower(b.fc)-effPower(a.fc))[0];
+  return con?Object.assign({_s:'confuse'},con):null; }
+function aiFelzyn(p){
+  const pl=G.players[p]; if(!pl) return null; const mine=pl.field.filter(f=>isChar(DB[f.cid])&&(f.currentATK||0)>0); if(!mine.length) return null;
+  const foes=[]; hocEnemies(p).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ if(isChar(DB[f.cid])&&_aiReach(p,f,DB.dark_sorcery_felzyn_bse.cost)) foes.push(f); }));
+  let best=null;
+  mine.forEach(sac=>{ const sv=DB[sac.cid]?.isToken?1:aiFcValue(sac), n=sac.currentATK||0;
+    foes.forEach(t=>{ const kill=(t.currentHP||0)<=Math.max(0,n-(t.nullify||0)); const tv=aiFcValue(t);
+      const sc=Math.round((kill?14+tv*1.2:Math.min(n,t.currentHP||0)*1.5)-sv+(kill?4:0)); if(!best||sc>best.score) best={sac,t,score:sc,kill}; }); });
+  return best&&best.kill&&best.score>=8?Object.assign(best,{score:20+best.score}):null;
+}
 // GRAVE CORONATION (build 10.67): flip a Broken Herald face up — half its max Health (rounded up), its abilities back, can't duel this turn.
 function graveCoronationRestore(p){
   const pl=G.players[p], h=pl&&pl.herald; if(!h||!h.broken) return false;
@@ -25360,7 +25683,7 @@ function portalGunShuffle(op, f){
 // CPU: Portal Gun → the most valuable target (Equipment on it counts), skipping protected ones.
 function aiPortalGunPick(p, list){
   let best=null, bs=-1;
-  (list||[]).forEach(x=>{ const f=x.fc; if(hasDrunkenStance(f)||spaceShielded(f)||(hasAbilityToll(f)&&!canPayEvasionToll(p,f))) return;
+  (list||[]).forEach(x=>{ const f=x.fc; if(hasDrunkenStance(f)||spaceShielded(f)||!tollAffordable(p,f)) return;
     const v=aiFcValue(f)+(f.attachments||[]).length*3+(DB[f.cid]?.isToken?-2:0); if(v>bs){ bs=v; best=x; } });
   if(best) best._v=bs; return best;
 }
@@ -25436,7 +25759,7 @@ function aiTried(key){ return AIB.tried.has(key); }
 function aiPickEnemyTarget(targets, opts){
   const p=G.activePlayer; const pl=G.players[p]; opts=opts||{};
   const text=((opts.desc||'')+' '+(opts.title||'')).toLowerCase();
-  const pool=(targets||[]).filter(t=>t&&!hasDrunkenStance(t)&&(!hasAbilityToll(t)||pl.energy>=2));
+  const pool=(targets||[]).filter(t=>t&&!hasDrunkenStance(t)&&(!hasAbilityToll(t)||pl.energy>=tollNeed(t)));
   if(!pool.length) return null;
   const m=text.match(/(\d+)\s*damage/); const d=m?+m[1]:0;
   if(d){ const kill=pool.filter(t=>t.currentHP<=d); if(kill.length) return kill.reduce((a,b)=>aiFcValue(b)>aiFcValue(a)?b:a); }
@@ -25445,6 +25768,8 @@ function aiPickEnemyTarget(targets, opts){
   return pool.reduce((a,b)=>(effPower(b)>effPower(a)||(effPower(b)===effPower(a)&&b.currentHP<a.currentHP))?b:a);
 }
 function aiPickFriendlyTarget(chars, card){
+  if(card&&card.id==='ki_lens_bse'&&(chars||[]).length){   // build 10.68: Power Scan needs foes with more Attack than the holder → the lowest-Attack ready holder
+    const r=chars.filter(f=>aiReady(f)), P=r.length?r:chars; return P.reduce((a,b)=>(b.currentATK||0)<(a.currentATK||0)?b:a); }
   const text=(card?((card.abilities||[]).map(a=>a.text||'').join(' ')+' '+(card.name||'')):'').toLowerCase();
   if(/heal|restore|cure|recover/.test(text)){
     const w=chars.filter(f=>f.currentHP<aiMaxHP(f));
@@ -25498,7 +25823,7 @@ function aiScoreAbility(p, fc, abl, src){
     const k2=_t.some(e=>(e.fc.currentHP||0)<=Math.max(0,2-(e.fc.nullify||0)))?1:0, k1=es.filter(e=>(e.fc.currentHP||0)<=Math.max(0,1-(e.fc.nullify||0))).length; return 12+es.length*4+k2*14+k1*10; }
   if(abl.label==='Mirror of Nature'){ const _o=aiMirrorPick(p,fc,mirrorOptions(fc,p)); return _o?Math.round(_o._s-6):-1; }   // build 10.51 · Sage Mode Virora
   if(abl.label==='Air Blast'){ if(ablCooldownLeft(fc,abl)>0) return -1;   // build 10.31: lock down their best attacker
-    const _pool=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&!airBlasted(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+2));
+    const _pool=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&!airBlasted(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+tollNeed(e.fc)));
     if(!_pool.length) return -1; const _b=Math.max(..._pool.map(e=>effPower(e.fc))); return _b>=3?10+Math.min(18,_b*2):-1; }
   if(abl.label==='Avatar State'){ if(fc.tapped||!aiReady(fc)||!canCharacterAttack(p,fc)) return -1;   // build 10.31: save it for a swing that matters
     const _pw=effPower(fc), _f=aiEnemyChars(p), _g=_f.filter(e=>hasKW(e.fc,'guardian')), _pool=_g.length?_g:_f;
@@ -25551,16 +25876,16 @@ function aiScoreAbility(p, fc, abl, src){
   if(abl.label==='Meltdown'){ const _b=aiEnemyChars(p).filter(e=>statusActive(e.fc,'burn')); if(!_b.length) return -1;   // build 10.34
     const _k=_b.filter(e=>(e.fc.currentHP||0)<=Math.max(0,4-(e.fc.nullify||0))).length; if(_b.length<2&&!_k) return -1; return 12+_b.length*6+_k*12; }
   if(abl.label==='Glacial Lens'){ if(ablCooldownLeft(fc,abl)>0) return -1;   // build 10.34
-    const _t=aiEnemyChars(p).filter(e=>(DB[e.fc.cid]?.cost||0)<=3&&!statusActive(e.fc,'freeze')&&!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+2));
+    const _t=aiEnemyChars(p).filter(e=>(DB[e.fc.cid]?.cost||0)<=3&&!statusActive(e.fc,'freeze')&&!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+tollNeed(e.fc)));
     if(!_t.length) return -1; const _b=Math.max(..._t.map(e=>effPower(e.fc))); return _b>=2?8+_b*2:-1; }
   if(abl.label==='Express Return') return -1;   // build 10.34: the CPU doesn't use it yet
   if(abl.label==='Primal Theft'){ if((fc.currentHP||0)<=2||fc.tapped||!aiReady(fc)||!canCharacterAttack(p,fc)||!aiAttackOptionsFor(p,fc).length) return -1;   // build 10.33: steal a big Attack, then swing
-    const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+2)); if(!_es.length) return -1;
+    const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+tollNeed(e.fc))); if(!_es.length) return -1;
     const _g=Math.max(..._es.map(e=>e.fc.currentATK||0))-(fc.currentATK||0); return _g>=2?12+Math.min(18,_g*3):-1; }
-  if(abl.label==='Scarlet Nova'){ const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+2)); if(!_es.length) return -1;   // build 10.33
+  if(abl.label==='Scarlet Nova'){ const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+tollNeed(e.fc))); if(!_es.length) return -1;   // build 10.33
     const _k=_es.filter(e=>(e.fc.currentHP||0)<=Math.max(0,2-(e.fc.nullify||0))).length; const _c=_es.some(e=>!statusActive(e.fc,'confuse')&&(e.fc.currentATK||0)>=3)?4:0;
     return 9+_k*14+_c+Math.min(6,_es.length*2); }
-  if(abl.label==='Sapphire Nova'&&c.charLine==='elise'){ const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+2)); if(!_es.length) return -1;   // build 10.33
+  if(abl.label==='Sapphire Nova'&&c.charLine==='elise'){ const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+tollNeed(e.fc))); if(!_es.length) return -1;   // build 10.33
     const _k=_es.filter(e=>(e.fc.currentHP||0)<=Math.max(0,3-(e.fc.nullify||0))).length; return 10+_k*14+Math.min(6,Math.max(..._es.map(e=>e.fc.currentATK||0))); }
   if(abl.label==='Apex Predator'){ const _es=aiEnemyChars(p); if(_es.length<2) return -1;   // build 10.33: once per game — wait for a wide board
     const _a=_es.reduce((n,e)=>n+Math.min(3,Math.max(0,e.fc.currentATK||0)),0); if(_a<5) return -1; return 14+_es.length*6+Math.min(12,_a); }
@@ -25569,7 +25894,7 @@ function aiScoreAbility(p, fc, abl, src){
   if(abl.label==='Night of the Reaping'){ if(fc.abilityUsed&&fc.abilityUsed['Night of the Reaping']) return -1;
     const _k=aiEnemyChars(p).filter(e=>(e.fc.currentHP||0)<=3); if(!_k.length) return -1; const _v=_k.reduce((a,e)=>a+aiFcValue(e.fc),0);
     if(_k.length<2&&_v<10) return -1; return 18+_k.length*12+Math.min(16,_v*.4); }
-  if(abl.label==='Blinding Light'){ const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+2)); if(!_es.length) return -1;   // build 10.65 · Virora (SSJ2)
+  if(abl.label==='Blinding Light'){ const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+tollNeed(e.fc))); if(!_es.length) return -1;   // build 10.65 · Virora (SSJ2)
     const _fr=_es.filter(e=>!statusActive(e.fc,'confuse')); const _top=Math.max(...(_fr.length?_fr:_es).map(e=>effPower(e.fc)));
     const _combo=hasAbilityLabel(fc,'Stellar Barrage')&&!(fc.abilityUsed&&fc.abilityUsed['Stellar Barrage'])&&pl.energy>=cost+2?8:0;
     return (_fr.length?10:3)+Math.min(12,_top)+_combo; }
@@ -25577,6 +25902,13 @@ function aiScoreAbility(p, fc, abl, src){
     const _amt=f=>statusActive(f,'confuse')?4:2; const _k=_es.filter(e=>(e.fc.currentHP||0)<=Math.max(0,_amt(e.fc)-(e.fc.nullify||0))).length;
     const _wait=hasAbilityLabel(fc,'Blinding Light')&&!(fc.abilityUsed&&fc.abilityUsed['Blinding Light'])&&pl.energy>=cost+2&&!_es.some(e=>statusActive(e.fc,'confuse'));
     return 7+_k*12+(_es.some(e=>statusActive(e.fc,'confuse'))?6:0)-(_wait?5:0); }
+  if(abl.label==='Drop the Weights'){ if(!aiReady(fc)||(fc.currentHP||0)<=2) return -1; const _a=fc.currentATK||0;   // build 10.68 · Sparring Weights: only to turn an attack into a kill
+    return aiEnemyChars(p).some(e=>!hasAbilityLabel(e.fc,'Godly Evasion')&&(e.fc.currentHP||0)>Math.max(0,_a-(e.fc.nullify||0))&&(e.fc.currentHP||0)<=Math.max(0,_a+3-(e.fc.nullify||0)))?18:-1; }
+  if(abl.label==='Power Scan'){ if(ablCooldownLeft(fc,abl)>0) return -1; const _b=aiPowerScanPick(p,powerScanTargets(p,fc)); return _b&&effPower(_b.fc)>=4?12+Math.min(14,effPower(_b.fc)*2):-1; }   // build 10.68 · Ki Lens
+  if(abl.label==='Skyfall Freeze'){ if(ablCooldownLeft(fc,abl)>0) return -1; const _t=[]; _fusionOpps(p).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ if(isChar(DB[f.cid])) _t.push({fc:f,p:op}); }));   // build 10.68 · Billy (SSB)
+    const _b=aiSkyfallPick(p,_t); return _b?14+Math.min(12,effPower(_b.fc)*1.5)+(isTransformationCard(_b.fc.cid)?8:0):-1; }
+  if(abl.label==='Abyssal Discord'){ const _t=[]; _fusionOpps(p).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ if(isChar(DB[f.cid])) _t.push({fc:f,p:op}); }));   // build 10.68 · Ilaria
+    const _b=aiAbyssalPick(p,_t); return !_b?-1:(_b._s==='silence'?24+Math.min(8,Math.round(aiFcValue(_b.fc)*.4)):14+Math.min(10,effPower(_b.fc))); }
   if(abl.label==='Portal Gun'){ if(ablCooldownLeft(fc,abl)>0) return -1; const _b=aiPortalGunPick(p,portalGunTargets(p)); if(!_b||_b._v<5) return -1; return 12+Math.min(20,Math.round(_b._v)); }   // build 10.67 · Rick Sanchez
   if(abl.label==='Dimension Hop'){ const _m=pl.field.filter(f=>isChar(DB[f.cid])&&!f._hopWard); if(!_m.length) return -1;   // build 10.67 · Rick Sanchez
     const _t=aiDimensionHopPick(p,_m); if(!_t) return -1; if(_t.tapped&&usableAbilitiesOf(p,Object.assign({},_t,{tapped:false}),false).length) return 20;
@@ -25613,14 +25945,14 @@ function aiScoreAbility(p, fc, abl, src){
   if(abl.label==='Primal Instinct'){ if(!(aiReady(fc)&&canCharacterAttack(p,fc))) return -1; const my=effPower(fc);
     const es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!statusActive(e.fc,'freeze')&&effPower(e.fc)>0&&(e.fc.currentHP||0)>my); if(!es.length) return -1;
     const worst=Math.max(...es.map(e=>effPower(e.fc))); return 4+Math.min(10,worst)*.6+(worst>=(fc.currentHP||0)?6:0); } // only matters for a foe that survives her hit
-  if(abl.label==='Elemental Cycle'){ const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+2)); if(!_es.length) return -1;   // build 10.45 · Korra (Spirit of Raava)
+  if(abl.label==='Elemental Cycle'){ const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+tollNeed(e.fc))); if(!_es.length) return -1;   // build 10.45 · Korra (Spirit of Raava)
     const _k=_es.filter(e=>(e.fc.currentHP||0)<=Math.max(0,3-(e.fc.nullify||0))).length; return 12+_k*16+Math.min(6,_es.length*2); }
   if(abl.label==='Harmonic Convergence'){ const es=aiEnemyChars(p); const heal=pl.field.filter(f=>isChar(DB[f.cid])).reduce((s,f)=>s+Math.min(3,aiMaxHP(f)-(f.currentHP||0)),0);
     const kills=es.filter(e=>(e.fc.currentHP||0)<=Math.max(0,3-(e.fc.nullify||0))).length; if(es.length<2&&!kills&&heal<6) return -1;
     return 10+es.length*4+kills*12+heal; }
-  if(abl.label==='Chainbreaker'){ const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+2)); if(!_es.length) return -1;   // build 10.45 · Nightmare Korra
+  if(abl.label==='Chainbreaker'){ const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+tollNeed(e.fc))); if(!_es.length) return -1;   // build 10.45 · Nightmare Korra
     const _k=_es.filter(e=>(e.fc.currentHP||0)<=Math.max(0,3-(e.fc.nullify||0))).length; const _w=Math.min(3,aiMaxHP(fc)-(fc.currentHP||0)); return 12+_k*16+_w*2+Math.min(6,_es.length*2); }
-  if(abl.label==='Dark Avatar State'){ const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+2)); if(!_es.length) return -1;
+  if(abl.label==='Dark Avatar State'){ const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)&&(!hasAbilityToll(e.fc)||pl.energy>=cost+tollNeed(e.fc))); if(!_es.length) return -1;
     const _v=Math.max(..._es.map(e=>aiFcValue(e.fc))); const _mine=pl.field.filter(f=>isChar(DB[f.cid])&&f!==fc); const _dead=_mine.filter(f=>(f.currentHP||0)<=2).reduce((s,f)=>s+aiFcValue(f),0);
     return (_v>=18&&_v>_dead+4)?Math.round(20+_v-_dead-_mine.length):-1; }
   if(abl.label==='Mach Speed'||abl.label==='Henshin-a-go-go, Baby!'){ const _r=pl.field.filter(f=>isChar(DB[f.cid])&&aiReady(f)), _e=joeFoes(p); if(!_r.length) return -1;   // build 10.45 · Viewtiful Joe
@@ -25774,6 +26106,7 @@ function aiEnumerateActions(p){
       else if(c.id==='rebuild_sadala_bse'){ const _h=chars.reduce((n,f)=>n+Math.max(0,Math.min(isSaiyanChar(DB[f.cid])?2:1,aiMaxHP(f)-(f.currentHP||0))),0); if(_h>=2) s=24+Math.min(18,_h*3); }   // build 10.60
       else if(c.id==='void_toll_bse'){ const _v=aiVoidToll(p); if(_v) s=_v.score; }   // build 10.60
       else if(c.id==='grave_coronation_bse'){ const _g=aiGraveCoronation(p); if(_g) s=_g.score; }   // build 10.67
+      else if(c.id==='dark_sorcery_felzyn_bse'){ const _f=aiFelzyn(p); if(_f) s=_f.score; }   // build 10.68
       else if(c.id==='nature_focus'){ s=60; }
       else { s=(/damage|destroy|freeze|burn/.test(t)?(enemies.length?34:-1):(/heal/.test(t)?(wounded.length?34:-1):26)); }
       if(s>0) acts.push(Object.assign({score:s,label:'instant '+c.name},base()));
@@ -32208,7 +32541,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.67';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.68';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
