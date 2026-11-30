@@ -10170,7 +10170,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.68 · Velody · Navi · Felzyn · Ember Knuckle Wraps · Sparring Weights · Ki Lens · Billy (SSB) · Ilaria</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.69 · toll fixes · Blade of Udun · Winter's Approach</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11272,8 +11272,15 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 //   build, date, cards: [{id, set, number, rarity, scan, newAbilities:[labels]}],
 //   abilities: [labels whose rules changed], screens: [what UI changed], data: [other].
 // ═══════════════════════════════════════════════════════════════════════
-const GAME_BUILD='10.68'; // rules version — must match the opponent's client (web or PC) for online play
+const GAME_BUILD='10.69'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.69', date:'2026-11-30',
+    rules:["GAME_BUILD '10.69' (rules fixes: web ↔ PC online needs both on 10.69). WEB_BUILD '10.69'.",
+      "TOLL + CARD COST: an Instant that pays on confirm (Pink Kamehameha, Blade of Udun, Twin Tornadoes, Winter's Approach, Dark Sorcery of Felzyn) passes opts.playCost = ()=>(paid?0:cost) to openEnemyTargetPicker. The picker's button is enabled only when Energy ≥ toll + card cost (own toll: 2 + cost; Gyudagan: tollNeed + cost); the tag says 'need N⚡ with the card'. On click the picker sets _tollExtra = playCost() around canPayEvasionToll, which returns false WITHOUT charging (log 'Need N⚡ — X to get past … and Y for the card.') when Energy < tollNeed + _tollExtra. Before: the toll was taken, then the card couldn't be paid → Energy lost, card still in hand.",
+      "SECOND PICKS: Twin Tornadoes' and Winter's Approach's (Harvest) second-target lists leave out characters whose own toll you can't pay, skip Space-protected ones (Winter's), and show '🛡 +N⚡' (\"(can't pay)\" when short) — tollTag(p,f). Winter's second Freeze now charges the toll (it was free). A Gyudagan cancel on Twin Tornadoes' second target cancels the whole card (nothing hits; the card stays spent). Snow Globe Keepsake's second list shows the tag too.",
+      "CPU: Winter's Approach and Blade of Udun only aim at targets they can pay for (Space / Drunken Stance excluded, tollAffordable(p, f, card cost)) and pay the toll (canPayEvasionToll) before the card — they used to hit Aang / Godly Evasion cards for free.",
+      "BLADE OF UDUN: the 2 damage goes through dealDamage under fxPush (so Nullify, Azure Afterimage, Storm Aegis, Spider-Sense etc. apply; it used to subtract 2 Health directly), Burn if it survives. Targets come from hocEnemies(p) (2v2: the opposing team; it used p===1?2:1)."],
+    data:["No new cards, no new fields (tollTag / _tollExtra are helpers)."] },
   { build:'10.68', date:'2026-11-30',
     cards:[
       {id:'velody_bse', set:'base_set', number:'051/150', rarity:'common', scan:'Sets/BASE SET/051-150 (Velody).png', newAbilities:['Astral Calling'], note:"Velody · Character · White · Common · cost 4 · 2/5 · subtypes ['Royal','Saiyan','Astrial'] · race 'Royal Saiyan Astrial'. Main menu art: 'Main Menu Images/Velody.jpg'."},
@@ -18529,6 +18536,8 @@ function canPayEvasionToll(attackerPlayer, targetFc, attack){
   const pl=G.players[attackerPlayer];
   const own=attack?true:ownAbilityToll(targetFc), gy=attack?null:gyudaganOf(targetFc,attackerPlayer), need=(own?2:0)+(gy?2:0);
   if(!need) return true;
+  const extra=attack?0:(_tollExtra||0);
+  if(extra&&pl.energy<need+extra){ log(`Need ${need+extra}⚡ — ${need} to get past ${[own?tollLabel(targetFc,true):null,gy?'Gyudagan':null].filter(Boolean).join(' + ')} and ${extra} for the card.`,'dmg'); return false; }
   if(gy) gy._gyuTurn=G.turn;   // Gyudagan: only the first time each turn, paid or not
   if(pl.energy>=need){ pl.energy-=need; _trimColorEnergy(pl);
     log(`Paid ${need}⚡ to get past ${[own?tollLabel(targetFc,true):null,gy?'Gyudagan':null].filter(Boolean).join(' + ')} on ${DB[targetFc.cid].name}.`,'info'); return true; }
@@ -18546,6 +18555,10 @@ function tollAffordable(p, fc, extra){ return !hasAbilityToll(fc)||((G.players[p
 // _lastAblCtx: the activated ability being resolved (set in activateAbility). It only counts while that ability is still resolving
 // (_abilityUndo is live), or when a target picker opened by it hands it over (_gyuCtx) — so a picker opened by anything else never copies.
 let _gyuCanceled=false, _lastAblCtx=null, _gyuCtx=undefined;
+// _tollExtra (build 10.69): the card cost still to pay after the toll (an Instant that pays on confirm). canPayEvasionToll charges nothing
+// unless toll + that cost fit, so the toll is never paid for a card that then can't be played.
+let _tollExtra=0;
+function tollTag(p, f){ if(!f||!hasAbilityToll(f)) return ''; const n=tollNeed(f); return ' · 🛡 +'+n+'⚡'+((((G.players[p]||{}).energy)||0)<n?" (can't pay)":''); }
 function _gyuCurCtx(){ return _gyuCtx!==undefined?_gyuCtx:(_abilityUndo?_lastAblCtx:null); }
 function gyudaganOf(t, ap){
   if(!t||!G||!G.players||!DB[t.cid]||!isChar(DB[t.cid])) return null;
@@ -19327,7 +19340,7 @@ function onHandClick(p,uid,fc){
         closeAllModals(); renderAll();
       };
       const tgts=foes.map(x=>x.fc);
-      if((typeof seqIsLocalHuman==='function'?seqIsLocalHuman(p):p===1)&&!(G&&G._aiAuto)){ openEnemyTargetPicker(tgts, fire, {title:c.name, desc:`Choose an enemy character — it takes ${pinkKameDamage(p)} damage.`, sourcePlayer:p, sourceUid:fco.uid}); }
+      if((typeof seqIsLocalHuman==='function'?seqIsLocalHuman(p):p===1)&&!(G&&G._aiAuto)){ openEnemyTargetPicker(tgts, fire, {playCost:()=>_paid?0:effectiveCost, title:c.name, desc:`Choose an enemy character — it takes ${pinkKameDamage(p)} damage.`, sourcePlayer:p, sourceUid:fco.uid}); }
       else { const n=pinkKameDamage(p); const pool=tgts.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&(!hasAbilityToll(f)||G.players[p].energy>=c.cost+tollNeed(f)));
         if(!pool.length){ log('AI: no valid target for '+c.name+'.','info'); return; }
         const t=pool.filter(f=>(f.currentHP||0)<=n).sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0]||pool.slice().sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0];
@@ -19335,25 +19348,26 @@ function onHandClick(p,uid,fc){
       return;
     }
     if(c.id==='blade_of_udun_bse'){
-      const o=(p===1)?2:1;
-      const enemies=(G.players[o].field||[]).filter(f=>isChar(DB[f.cid])&&!DB[f.cid]?.isToken);
+      const _owner=new Map(), enemies=[];   // build 10.69: every opposing player (2v2 too), not just p===1?2:1
+      hocEnemies(p).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ if(isChar(DB[f.cid])&&!DB[f.cid]?.isToken){ enemies.push(f); _owner.set(f.uid,op); } }));
       if(!enemies.length){ log('No enemy characters to strike with '+c.name+'!','dmg'); return; }
       const strike=(tuid)=>{
-        const tf=G.players[o].field.find(f=>f.uid===tuid);
+        const o=_owner.get(tuid); const tf=o!=null&&G.players[o].field.find(f=>f.uid===tuid);
         if(!tf){ return; }
         if(!commitPlay()){ renderAll(); return; }
         pl.discard.push(c.id);
         if(typeof fxSlash==='function') fxSlash(tf.uid,'#f87171');
-        tf.currentHP-=2;
         log(`🗡️ ${c.name}: ${DB[tf.cid]?.name} takes 2 damage!`,'dmg');
-        if(typeof showDmgPopup==='function')showDmgPopup(o,'-2',tf.uid);
-        if(tf.currentHP<=0){ if(typeof showStatusFx==='function')showStatusFx(tf.uid,'burn'); killCard(o,tf); }
-        else { if(typeof applyStatus==='function')applyStatus(tf,'burn',(STATUS_META.burn&&STATUS_META.burn.dur)||3); if(typeof showStatusFx==='function')showStatusFx(tf.uid,'burn'); }
+        const _fx=(typeof fxPush==='function')?fxPush(c.id,c.name,fco.uid):null;   // build 10.69: real damage — prevention (Azure Afterimage, Storm Aegis…) applies
+        try{ dealDamage(o,tuid,2); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+        const still=G.players[o].field.find(f=>f.uid===tuid);
+        if(still&&typeof applyStatus==='function') applyStatus(still,'burn',(STATUS_META.burn&&STATUS_META.burn.dur)||3);
         if(typeof recalcPassives==='function')recalcPassives();
-        closeAllModals(); renderAll();
+        closeAllModals(); renderAll(); if(typeof checkWin==='function') checkWin();
       };
-      if((typeof seqIsLocalHuman==='function'?seqIsLocalHuman(p):p===1) && typeof openEnemyTargetPicker==='function'){ openEnemyTargetPicker(enemies, strike, {title:'Blade of Udun', desc:"Choose an enemy character — it takes 2 damage and is Burned."}); }
-      else { const t=(typeof aiPickEnemyTarget==='function')?aiPickEnemyTarget(enemies,{desc:'2 damage'}):null; strike((t||enemies[Math.floor(Math.random()*enemies.length)]).uid); }
+      if((typeof seqIsLocalHuman==='function'?seqIsLocalHuman(p):p===1) && typeof openEnemyTargetPicker==='function'){ openEnemyTargetPicker(enemies, strike, {playCost:()=>_paid?0:effectiveCost, sourcePlayer:p, sourceUid:fco.uid, title:'Blade of Udun', desc:"Choose an enemy character — it takes 2 damage and is Burned."}); }
+      else { const pool=enemies.filter(f=>!hasDrunkenStance(f)&&!spaceShielded(f)&&tollAffordable(p,f,c.cost)); const t=pool.length?aiPickEnemyTarget(pool,{desc:'2 damage',sourcePlayer:p}):null;   // build 10.69: the CPU pays the toll
+        if(!t){ log('AI: no valid target for '+c.name+'.','info'); return; } if(hasAbilityToll(t)&&!canPayEvasionToll(p,t)) return; strike(t.uid); }
       return;
     }
     // TWIN TORNADOES (build 10.51): Rending Gale — 2 damage to each of up to two target opposing characters. Pick one (that's when
@@ -19365,12 +19379,14 @@ function onHandClick(p,uid,fc){
       const blow=(list)=>{ log(`🌪️ ${c.name}: Rending Gale hits ${list.map(x=>DB[x.fc.cid]?.name).join(' and ')} for 2!`,'dmg');
         seqAreaHits(list.map(x=>({p:x.p,uid:x.fc.uid})),2,src,{after:()=>{ if(typeof recalcPassives==='function') recalcPassives(); }}); renderAll(); };
       const first=(uid)=>{ const a=foes().find(x=>x.fc.uid===uid); if(!a) return; if(!commitPlay()){ renderAll(); return; } pl.discard.push(c.id); closeAllModals();
-        const rest=foes().filter(x=>x.fc.uid!==uid&&ok2(x.fc));
-        const second=(u2)=>{ const b=rest.find(x=>x.fc.uid===u2); if(b&&hasAbilityToll(b.fc)&&!canPayEvasionToll(p,b.fc)){ blow([a]); return; } blow(b?[a,b]:[a]); };
+        const rest=foes().filter(x=>x.fc.uid!==uid&&ok2(x.fc)&&(!ownAbilityToll(x.fc)||G.players[p].energy>=2));   // build 10.69: an own toll you can't pay isn't offered
+        const second=(u2)=>{ const b=rest.find(x=>x.fc.uid===u2);
+          if(b&&hasAbilityToll(b.fc)&&!canPayEvasionToll(p,b.fc)){ if(_gyuCanceled){ log(`🌪️ ${c.name} is canceled — nothing hits.`,'dmg'); renderAll(); return; } blow([a]); return; }   // 🌀 Gyudagan cancels the whole card
+          blow(b?[a,b]:[a]); };
         if(!rest.length){ blow([a]); return; }
-        if(seqIsLocalHuman(p)&&!G._aiAuto) seqChoose('🌪️ Twin Tornadoes','Choose a second opposing character to take 2 damage (or Skip).',rest.map(x=>({label:DB[x.fc.cid].name,sub:'❤️'+(x.fc.currentHP||0)+' · ⚔'+(x.fc.currentATK||0),val:x.fc.uid})),(u)=>second(u),()=>blow([a]));
-        else { const t=aiTornadoPick(rest.map(x=>x.fc)); second(t&&t.uid); } };
-      if(seqIsLocalHuman(p)&&!G._aiAuto) openEnemyTargetPicker(foes().map(x=>x.fc), first, {sourcePlayer:p, sourceUid:fco.uid, title:'🌪️ Twin Tornadoes', desc:'Deal 2 damage to an opposing character — then you can pick a second one.'});
+        if(seqIsLocalHuman(p)&&!G._aiAuto) seqChoose('🌪️ Twin Tornadoes','Choose a second opposing character to take 2 damage (or Skip).',rest.map(x=>({label:DB[x.fc.cid].name,sub:'❤️'+(x.fc.currentHP||0)+' · ⚔'+(x.fc.currentATK||0)+tollTag(p,x.fc),val:x.fc.uid})),(u)=>second(u),()=>blow([a]));
+        else { const t=aiTornadoPick(rest.map(x=>x.fc).filter(f=>tollAffordable(p,f))); second(t&&t.uid); } };
+      if(seqIsLocalHuman(p)&&!G._aiAuto) openEnemyTargetPicker(foes().map(x=>x.fc), first, {playCost:()=>_paid?0:effectiveCost, sourcePlayer:p, sourceUid:fco.uid, title:'🌪️ Twin Tornadoes', desc:'Deal 2 damage to an opposing character — then you can pick a second one.'});
       else { const pool=foes().map(x=>x.fc).filter(f=>ok2(f)&&(!hasAbilityToll(f)||G.players[p].energy>=c.cost+tollNeed(f))); const t=aiTornadoPick(pool);
         if(!t){ log('AI: no valid target for '+c.name+'.','info'); return; } if(hasAbilityToll(t)&&!canPayEvasionToll(p,t)) return; first(t.uid); }
       return;
@@ -19383,14 +19399,18 @@ function onHandClick(p,uid,fc){
       const frz=(uid)=>{ const t=foes().find(x=>x.fc.uid===uid); if(!t) return false; applyStatus(t.fc,'freeze',(STATUS_META.freeze&&STATUS_META.freeze.dur)||1); if(typeof showStatusFx==='function') try{ showStatusFx(uid,'freeze'); }catch(e){} return true; };
       const first=(uid)=>{ if(!foes().some(x=>x.fc.uid===uid)) return; if(!commitPlay()){ renderAll(); return; } pl.discard.push(c.id);
         frz(uid); log(`❄️ Winter's Approach: First Frost!`,'dmg'); closeAllModals();
-        const rest=foes();
+        const rest=foes().filter(x=>!spaceShielded(x.fc)&&(!ownAbilityToll(x.fc)||G.players[p].energy>=2));   // build 10.69: Space + tolls count here too
+        const frz2=(u)=>{ const t=rest.find(x=>x.fc.uid===u); if(!t) return;
+          if(hasAbilityToll(t.fc)&&!canPayEvasionToll(p,t.fc)){ if(_gyuCanceled) log("❄️ Winter's Approach: the second Freeze is canceled.",'dmg'); return; }
+          frz(u); };
         if(two&&rest.length){
-          if(seqIsLocalHuman(p)&&!G._aiAuto) seqChoose("Winter's Approach",'Harvest: choose a second opposing character to Freeze (or skip).',rest.map(x=>({label:DB[x.fc.cid].name,sub:'⚔'+(x.fc.currentATK||0),val:x.fc.uid})),(u)=>{ frz(u); renderAll(); },()=>renderAll());
-          else { const t=rest.slice().sort((a,b)=>effPower(b.fc)-effPower(a.fc))[0]; if(t) frz(t.fc.uid); }
+          if(seqIsLocalHuman(p)&&!G._aiAuto) seqChoose("Winter's Approach",'Harvest: choose a second opposing character to Freeze (or skip).',rest.map(x=>({label:DB[x.fc.cid].name,sub:'⚔'+(x.fc.currentATK||0)+tollTag(p,x.fc),val:x.fc.uid})),(u)=>{ frz2(u); renderAll(); },()=>renderAll());
+          else { const t=rest.filter(x=>tollAffordable(p,x.fc)).sort((a,b)=>effPower(b.fc)-effPower(a.fc))[0]; if(t) frz2(t.fc.uid); }
         }
         if(typeof recalcPassives==='function') recalcPassives(); renderAll(); };
-      if(seqIsLocalHuman(p)&&!G._aiAuto) openEnemyTargetPicker(foes().map(x=>x.fc), first, {sourcePlayer:p, title:"Winter's Approach", desc:two?'Freeze an opposing character (Harvest: you can Freeze a second one next).':'Freeze an opposing character until the end of their next turn.'});
-      else { const t=foes().slice().sort((a,b)=>effPower(b.fc)-effPower(a.fc))[0]; if(t) first(t.fc.uid); }
+      if(seqIsLocalHuman(p)&&!G._aiAuto) openEnemyTargetPicker(foes().map(x=>x.fc), first, {playCost:()=>_paid?0:effectiveCost, sourcePlayer:p, sourceUid:fco.uid, title:"Winter's Approach", desc:two?'Freeze an opposing character (Harvest: you can Freeze a second one next).':'Freeze an opposing character until the end of their next turn.'});
+      else { const t=foes().filter(x=>!spaceShielded(x.fc)&&tollAffordable(p,x.fc,c.cost)).sort((a,b)=>effPower(b.fc)-effPower(a.fc))[0];   // build 10.69: the CPU pays the toll
+        if(!t){ log('AI: no valid target for '+c.name+'.','info'); return; } if(hasAbilityToll(t.fc)&&!canPayEvasionToll(p,t.fc)) return; first(t.fc.uid); }
       return;
     }
     // VOID TOLL (build 10.60): Pay the Toll — destroy one of your characters (a sacrifice), gain half its cost in Energy, rounded up.
@@ -19426,7 +19446,7 @@ function onHandClick(p,uid,fc){
         seqChoose("🌑 Dark Sorcery of Felzyn","Sacrifice one of your characters: a target opposing character takes damage equal to its Attack. If that destroys it, you draw 1.",
           mine().map(f=>({label:DB[f.cid].name, sub:`⚔${f.currentATK||0} damage · ❤️${f.currentHP||0}`+(DB[f.cid]?.isToken?' · token':''), val:f.uid})),
           (sacUid)=>{ const sac=mine().find(f=>f.uid===sacUid); if(!sac) return;
-            openEnemyTargetPicker(foes().map(x=>x.fc),(tuid)=>go(sacUid,tuid),{sourcePlayer:p,title:"🌑 Felzyn's Offering",desc:`${DB[sac.cid].name} is sacrificed: the target takes ${sac.currentATK||0}.`,sourceUid:fco.uid}); }, ()=>{});
+            openEnemyTargetPicker(foes().map(x=>x.fc),(tuid)=>go(sacUid,tuid),{playCost:()=>_paid?0:effectiveCost, sourcePlayer:p,title:"🌑 Felzyn's Offering",desc:`${DB[sac.cid].name} is sacrificed: the target takes ${sac.currentATK||0}.`,sourceUid:fco.uid}); }, ()=>{});
       } else { const v=aiFelzyn(p); if(!v){ log('AI: no good target for Dark Sorcery of Felzyn.','info'); return; }
         if(hasAbilityToll(v.t)&&!canPayEvasionToll(p,v.t)) return; go(v.sac.uid,v.t.uid); }
       return;
@@ -19522,20 +19542,22 @@ function openEnemyTargetPicker(targets, callback, opts){
   targets.forEach(cf=>{
     const c=DB[cf.cid];
     const evasion=hasAbilityToll(cf);
-    const _gyu=gyudaganOf(cf,sourcePlayer), _own=ownAbilityToll(cf), _gyuShort=G.players[sourcePlayer].energy<tollNeed(cf);
+    const _pc=(typeof opts.playCost==='function')?(+opts.playCost()||0):0;   // build 10.69: the card's own cost, still to pay
+    const _gyu=gyudaganOf(cf,sourcePlayer), _own=ownAbilityToll(cf), _gyuShort=G.players[sourcePlayer].energy<tollNeed(cf)+_pc;
     // own toll unaffordable → can't pick. Gyudagan unaffordable → an activated ability may pick it (it's canceled, Billy can copy it);
     // anything else (an Instant from hand, an entry effect) can't — it would lose nothing.
-    const canAfford=(!_own || G.players[sourcePlayer].energy>=2) && (!_gyu || !_gyuShort || !!_gyuPick);
+    const canAfford=(!_own || G.players[sourcePlayer].energy>=2+_pc) && (!_gyu || !_gyuShort || !!_gyuPick);
     const btn=document.createElement('button');btn.className='btn-gray btn-sm';btn.style.cssText='width:100%;margin-bottom:5px;text-align:left;padding:8px 10px;display:flex;justify-content:space-between;align-items:center'; btn.dataset.tuid=cf.uid;
     if(!canAfford){ btn.disabled=true; btn.style.opacity='.5'; }
-    const evasionTag = (_own ? `<span style="font-size:9px;color:#fbbf24;margin-left:6px">🛡 2⚡ toll</span>` : '')
+    const evasionTag = (_own ? `<span style="font-size:9px;color:#fbbf24;margin-left:6px">🛡 2⚡ toll${_pc&&!canAfford?' · need '+(tollNeed(cf)+_pc)+'⚡ with the card':''}</span>` : '')
       + (_gyu ? `<span style="font-size:9px;color:#7dd3fc;margin-left:6px" title="Gyudagan: pay 2 more Energy or the ability is canceled (Billy (SSB) can copy it)">🌀 Gyudagan +2⚡${_gyuShort?(_gyuPick?' · you can\'t pay — it will be canceled':' · need '+tollNeed(cf)+'⚡'):''}</span>` : '');
     btn.innerHTML=`<span>${c.name}${evasionTag}</span><span style="color:#22c55e">♥${cf.currentHP}</span>`;
     if(_tutLock && cf.cid!==_tutAttackTargetCid){ btn.disabled=true; btn.style.opacity='.4'; btn.style.cursor='not-allowed'; btn.innerHTML=btn.innerHTML.replace('</span>',' 🔒</span>'); }
     btn.onclick=()=>{
       // Enforce Godly Evasion: pay 2⚡ to target, or block if unaffordable.
       if(evasion){
-        let _ok; _gyuCtx=_gyuPick; try{ _ok=canPayEvasionToll(sourcePlayer, cf); } finally{ _gyuCtx=undefined; }
+        let _ok; _gyuCtx=_gyuPick; _tollExtra=(typeof opts.playCost==='function')?(+opts.playCost()||0):0;
+        try{ _ok=canPayEvasionToll(sourcePlayer, cf); } finally{ _gyuCtx=undefined; _tollExtra=0; }
         if(!_ok){
           if(_gyuCanceled){ takeModalCancel(); closeAllModals(); renderAll(); return; }   // 🌀 Gyudagan canceled it — nothing comes back
           log(`${c.name} has ${tollLabel(cf)} — need ${tollNeed(cf)}⚡ to target it.`,'dmg');
@@ -21642,7 +21664,7 @@ function _activateAbilityCore(fc,abl){
       const rest=foes().filter(f=>f.uid!==uid&&ok2(f));
       const second=(u2)=>{ const b=rest.find(f=>f.uid===u2); if(b&&(!hasAbilityToll(b)||canPayEvasionToll(ap,b))) conf(b); renderAll(); };
       if(!rest.length){ renderAll(); return; }
-      if(seqIsLocalHuman(ap)&&!G._aiAuto) seqChoose('🔮 Snow Globe Keepsake','Choose a second opposing character to Confuse (or Skip).',rest.map(f=>({label:DB[f.cid].name,sub:'⚔'+(f.currentATK||0)+(statusActive(f,'confuse')?' · already Confused':''),val:f.uid})),(u)=>second(u),()=>renderAll());
+      if(seqIsLocalHuman(ap)&&!G._aiAuto) seqChoose('🔮 Snow Globe Keepsake','Choose a second opposing character to Confuse (or Skip).',rest.map(f=>({label:DB[f.cid].name,sub:'⚔'+(f.currentATK||0)+(statusActive(f,'confuse')?' · already Confused':'')+tollTag(ap,f),val:f.uid})),(u)=>second(u),()=>renderAll());
       else { const t=aiSnowGlobePick(rest); second(t&&t.uid); } };
     if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(foes(),first,{sourcePlayer:ap,title:'🔮 Snow Globe Keepsake',desc:'Choose an opposing character to Confuse — then you can pick a second one.'});
     else { const pool=foes().filter(f=>ok2(f)&&(!hasAbilityToll(f)||pl.energy>=tollNeed(f))); const t=aiSnowGlobePick(pool); openEnemyTargetPicker([t||foes()[0]],first,{sourcePlayer:ap,title:'Snow Globe Keepsake'}); }
@@ -32541,7 +32563,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.68';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.69';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
