@@ -10170,7 +10170,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.71 · Keith · Keith (Primal Chaotic)</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.72 · Stormstride Anklets · Royal Court Signet · Shield Breaker</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11272,8 +11272,20 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 //   build, date, cards: [{id, set, number, rarity, scan, newAbilities:[labels]}],
 //   abilities: [labels whose rules changed], screens: [what UI changed], data: [other].
 // ═══════════════════════════════════════════════════════════════════════
-const GAME_BUILD='10.71'; // rules version — must match the opponent's client (web or PC) for online play
+const GAME_BUILD='10.72'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.72', date:'2026-12-01',
+    cards:[
+      {id:'stormstride_anklets_bse', set:'base_set', number:'096/150', rarity:'common', scan:'Sets/BASE SET/096-150 (Stormstride Anklets).png', newAbilities:['Stormstride'], note:"Stormstride Anklets · Equipment · Yellow · Common · cost 2 · persistent · EQUIP_GIVES [1,0]. Main menu art: 'Main Menu Images/Stormstride Anklets.jpg'."},
+      {id:'royal_court_signet_bse', set:'base_set', number:'097/150', rarity:'uncommon', scan:'Sets/BASE SET/097-150 (Royal Court Signet).png', newAbilities:['Signet of the Court','Royal Summons (Signet)'], note:"Royal Court Signet · Equipment · White · Uncommon · cost 4 · persistent · EQUIP_GIVES [1,2]. Its 'Royal Summons' is keyed on the attachment id (the label is also Virora & Volaris' / King Theoden's entry effect). Main menu art: 'Main Menu Images/Royal Court Signet.jpg'."},
+      {id:'shield_breaker_bse', set:'base_set', number:'105/150', rarity:'common', scan:'Sets/BASE SET/105-150 (Shield Breaker).png', newAbilities:['Shield Breaker'], note:"Shield Breaker · Instant · Red · Common · cost 2 · HAND_CHOICE_INSTANTS. Main menu art: 'Main Menu Images/Shield Breaker.jpg'."}],
+    abilities:[
+      "STORMSTRIDE (Stormstride Anklets): +1 Attack on attach (_applyEquipCore); hasKW(fc,'burst_speed') is true while the holder carries the Anklets — so a character played this turn can attack once they're on.",
+      "SIGNET OF THE COURT (Royal Court Signet): +1 Attack and +2 Health on attach (_applyEquipCore).",
+      "ROYAL SUMMONS (Royal Court Signet; keyed on attachments, not hasAbilityLabel): sharesSubtype(a,b) = any subtype in common (case-insensitive). startTurnFx(owner) → royalSignetTurnStart: each holder with N Signets gains its owner N Energy if another of that player's characters shares a subtype with it. Playing a character from hand (onHandClick, after seqEntry) → royalSignetPlayed: each Signet holder (not the played card) that shares a subtype with it draws its owner 1, once per turn per Signet (holder._signetDraw {turn, n}). Transforms and other entries don't count as playing. CPU equips it on the character that shares a subtype with the most of its others.",
+      "SHIELD BREAKER (instant, charge on confirm): targets = every Equipment (distinct per holder) with printed cost ≤ 4 on an opposing character (hocEnemies). None → 'no opposing Equipment' and nothing paid. People: chooser (Equipment · holder · cost); Skip = nothing paid. Then commitPlay → dieShow d6 → 4+ : removeEquipFrom(owner, holder, eq) (its stat bonuses go; to the discard pile; 0 Health kills) else 'holds'. No toll (the target is the Equipment). CPU aiShieldBreaker: value = cost·2 + Attack·2 + Health + holder value/6 (max 6), score = half (it's a coin flip), plays it at 4+."],
+    rules:["GAME_BUILD '10.72' (new cards: web ↔ PC online needs both on 10.72). WEB_BUILD '10.72'."],
+    data:["Fields: holder._signetDraw {turn, n}. No printed quotes on the three cards."] },
   { build:'10.71', date:'2026-11-30',
     cards:[
       {id:'keith_bse', set:'base_set', number:'044/150', rarity:'common', scan:'Sets/BASE SET/044-150 (Keith Base).png', newAbilities:['Surging Ki'], note:"Keith · Base Character (type base_char) · Yellow · Common · cost 4 · 5/3 · subtypes ['Prime','Saiyan'] · charLine 'keith', formTier 'base', nextForms ['primal_chaotic']. Main menu art: 'Main Menu Images/Keith.jpg'."},
@@ -12615,6 +12627,9 @@ const DEFAULTS={
   dark_sorcery_felzyn_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/093-150%20(Dark%20Sorcery%20Of%20Felzyn).png',
   ember_knuckle_wraps_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/094-150%20(Ember%20Knuckle%20Wraps).png',
   sparring_weights_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/098-150%20(Sparring%20Weights).png',
+  stormstride_anklets_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/096-150%20(Stormstride%20Anklets).png',
+  royal_court_signet_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/097-150%20(Royal%20Court%20Signet).png',
+  shield_breaker_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/105-150%20(Shield%20Breaker).png',
   ki_lens_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/100-150%20(Ki%20Lens).png',
   billy_ssb_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/132-150%20(Billy%20SSB).png',
   ilaria_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/134-150%20(Ilaria).png',
@@ -13237,6 +13252,11 @@ const DB={
   //    (isSaiyanChar — Royal Saiyans count). Not targeted (executeInstantEffect).
   rebuild_sadala_bse:{id:'rebuild_sadala_bse',rarity:'common',name:'Rebuild Sadala',color:'green',charName:'Rebuild Sadala',subtypes:['Instant'],type:'instant',race:'Instant',cost:2,atk:0,hp:0,sym:'🏗️',setId:'base_set',cardNumber:'083/150',nextForms:[],
     abilities:[{label:'Raise the Banners',type:'instant',cost:0,text:'Heal 1 on each of your characters. Your Saiyans heal 2 instead.'}],transforms:[]},
+  // ── SHIELD BREAKER (105/150) — build 10.72. Red Common Instant (charge on confirm). Choose an Equipment with printed cost 4 or less on an
+  //    opposing character → paid → roll a d6 (dieShow) → 4+ : removeEquipFrom (its bonuses go, it goes to the discard pile). Not a character
+  //    target, so no toll.
+  shield_breaker_bse:{id:'shield_breaker_bse',rarity:'common',name:'Shield Breaker',color:'red',charName:'Shield Breaker',subtypes:['Instant'],type:'instant',race:'Instant',cost:2,atk:0,hp:0,sym:'💥',setId:'base_set',cardNumber:'105/150',nextForms:[],
+    abilities:[{label:'Shield Breaker',type:'instant',cost:0,text:'Roll a d6. If it lands on 4 or higher, destroy target Equipment with cost 4 or less attached to an opposing character.'}],transforms:[]},
   // ── DARK SORCERY OF FELZYN (093/150) — build 10.68. Black Uncommon Instant. Felzyn's Offering: pick one of your characters and a target
   //    opposing character (charge on confirm) → the character is sacrificed (doSacrifice) → the target takes damage equal to its Attack; if
   //    that destroys it, you draw 1.
@@ -13610,6 +13630,17 @@ const DB={
   //    deals combat damage to a character that survives, it's Burned (combatDamageHooks → triggerSearingKnuckles).
   ember_knuckle_wraps_bse:{id:'ember_knuckle_wraps_bse',rarity:'common',name:'Ember Knuckle Wraps',color:'red',charName:'Ember Knuckle Wraps',subtypes:['Equipment'],type:'equipment',persistent:true,race:'Equipment',cost:2,atk:0,hp:0,sym:'🥊',setId:'base_set',cardNumber:'094/150',
     abilities:[{label:'Searing Knuckles',type:'passive',cost:0,text:'The equipped character gets +1 ATK. When it deals combat damage to a character, that character is Burned.'}],transforms:[]},
+  // ── STORMSTRIDE ANKLETS (096/150) — build 10.72. Yellow Common Equipment. Stormstride: +1 Attack (_applyEquipCore / EQUIP_GIVES) and Burst
+  //    Speed (hasKW: the holder can attack the turn it entered, even if the Anklets go on later that turn).
+  stormstride_anklets_bse:{id:'stormstride_anklets_bse',rarity:'common',name:'Stormstride Anklets',color:'yellow',charName:'Stormstride Anklets',subtypes:['Equipment'],type:'equipment',persistent:true,race:'Equipment',cost:2,atk:0,hp:0,sym:'🪽',setId:'base_set',cardNumber:'096/150',
+    abilities:[{label:'Stormstride',type:'passive',cost:0,text:'The equipped character has Burst Speed and gets +1 ATK.'}],transforms:[]},
+  // ── ROYAL COURT SIGNET (097/150) — build 10.72. White Uncommon Equipment. Signet of the Court: +1/+2. Royal Summons (keyed on the attachment,
+  //    not the label — Virora & Volaris / King Theoden use that label for their own entry effects): start of your turn → +1 Energy per Signet
+  //    if another of your characters shares a subtype with the holder (royalSignetTurnStart); you play a character from hand that shares a
+  //    subtype with the holder → draw 1, once per turn per Signet (royalSignetPlayed, holder._signetDraw).
+  royal_court_signet_bse:{id:'royal_court_signet_bse',rarity:'uncommon',name:'Royal Court Signet',color:'white',charName:'Royal Court Signet',subtypes:['Equipment'],type:'equipment',persistent:true,race:'Equipment',cost:4,atk:0,hp:0,sym:'💍',setId:'base_set',cardNumber:'097/150',
+    abilities:[{label:'Signet of the Court',type:'passive',cost:0,text:'The equipped character gets +1 ATK and +2 Health.'},
+      {label:'Royal Summons',type:'triggered',cost:0,text:'At the start of your turn, if you control another character that shares a subtype with the equipped character, gain 1 Energy. Whenever you play a character that shares a subtype with it, draw 1 card. (Once per turn)'}],transforms:[]},
   // ── SPARRING WEIGHTS (098/150) — build 10.68. White Common Equipment. Drop the Weights: +2 Health (_applyEquipCore / EQUIP_GIVES); during
   //    your turn (main or attack phase) the holder may discard it: the +2 Health goes, +3 Attack until end of turn (fc._weights). Free; no tap.
   sparring_weights_bse:{id:'sparring_weights_bse',rarity:'common',name:'Sparring Weights',color:'white',charName:'Sparring Weights',subtypes:['Equipment'],type:'equipment',persistent:true,race:'Equipment',cost:2,atk:0,hp:0,sym:'🏋',setId:'base_set',cardNumber:'098/150',
@@ -15084,7 +15115,7 @@ function primalBreakerRoll(afc){
 // SEISMIC SENSE (Toph): her attacks ignore Guardian, Godly Evasion / Velocity Blitz tolls and dodge flips (Godly Reflexes, Godly Movement).
 function seismicSense(fc){ return !!(fc&&hasAbilityLabel(fc,'Seismic Sense')); }
 // EQUIPMENT REMOVAL (Metalbending): what one copy of an Equipment gave (attach bonuses in _applyEquipCore), so taking it off removes it.
-const EQUIP_GIVES={ember_knuckle_wraps_bse:[1,0],sparring_weights_bse:[0,2],void_rift_shard_bse:[1,0],aquatic_hearth:[0,5],destroyers_gift:[5,12],crystal_73:[0,5],wca_overdrive_belt_promo:[2,3],void_crystal_bse:[2,2],the_dark_hold_bse:[3,0],potara_earrings_bse:[1,1],twin_soul_bands_test:[1,1],infinity_gauntlet_promo:[1,2],infinity_stones_promo:[2,2]};
+const EQUIP_GIVES={stormstride_anklets_bse:[1,0],royal_court_signet_bse:[1,2],ember_knuckle_wraps_bse:[1,0],sparring_weights_bse:[0,2],void_rift_shard_bse:[1,0],aquatic_hearth:[0,5],destroyers_gift:[5,12],crystal_73:[0,5],wca_overdrive_belt_promo:[2,3],void_crystal_bse:[2,2],the_dark_hold_bse:[3,0],potara_earrings_bse:[1,1],twin_soul_bands_test:[1,1],infinity_gauntlet_promo:[1,2],infinity_stones_promo:[2,2]};
 function removeEquipFrom(p, fc, eqId, why){
   const i=(fc.attachments||[]).indexOf(eqId); if(i<0) return false;
   let g=EQUIP_GIVES[eqId];
@@ -19337,6 +19368,7 @@ function onHandClick(p,uid,fc){
     if(isOffColor(p,fco.cid)) markUnstable(p,fco); // 🎨 Unstable: −1 Attack / −1 Health
     pl.field.push(fco);log(`${pname(p)} plays ${c.name}.`,'info');playCardZoom(fco.cid,fco.variant);if(typeof fxMarkLand==='function')fxMarkLand(fco.uid,'char');if(typeof SFX!=='undefined')SFX.cardPlay();if(p===1)sendGameAction('card_play',{cardId:fco.cid,variant:fco.variant});seqEntry(p,fco);
     if(G.tutorialMode&&p===1&&isChar(c)&&typeof tutorialNotifyAction==='function')tutorialNotifyAction('play');
+    if(isChar(c)&&typeof royalSignetPlayed==='function') royalSignetPlayed(p,fco);   // 💍 Royal Court Signet (build 10.72)
     if(typeof trackCardPlayed==='function')trackCardPlayed(p,c);
     // Mission tracking: unique characters (only for local player)
     if(isMe(p)&&typeof trackUniqueCharacter==='function'&&['base_char','char','team'].includes(c.type)){
@@ -19473,6 +19505,23 @@ function onHandClick(p,uid,fc){
       else { const v=aiVoidToll(p); const t=v?v.uid:mine().slice().sort((a,b)=>aiFcValue(a)-aiFcValue(b))[0].uid; pay(t); }
       return;
     }
+    // SHIELD BREAKER (build 10.72): choose the Equipment, then it's paid and the d6 is rolled; 4+ destroys it.
+    if(c.id==='shield_breaker_bse'){
+      if(!shieldBreakerTargets(p).length){ log('Shield Breaker: no opposing Equipment with cost 4 or less.','dmg'); return; }
+      const go=(key)=>{ const t=shieldBreakerTargets(p).find(x=>x.key===key); if(!t){ renderAll(); return; }
+        if(!commitPlay()){ renderAll(); return; } pl.discard.push(c.id);
+        const r=dieShow('Shield Breaker',6,'4 or higher: '+(DB[t.eq]?.name||'the Equipment')+' is destroyed');
+        const tf=G.players[t.p].field.find(f=>f.uid===t.uid);
+        const _fx=(typeof fxPush==='function')?fxPush(c.id,c.name,fco.uid):null;
+        try{ if(r>=4&&tf&&(tf.attachments||[]).includes(t.eq)){ log(`💥 Shield Breaker: rolled ${r} — ${DB[t.eq]?.name} on ${DB[tf.cid]?.name} shatters!`,'dmg'); removeEquipFrom(t.p,tf,t.eq,'💥 Shield Breaker'); }
+          else log(`Shield Breaker: rolled ${r} — ${DB[t.eq]?.name} holds.`,'info'); }
+        finally{ if(typeof fxPop==='function') fxPop(_fx); }
+        if(typeof recalcPassives==='function') recalcPassives(); closeAllModals(); renderAll(); if(typeof checkWin==='function') checkWin(); };
+      if(seqIsLocalHuman(p)&&!G._aiAuto) seqChoose('💥 Shield Breaker',"Choose an Equipment with cost 4 or less on an opposing character. Then roll a d6: on 4 or higher it's destroyed.",
+        shieldBreakerTargets(p).map(t=>({label:DB[t.eq].name, sub:`on ${DB[t.fc.cid]?.name} · cost ${DB[t.eq].cost||0}`, val:t.key})), go, ()=>{});
+      else { const v=aiShieldBreaker(p); if(!v){ log('AI: nothing worth breaking with Shield Breaker.','info'); return; } go(v.key); }
+      return;
+    }
     // DARK SORCERY OF FELZYN (build 10.68): Felzyn's Offering — pick one of your characters, then a target; paid on the target pick.
     if(c.id==='dark_sorcery_felzyn_bse'){
       const mine=()=>pl.field.filter(f=>isChar(DB[f.cid]));
@@ -19559,7 +19608,7 @@ function onHandClick(p,uid,fc){
 
 // Instants that ask for a target before they resolve (charge on confirm in onHandClick).
 function aiTornadoPick(list){ const k=(list||[]).filter(f=>(f.currentHP||0)<=Math.max(0,2-(f.nullify||0))).sort((a,b)=>aiFcValue(b)-aiFcValue(a)); return k[0]||(list||[]).slice().sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0]||null; }
-const HAND_CHOICE_INSTANTS=new Set(['dark_sorcery_felzyn_bse','grave_coronation_bse','void_toll_bse','vuruna_latte_bse','twin_tornadoes_bse','winters_approach_hoc','saiyan_blood','zephyranth_fruit_bse','vermynth_fruit_bse','royal_matcha_bse','virora_matcha_bse','virora_beer_bse','glacynth_fruit_bse','pink_kamehameha_bse','blade_of_udun_bse','past_perfect_bse']);
+const HAND_CHOICE_INSTANTS=new Set(['shield_breaker_bse','dark_sorcery_felzyn_bse','grave_coronation_bse','void_toll_bse','vuruna_latte_bse','twin_tornadoes_bse','winters_approach_hoc','saiyan_blood','zephyranth_fruit_bse','vermynth_fruit_bse','royal_matcha_bse','virora_matcha_bse','virora_beer_bse','glacynth_fruit_bse','pink_kamehameha_bse','blade_of_udun_bse','past_perfect_bse']);
 // GENERIC ENEMY TARGET PICKER — pick one enemy character, run callback(uid)
 function openEnemyTargetPicker(targets, callback, opts){
   opts = opts || {};
@@ -20525,6 +20574,8 @@ function _applyEquipCore(fc,eq){
   if(eq.id==='potara_earrings_bse'){fc.currentATK+=1;fc.atkBonus+=1;fc.currentHP+=1;fc.hpBonus+=1;log('Twin Bands: +1/+1.','gain');}
   if(eq.id==='void_rift_shard_bse'){fc.currentATK+=1;fc.atkBonus+=1;log('Rift-Bound Edge: +1 Attack.','gain');}   // build 10.65
   if(eq.id==='ember_knuckle_wraps_bse'){fc.currentATK+=1;fc.atkBonus+=1;log('Searing Knuckles: +1 Attack.','gain');}   // build 10.68
+  if(eq.id==='stormstride_anklets_bse'){fc.currentATK+=1;fc.atkBonus+=1;log('Stormstride: +1 Attack and Burst Speed.','gain');}   // build 10.72
+  if(eq.id==='royal_court_signet_bse'){fc.currentATK+=1;fc.atkBonus+=1;fc.currentHP+=2;fc.hpBonus+=2;log('Signet of the Court: +1 Attack, +2 Health.','gain');}   // build 10.72
   if(eq.id==='sparring_weights_bse'){fc.currentHP+=2;fc.hpBonus+=2;log('Sparring Weights: +2 Health.','gain');}   // build 10.68
   if(eq.id==='twin_soul_bands_test'){fc.currentATK+=1;fc.atkBonus+=1;fc.currentHP+=1;fc.hpBonus+=1;log('Soul Link: +1/+1.','gain');}
   if(eq.id===INF_G){fc.currentATK+=1;fc.atkBonus+=1;fc.currentHP+=2;fc.hpBonus+=2;log('Gauntlet: +1/+2.','gain');}
@@ -24909,6 +24960,7 @@ function startTurnFx(player){
   if(G&&G.trial&&typeof trTurnStart==='function') trTurnStart(player);   // build 10.18: Energy Font
   tickPrismBarrier(player); // 💠 Crystal (SSJ): Prism Barriers this player placed last ran "before your next turn"
   _lastAblCtx=null;
+  try{ royalSignetTurnStart(player); }catch(e){ console.warn('[Royal Summons]',e); }   // 💍 Royal Court Signet (build 10.72)
   [1,2,3,4].forEach(q=>(G.players[q]?.field||[]).forEach(f=>{ if(f._abyss&&f._abyss.owner===player) f._abyss.seen=true;   // 🌀 Ilaria: "until the end of its owner's next turn" (build 10.68)
     if(Array.isArray(f.gainedAbilities)) f.gainedAbilities.forEach(a=>{ if(a&&a._gyuCopy&&a._gyuCopy.owner===player) a._gyuCopy.seen=true; }); }));   // 🌀 Gyudagan copies last through your next turn
   [1,2,3,4].forEach(q=>(G.players[q]?.field||[]).forEach(f=>{ if(f._hopWard===player){ f._hopWard=0; log(`🌀 ${DB[f.cid]?.name}'s Dimension Hop protection ends.`,'info'); } })); // 🌀 Rick Sanchez (build 10.67)
@@ -25662,6 +25714,42 @@ function aiLatteScore(p){
 // VOID TOLL (build 10.60) — the CPU pays the toll only with 2+ characters out, and only (a) to afford a better character in hand
 // that it can't pay for now, giving up one worth well under it, or (b) to cash in a character about to die anyway
 // (1 Health with Burn or Poison on it). → {uid, score} | null
+// ── Build 10.72: ROYAL COURT SIGNET ──
+function sharesSubtype(a, b){
+  const A=(DB[a&&a.cid]?.subtypes||[]).map(x=>String(x).toLowerCase()); if(!A.length) return false;
+  return (DB[b&&b.cid]?.subtypes||[]).some(x=>A.includes(String(x).toLowerCase()));
+}
+function signetCount(f){ return (f&&f.attachments||[]).filter(e=>e==='royal_court_signet_bse').length; }
+// start of your turn: +1 Energy per Signet whose holder has another of your characters sharing a subtype with it
+function royalSignetTurnStart(p){
+  const pl=G.players[p]; if(!pl) return;
+  (pl.field||[]).forEach(h=>{ const n=signetCount(h); if(!n||!isChar(DB[h.cid])) return;
+    if(!pl.field.some(f=>f.uid!==h.uid&&isChar(DB[f.cid])&&sharesSubtype(h,f))) return;
+    const _fx=(typeof fxPush==='function')?fxPush('royal_court_signet_bse','Royal Summons',h.uid):null;
+    try{ pl.energy+=n; log(`💍 Royal Summons: ${DB[h.cid]?.name}'s court is gathered — ${pname(p)} gains ${n} Energy.`,'gain'); } finally{ if(typeof fxPop==='function') fxPop(_fx); } });
+}
+// you play a character (from hand) that shares a subtype with a Signet holder → draw 1, once per turn per Signet
+function royalSignetPlayed(p, played){
+  const pl=G.players[p]; if(!pl||!played) return;
+  (pl.field||[]).forEach(h=>{ const n=signetCount(h); if(!n||h.uid===played.uid||!isChar(DB[h.cid])||!sharesSubtype(h,played)) return;
+    const u=(h._signetDraw&&h._signetDraw.turn===G.turn)?h._signetDraw.n:0; if(u>=n) return;
+    h._signetDraw={turn:G.turn, n:u+1};
+    const _fx=(typeof fxPush==='function')?fxPush('royal_court_signet_bse','Royal Summons',h.uid):null;
+    try{ drawCard(p); log(`💍 Royal Summons: ${DB[played.cid]?.name} answers ${DB[h.cid]?.name}'s call — ${pname(p)} draws 1.`,'gain'); } finally{ if(typeof fxPop==='function') fxPop(_fx); } });
+}
+// ── Build 10.72: SHIELD BREAKER ──
+function shieldBreakerTargets(p){
+  const o=[]; hocEnemies(p).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ if(!isChar(DB[f.cid])) return;
+    [...new Set(f.attachments||[])].forEach(eq=>{ const d=DB[eq]; if(d&&d.type==='equipment'&&(d.cost||0)<=4) o.push({p:op, uid:f.uid, fc:f, eq, key:f.uid+'|'+eq}); }); }));
+  return o;
+}
+// CPU: the most valuable breakable Equipment (its cost + the stats it gives, more on a strong holder); the roll is 50/50, so the score is halved.
+function aiShieldBreaker(p){
+  let best=null; shieldBreakerTargets(p).forEach(t=>{ const g=EQUIP_GIVES[t.eq]||[0,0];
+    const v=(DB[t.eq].cost||0)*2+(g[0]||0)*2+(g[1]||0)+Math.min(6,Math.round(aiFcValue(t.fc)/6));
+    if(!best||v>best.v) best=Object.assign({v},t); });
+  if(!best) return null; const score=Math.round(best.v*0.5); return score>=4?Object.assign(best,{score}):null;
+}
 // ── Build 10.68 helpers ──
 function isTransformationCard(cid){ const d=DB[cid]; return !!d&&(!!d.transformOnly||!!d.fusionTransform||d.type==='transformation'); }
 // VELODY — Astral Calling: the top 3 (TOP = end of the deck array); Royal Saiyan cards can go to the hand; the rest go on the bottom.
@@ -25847,6 +25935,11 @@ function aiPickEnemyTarget(targets, opts){
   return pool.reduce((a,b)=>(effPower(b)>effPower(a)||(effPower(b)===effPower(a)&&b.currentHP<a.currentHP))?b:a);
 }
 function aiPickFriendlyTarget(chars, card){
+  if(card&&card.id==='stormstride_anklets_bse'&&(chars||[]).length){   // build 10.72: Burst Speed matters most on a character that just entered
+    const fresh=chars.filter(f=>f.turnPlayed>=G.turn&&!hasKW(f,'burst_speed')&&!statusActive(f,'freeze')&&!statusActive(f,'paralyze')); if(fresh.length) return fresh.slice().sort((a,b)=>effPower(b)-effPower(a))[0]; }
+  if(card&&card.id==='royal_court_signet_bse'&&(chars||[]).length){   // build 10.72: the holder that shares a subtype with the most of its other characters
+    const pl=G.players[G.activePlayer]; const mates=f=>(pl&&pl.field||[]).filter(x=>x.uid!==f.uid&&isChar(DB[x.cid])&&sharesSubtype(f,x)).length;
+    return chars.slice().sort((a,b)=>mates(b)-mates(a)||effPower(b)-effPower(a))[0]; }
   if(card&&card.id==='ki_lens_bse'&&(chars||[]).length){   // build 10.68: Power Scan needs foes with more Attack than the holder → the lowest-Attack ready holder
     const r=chars.filter(f=>aiReady(f)), P=r.length?r:chars; return P.reduce((a,b)=>(b.currentATK||0)<(a.currentATK||0)?b:a); }
   const text=(card?((card.abilities||[]).map(a=>a.text||'').join(' ')+' '+(card.name||'')):'').toLowerCase();
@@ -26186,6 +26279,7 @@ function aiEnumerateActions(p){
       else if(c.id==='void_toll_bse'){ const _v=aiVoidToll(p); if(_v) s=_v.score; }   // build 10.60
       else if(c.id==='grave_coronation_bse'){ const _g=aiGraveCoronation(p); if(_g) s=_g.score; }   // build 10.67
       else if(c.id==='dark_sorcery_felzyn_bse'){ const _f=aiFelzyn(p); if(_f) s=_f.score; }   // build 10.68
+      else if(c.id==='shield_breaker_bse'){ const _b=aiShieldBreaker(p); if(_b) s=_b.score; }   // build 10.72
       else if(c.id==='nature_focus'){ s=60; }
       else { s=(/damage|destroy|freeze|burn/.test(t)?(enemies.length?34:-1):(/heal/.test(t)?(wounded.length?34:-1):26)); }
       if(s>0) acts.push(Object.assign({score:s,label:'instant '+c.name},base()));
@@ -26571,6 +26665,7 @@ const KEYWORDS = {
 };
 function hasKW(fc, kw){ if(DB[fc.cid]?.keywords?.includes(kw))return true; if(Array.isArray(fc&&fc.gainedKeywords)&&fc.gainedKeywords.includes(kw)) return true;
   if(kw==='onslaught'&&fc&&fc._avState>0) return true; // 🌀 Aang: Avatar State
+  if(kw==='burst_speed'&&fc&&(fc.attachments||[]).includes('stormstride_anklets_bse')) return true; // 🪽 Stormstride Anklets (build 10.72)
   if(fc&&fc._edgeKW&&fc._edgeKW.kw===kw&&typeof G!=='undefined'&&G&&fc._edgeKW.turn===G.turn&&fc._edgeKW.ap===G.activePlayer) return true; // ⚔ Necrid: Ethereal Edge (until end of turn)
   // STANCES (Pavi): Air Stance grants Onslaught, Earth Stance grants Guardian — only while that stance is active.
   if(fc&&fc.stance&&(kw==='onslaught'||kw==='guardian')&&stanceGrantsKW(fc,kw)) return true;
@@ -32621,7 +32716,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.71';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.72';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
