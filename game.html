@@ -10170,7 +10170,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.70 · Iyana</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.71 · Keith · Keith (Primal Chaotic)</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11272,8 +11272,17 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 //   build, date, cards: [{id, set, number, rarity, scan, newAbilities:[labels]}],
 //   abilities: [labels whose rules changed], screens: [what UI changed], data: [other].
 // ═══════════════════════════════════════════════════════════════════════
-const GAME_BUILD='10.70'; // rules version — must match the opponent's client (web or PC) for online play
+const GAME_BUILD='10.71'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.71', date:'2026-11-30',
+    cards:[
+      {id:'keith_bse', set:'base_set', number:'044/150', rarity:'common', scan:'Sets/BASE SET/044-150 (Keith Base).png', newAbilities:['Surging Ki'], note:"Keith · Base Character (type base_char) · Yellow · Common · cost 4 · 5/3 · subtypes ['Prime','Saiyan'] · charLine 'keith', formTier 'base', nextForms ['primal_chaotic']. Main menu art: 'Main Menu Images/Keith.jpg'."},
+      {id:'keith_primal_chaotic_bse', set:'base_set', number:'135/150', rarity:'uncommon', scan:'Sets/BASE SET/135-150 (Keith Primal Chaotic).png', newAbilities:['Chaotic Hunger','Primal Offering'], note:"Keith (Primal Chaotic) · Transformation (transformOnly) · Black · Uncommon · cost 6 · 7/5 · subtypes ['Prime','Saiyan'] · charLine 'keith', formTier 'primal_chaotic', transformsFrom 'keith_bse' (his form only). Main menu art: 'Main Menu Images/Keith (Primal Chaotic).jpg'."}],
+    abilities:[
+      "SURGING KI (Keith) / CHAOTIC HUNGER (Keith (Primal Chaotic)): triggerSurgingKi from triggerShowdownHype (every combat-kill site: attack, retaliation, block) — the victim left the field → its controller +2 Energy (even if Keith fell in the same exchange).",
+      "PRIMAL OFFERING (Keith (Primal Chaotic)): primalOffering(p, gone) at the end of doSacrifice (every sacrifice uses it: Sacrifice action, Void Toll, Felzyn's Offering, Grave Coronation, Blood Rite, Pages of Sin, Event Horizon, Will of the Ring…) — each other Primal Offering card on that player's field gets +3 ATK until end of turn (fc._primalOff, stacks; tempStatDelta; cleared in endTurnFx for every board). Chip 🩸 Primal Offering."],
+    rules:["GAME_BUILD '10.71' (new cards: web ↔ PC online needs both on 10.71). WEB_BUILD '10.71'.", "Both Keiths are Prime, so Prime Proving Ground's Trial by Combat applies to them."],
+    data:["Fields: fc._primalOff."] },
   { build:'10.70', date:'2026-11-30',
     cards:[{id:'iyana_bse', set:'base_set', number:'118/150', rarity:'common', scan:'Sets/BASE SET/118-150 (Iyana).png', newAbilities:['Violet Fist'], note:"Iyana · Character · Yellow · Common · cost 4 · 3/4 · subtypes ['Martial Artist','Human'] · quote 'Every fighter has a fault line. I find it.' Main menu art: 'Main Menu Images/Iyana.jpg'."}],
     abilities:["VIOLET FIST (Iyana, triggered): in executeCombatDamage (next to Sun's Judgment) — when she is the attacker and the defender is Paralyzed, the attack deals +3 (log '🟣 Violet Fist'). Damage only, like Sun's Judgment. CPU: aiAttackOptionsFor adds the +3 to her power against a Paralyzed target (so it sees the kill)."],
@@ -12600,6 +12609,8 @@ const DEFAULTS={
   heartroot_talisman_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/099-150%20(Heartroot%20Talisman).png',
   velody_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/051-150%20(Velody).png',
   iyana_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/118-150%20(Iyana).png',
+  keith_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/044-150%20(Keith%20Base).png',
+  keith_primal_chaotic_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/135-150%20(Keith%20Primal%20Chaotic).png',
   navi_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/055-150%20(Navi).png',
   dark_sorcery_felzyn_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/093-150%20(Dark%20Sorcery%20Of%20Felzyn).png',
   ember_knuckle_wraps_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/094-150%20(Ember%20Knuckle%20Wraps).png',
@@ -13190,6 +13201,14 @@ const DB={
       {label:'Arcane Ascension',type:'passive',cost:0,text:'The first transformation you play each turn costs 1 less Energy.'}],transforms:[]},
   // ── SAIYAN PUP (BSE 053/150) — build 10.51. Yellow Common. Zoomies = Burst Speed. Fetch: when it attacks, if you control another
   //    Saiyan character, draw 1 (triggerFetch from the shared on-attack hook triggerFlameSpiral).
+  // ── KEITH (044/150) + KEITH (PRIMAL CHAOTIC) (135/150) — build 10.71. Line 'keith': Keith → Primal Chaotic (that form is his alone:
+  //    transformsFrom keith_bse). Surging Ki / Chaotic Hunger: destroys a character in combat → +2 Energy (triggerShowdownHype sites).
+  //    Primal Offering: whenever its controller sacrifices one of their characters (doSacrifice) → +3 ATK until end of turn (fc._primalOff).
+  keith_bse:{id:'keith_bse',rarity:'common',name:'Keith',color:'yellow',charName:'Keith',charLine:'keith',formTier:'base',subtypes:['Prime','Saiyan'],type:'base_char',race:'Prime Saiyan',cost:4,atk:5,hp:3,sym:'KEI',setId:'base_set',cardNumber:'044/150',keywords:[],nextForms:['primal_chaotic'],
+    abilities:[{label:'Surging Ki',type:'triggered',cost:0,text:'When Keith destroys a character in combat, gain 2 Energy.'}],transforms:[]},
+  keith_primal_chaotic_bse:{id:'keith_primal_chaotic_bse',rarity:'uncommon',name:'Keith (Primal Chaotic)',color:'black',charName:'Keith',charLine:'keith',formTier:'primal_chaotic',transformOnly:true,transformsFrom:'keith_bse',subtypes:['Prime','Saiyan'],type:'char',race:'Prime Saiyan',cost:6,atk:7,hp:5,sym:'KEIPC',setId:'base_set',cardNumber:'135/150',keywords:[],nextForms:[],
+    abilities:[{label:'Chaotic Hunger',type:'triggered',cost:0,text:'When Keith (Primal Chaotic) destroys a character in combat, gain 2 Energy.'},
+      {label:'Primal Offering',type:'triggered',cost:0,text:'Whenever you sacrifice one of your characters, Keith (Primal Chaotic) gets +3 ATK until end of turn.'}],transforms:[]},
   // ── IYANA (118/150) — build 10.70. Yellow Common. Violet Fist: her attack on a Paralyzed character is +3 (executeCombatDamage).
   iyana_bse:{id:'iyana_bse',rarity:'common',name:'Iyana',color:'yellow',charName:'Iyana',subtypes:['Martial Artist','Human'],type:'char',race:'Martial Artist Human',cost:4,atk:3,hp:4,sym:'IYA',setId:'base_set',cardNumber:'118/150',keywords:[],nextForms:[],
     quote:'Every fighter has a fault line. I find it.',
@@ -14823,6 +14842,7 @@ function triggerShowdownHype(killerFc, killerP, victimP, victimUid){
   if(typeof triggerGodfireSpillover==='function') triggerGodfireSpillover(killerFc, killerP, victimP, victimUid);
   if(typeof triggerReap==='function') triggerReap(killerFc, killerP, victimP, victimUid);   // build 10.20: Reaper's Scythe
   if(typeof triggerCorruptedShard==='function') triggerCorruptedShard(killerFc, killerP, victimP, victimUid);   // build 10.58: Necrid
+  if(typeof triggerSurgingKi==='function') triggerSurgingKi(killerFc, killerP, victimP, victimUid);   // build 10.71: Keith
   if(!hasBelt(killerFc)) return;
   if(G.players[victimP]?.field.some(f=>f.uid===victimUid)) return; // victim survived
   G.players[killerP].energy+=3; log(`🏆 Showdown Hype: ${pname(killerP)} banks 3 Energy!`,'gain');
@@ -15030,7 +15050,7 @@ function tempStatDelta(f){ let a=0,h=0;
   a-=(f.surfacerAtkDebuff||0); h-=(f.surfacerHpDebuff||0);
   if(f._ph) a-=(f._ph.atk||0); if(f._kb) a-=(f._kb.atk||0);
   a-=(f._fury||0)+(f._theftDn||0); a+=(f._theftUp||0); // 🐾 Elise (build 10.33)
-  a+=(f._heatAbs||0)+(f._weights||0); if(f._decree){ a+=f._decree.amt||0; h+=f._decree.amt||0; } if(f._santa){ a+=f._santa.amt||0; h+=f._santa.amt||0; } // 🔥 Red Hulk · 👑 Evolved Decree (build 10.34)
+  a+=(f._heatAbs||0)+(f._weights||0)+(f._primalOff||0); if(f._decree){ a+=f._decree.amt||0; h+=f._decree.amt||0; } if(f._santa){ a+=f._santa.amt||0; h+=f._santa.amt||0; } // 🔥 Red Hulk · 👑 Evolved Decree (build 10.34)
   if(Array.isArray(f._wotr)) f._wotr.forEach(w=>{ a-=(w.atk||0); h-=(w.hp||0); });
   if(Array.isArray(f._ewall)) f._ewall.forEach(w=>{ h+=(w.hp||0); });
   return {a,h}; }
@@ -15589,6 +15609,7 @@ function fxEffectsOf(fc){
   if(fc._haunt>0) cond('🌑','Haunted Avatar','+'+fc._haunt+' Attack until the end of this turn.',null);
   if(fc._heatAbs>0) cond('🔥','Heat Absorption','+'+fc._heatAbs+' Attack until the end of this turn.',null);
   if(fc._weights>0) cond('🏋','Drop the Weights','+'+fc._weights+' Attack until the end of this turn.',null);   // build 10.68
+  if(fc._primalOff>0) cond('🩸','Primal Offering','+'+fc._primalOff+' Attack until the end of this turn.',null);   // build 10.71
   if(fc._fury>0) cond('🐾',fc._furyL||'Fury','−'+fc._fury+' Attack until the end of this turn.',null);
   if(fc._theftDn>0) cond('🐾','Primal Theft','Its Attack was stolen: −'+fc._theftDn+' until the end of this turn.',byLabel('Primal Theft'));
   if(fc._theftUp) cond('🐾','Primal Theft','Its Attack is a stolen '+(fc.currentATK||0)+' until the end of this turn.',null);
@@ -17232,6 +17253,20 @@ function doSacrifice(uid,energyGain,pOverride){
   closeAllModals();renderAll();
   sacrificeTriggers(sp,fc);
   chaosTithe(sp,fc);
+  primalOffering(sp,fc);   // build 10.71: Keith (Primal Chaotic)
+}
+// PRIMAL OFFERING (Keith (Primal Chaotic), build 10.71): whenever its controller sacrifices one of their characters (every sacrifice goes
+// through doSacrifice: the Sacrifice action, Void Toll, Felzyn's Offering, Grave Coronation, Blood Rite…), it gets +3 ATK until end of turn.
+// Stacks per sacrifice (fc._primalOff, tempStatDelta; reset in endTurnFx for every board).
+function primalOffering(p, gone){
+  const pl=G.players[p]; if(!pl) return;
+  pl.field.filter(k=>k.uid!==gone.uid&&hasAbilityLabel(k,'Primal Offering')).forEach(k=>{
+    const _fx=(typeof fxPush==='function')?fxPush(k.cid,'Primal Offering',k.uid):null;
+    try{ k._primalOff=(k._primalOff||0)+3; k.currentATK=(k.currentATK||0)+3; k.atkBonus=(k.atkBonus||0)+3;
+      log(`🩸 Primal Offering: ${DB[k.cid]?.name} gets +3 ATK until end of turn (now ${k.currentATK}).`,'gain'); }
+    finally{ if(typeof fxPop==='function') fxPop(_fx); }
+  });
+  renderAll();
 }
 // CHAOS TITHE (Remmel): once per turn (per Remmel), when you sacrifice ANOTHER of your characters, 2 damage to EACH
 // opposing character (not targeted; both enemy boards in 2v2).
@@ -24542,6 +24577,15 @@ function aiEdgePick(p,fc){
   if(foes.some(f=>(f.currentHP||0)<atk)) return 'breakthrough';
   return 'pursuit';
 }
+// SURGING KI (Keith) / CHAOTIC HUNGER (Keith (Primal Chaotic)), build 10.71: when it destroys a character in combat (its attack, its
+//   retaliation or a block — every triggerShowdownHype site), its controller gains 2 Energy (even if it fell in the same exchange).
+function triggerSurgingKi(k, kp, vp, vuid){
+  if(!k||kp===vp||!G.players[kp]) return;
+  const lbl=hasAbilityLabel(k,'Surging Ki')?'Surging Ki':(hasAbilityLabel(k,'Chaotic Hunger')?'Chaotic Hunger':null); if(!lbl) return;
+  if(G.players[vp]?.field.some(f=>f.uid===vuid)) return; // the victim survived
+  const _fx=(typeof fxPush==='function')?fxPush(k.cid,lbl,k.uid):null;
+  try{ G.players[kp].energy+=2; log(`⚡ ${lbl}: ${DB[k.cid]?.name} destroys a character — ${pname(kp)} gains 2 Energy.`,'gain'); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+}
 // CORRUPTED SHARD (Necrid, build 10.58): when it destroys an opposing character in combat (its attack, its retaliation or a
 //   block — every triggerShowdownHype site), it gets +1/+1 for good, at most +2/+2 in all (fc._shard). Not if it fell too.
 function triggerCorruptedShard(k, kp, vp, vuid){
@@ -25067,6 +25111,7 @@ function endTurnFx(p){
     if(f._theftUp){ f.currentATK=Math.max(0,(f.currentATK||0)-f._theftUp); f.atkBonus=(f.atkBonus||0)-f._theftUp; f._theftUp=0; }
     if(f._heatAbs){ f.currentATK=Math.max(0,(f.currentATK||0)-f._heatAbs); f.atkBonus=(f.atkBonus||0)-f._heatAbs; f._heatAbs=0; } // 🔥 Red Hulk: Heat Absorption ends with the turn
     if(f._weights){ f.currentATK=Math.max(0,(f.currentATK||0)-f._weights); f.atkBonus=(f.atkBonus||0)-f._weights; f._weights=0; } // 🏋 Drop the Weights ends with the turn (build 10.68)
+    if(f._primalOff){ f.currentATK=Math.max(0,(f.currentATK||0)-f._primalOff); f.atkBonus=(f.atkBonus||0)-f._primalOff; f._primalOff=0; } // 🩸 Primal Offering ends with the turn (build 10.71)
     if(f._santa&&f._santa.by===p&&--f._santa.ends<=0) endSecretSanta(f); // 🎁 Virora (Santa): until the end of your next turn
     if(f._decree&&f._decree.by===p&&--f._decree.ends<=0) endEvolvedDecree(f); // 👑 Theoden (SSBE): until the end of your next turn
     if(f._lensThaw&&f._lensThaw.by===p&&--f._lensThaw.ends<=0){ f._lensLbl=f._lensThaw.lbl; delete f._lensThaw; if(statusActive(f,'freeze')){ delete f.statuses.freeze; if(f.statusSrc) delete f.statusSrc.freeze; log(`❄️ ${f._lensLbl||'Glacial Lens'}: ${DB[f.cid]?.name} thaws.`,'info'); } }
@@ -32576,7 +32621,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.70';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.71';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
