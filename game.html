@@ -10073,6 +10073,14 @@ body.use-glow #game-screen .hand-card.playable,body.use-glow #game-screen-2v2 .h
 .av-crest:hover .av-crest-tip{color:rgba(167,216,189,.75)}
 @media (prefers-reduced-motion:reduce){.av-crest img{animation:none;transition:none}.av-crest:hover::after{animation:none}}
 @media (max-width:760px){.av-crest{width:min(330px,100%);margin:-4px auto 8px}}
+/* build 10.78: Avengers: Doomsday disclaimer */
+.av-info{font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--av-g2);border:1px solid var(--av-line);background:rgba(4,20,12,.7);padding:8px 11px;border-radius:8px;cursor:pointer}
+.av-info:hover{background:rgba(74,222,128,.16)}
+.av-foot{margin:26px 0 8px;text-align:center;font-size:11px;line-height:1.6;color:var(--av-dim)}
+.av-foot button{font:inherit;color:var(--av-g2);background:none;border:0;border-bottom:1px dotted var(--av-g2);padding:0;margin-left:4px;cursor:pointer}
+.av-about h4{margin:0 0 10px}.av-about p{margin:0 0 10px;font-size:13px;line-height:1.6;color:var(--av-ink,#e8fff2)}
+.av-about ul{margin:0 0 12px;padding-left:18px;font-size:13px;line-height:1.6;color:#cfe9db}.av-about li{margin-bottom:6px}
+.av-about small{display:block;font-size:11px;line-height:1.5;color:#86a896}
 #harvest-screen{--hv-ink:#f7ead5;--hv-mute:#c9ab8a;--hv-dim:#8a6a52;--hv-gold:#f0c56a;--hv-gold2:#ffe3a3;--hv-amber:#e8913a;--hv-ember:#c2410c;--hv-line:rgba(240,197,106,.24);--hv-panel:rgba(22,8,6,.84);
   padding:58px 16px 30px;color:var(--hv-ink);min-height:100vh;box-sizing:border-box;position:relative;overflow-x:hidden}
 #harvest-screen .hv-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#0d0504 url('https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Playing%20Matts/Harvest%20of%20Courts%20playmat.jpg') center/cover no-repeat}
@@ -10490,7 +10498,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.77 · Doomsday crest</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.78 · events list</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11357,6 +11365,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
     <header class="av-top">
       <button class="av-back" type="button" onclick="showScreen('menu-screen')">← BACK</button>
       <div class="av-brand"><img class="av-logo" id="av-logo" alt=""><div><small>LIMITED-TIME EVENT · AVD</small><h2>AVENGERS: DOOMSDAY</h2></div></div>
+      <button class="av-info" type="button" onclick="avdInfo()" title="About this event" aria-label="About this event">ⓘ INFO</button>
       <div class="av-timer" id="av-timer"></div>
     </header>
     <div id="av-body"></div>
@@ -11610,6 +11619,15 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 // ═══════════════════════════════════════════════════════════════════════
 const GAME_BUILD='10.76'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.78', date:'2026-12-02',
+    cards:[],
+    abilities:[],
+    screens:["AVENGERS: DOOMSDAY DISCLAIMER: 'ⓘ INFO' button in the event header (before ENDS IN) + a footer line at the bottom of the event page ('Fan-made and free · Lord of Courts is not affiliated with Marvel, Disney or Avengers: Doomsday. ⓘ Info & credits'). Both open 'ⓘ About this event' in the mission-panel overlay (avdInfo): AVD_ABOUT.intro, 4 points, foot line, GOT IT. Copy AVD_ABOUT text as-is.",
+      "MORE THAN ONE EVENT: liveEvents() = every visible event (Avengers: Doomsday via avdVisible, Harvest of Courts via evVisible), soonest end first. SHOP → Events (MENU_TABS 'events' → openEvents): exactly one running → open it; 2+ (or none) → the Market at its Events section.",
+      "MARKET → EVENTS section: one tile per running event, stacked with a gap; header 'LIMITED TIME · n EVENTS RUNNING' when 2+. New Avengers: Doomsday tile (.mk-ev-tile.avd): green border, the Battle of World Incursion playmat behind a dark gradient, 'LIMITED-TIME EVENT · ENDS IN …', the LOC Doomsday crest, AVENGERS: DOOMSDAY, one line of what's in it, Doctor Doom art on the right; tap → the event. The Harvest tile is unchanged. No events → the old 'No events are running right now' line.",
+      "The SHOP → Events card art = the soonest-ending running event's art (custom MENU_ART still wins)."],
+    rules:["WEB_BUILD '10.78'. GAME_BUILD stays '10.76'."],
+    data:[] },
   { build:'10.77', date:'2026-12-02',
     cards:[],
     abilities:[],
@@ -29628,7 +29646,7 @@ const MENU_TABS=[
   {id:'packs',t:'Booster Packs',s:'BY SET',d:'Packs and 36-pack boxes by set.',go:()=>openMarket('vault')},
   {id:'singles',t:'Single Cards',s:'DAILY ROTATION',d:'A fresh selection of singles each day.',go:()=>openMarket('singles')},
   {id:'cosmetics',t:'Cosmetics',s:'BACKS · MATS · TITLES',d:'Card backs, playmats, frames, titles and Herald entrances.',go:()=>openMarket('collections')},
-  {id:'events',t:'Events',s:'LIMITED TIME',d:'Seasonal packs and exclusive rewards.',go:()=>{ if(typeof avdVisible==='function'&&avdVisible()) openDoomsday(); else if(typeof evVisible==='function'&&evVisible()) openHarvest(); else openMarket('events'); }},
+  {id:'events',t:'Events',s:'LIMITED TIME',d:'Seasonal packs and exclusive rewards.',go:()=>openEvents()},
  ]},
  {id:'locker',label:'LOCKER',icon:'🎒',plate:'LOCKER',sub:'DECKS & LOADOUT',items:[
   {id:'mydecks',t:'My Decks',s:'DECK BOXES',d:'Browse, play, copy and share your decks. Double-click a deck to edit it.',go:()=>openMyDecks()},
@@ -29740,7 +29758,8 @@ function mmFocusItem(tabId,itemId){
 }
 function mmArtHtml(id){
   if(id==='doomsday'&&!MENU_ART[id]&&typeof AVD_MM!=='undefined') return `<img src="${AVD_MM}AVD_01_Doctor_Doom_Doomsday.jpg" alt="">`;   // build 10.75
-  const url=MENU_ART[id]||((id==='harvest'||(id==='events'&&typeof evVisible==='function'&&evVisible()))&&typeof EV_ART_HERO!=='undefined'?EV_ART_HERO:null); if(url) return `<img src="${url}" alt="">`;
+  if(id==='events'&&!MENU_ART[id]&&typeof liveEvents==='function'){ const L=liveEvents(); if(L.length) return `<img src="${L[0].art()}" alt="">`; }   // build 10.78: the soonest-ending running event
+  const url=MENU_ART[id]||(id==='harvest'&&typeof EV_ART_HERO!=='undefined'?EV_ART_HERO:null); if(url) return `<img src="${url}" alt="">`;
   const cid=MENU_FALLBACK_CARD[id];
   if(cid==='back'){ const u=(typeof cardBackFor==='function')?cardBackFor(1):getImg('cardback'); return u?`<img src="${u}" alt="" style="object-position:center 30%">`:'<div class="mm-big">🂠</div>'; }
   const u=cid?getImg(cid):null; return u?`<img class="from-card" src="${u}" alt="">`:'<div class="mm-big">👑</div>';
@@ -33591,7 +33610,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.77';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.78';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
@@ -46492,7 +46511,8 @@ function avdRender(){
     <div class="av-chs">${chs}</div></section>
   <section class="av-sec"><header class="av-h"><h3>EVENT COSMETICS</h3><span>EARNED ONLY — NEVER SOLD</span></header><div class="av-coss">${cos}</div></section>
   <section class="av-sec av-set"><header class="av-h"><h3>THE SET</h3><span>16 CARDS · ${(n=>n?n+' SECRET RARE'+(n>1?'S':'')+' STILL HIDDEN':'ALL 4 SECRET RARES FOUND')(AVD_SECRETS.filter(id=>!avdOwned(id)).length)}</span></header>
-    <div class="av-setg">${AVD_CARDS.map(id=>`<div class="av-sc${avdOwned(id)?' own':''}">${evThumb(id,{big:true})}<small>${avdOwned(id)?'×'+avdOwned(id):'—'}</small></div>`).join('')}${avdSetSlots()}</div></section>`;
+    <div class="av-setg">${AVD_CARDS.map(id=>`<div class="av-sc${avdOwned(id)?' own':''}">${evThumb(id,{big:true})}<small>${avdOwned(id)?'×'+avdOwned(id):'—'}</small></div>`).join('')}${avdSetSlots()}</div></section>
+  <footer class="av-foot">Fan-made and free · Lord of Courts is not affiliated with Marvel, Disney or Avengers: Doomsday.<button type="button" onclick="avdInfo()">ⓘ Info &amp; credits</button></footer>`;
   avdClockTick(); avdCrestWire();
 }
 function avdView(pid){ _avd.view=pid; avdRender(); }
@@ -46980,6 +47000,19 @@ function avdCrestWire(){ const c=document.getElementById('av-crest'); if(!c||c._
     c.style.setProperty('--ry',(x*14).toFixed(2)+'deg'); c.style.setProperty('--rx',(-y*10).toFixed(2)+'deg'); });
   c.addEventListener('pointerleave',()=>{ c.style.setProperty('--ry','0deg'); c.style.setProperty('--rx','0deg'); }); }
 function avdCrestTap(){ if(typeof avdPlayVideo==='function'&&AVD_INTRO_VIDEO) avdPlayVideo(AVD_INTRO_VIDEO,ok=>{ if(!ok) avdAnimIntro(true); }); else avdAnimIntro(true); }
+// build 10.78: the event's fan disclaimer + credits (the ⓘ button in the header, the footer line)
+const AVD_ABOUT={
+  intro:'Lord of Courts is a free, fan-made card game by Virora. This event is an unofficial fan tribute to Avengers: Doomsday, made just for fun.',
+  points:['Lord of Courts is not affiliated with, endorsed by or sponsored by Marvel, Marvel Studios, Disney or Avengers: Doomsday.',
+    'Avengers: Doomsday is a Marvel Studios film. Avengers, Doctor Doom and all related characters, names and logos belong to Marvel and The Walt Disney Company.',
+    'Everything in Lord of Courts is free. Virora makes no money from this game, and event cards are earned by playing, never sold for real money.',
+    "The event's cards and art are fan-made."],
+  foot:'All Marvel and Disney trademarks and copyrights belong to their respective owners.'};
+function avdInfo(){ const ov=document.getElementById('av-panel'); if(!ov) return; _avd.sel=null;
+  ov.innerHTML=`<div class="av-pan av-about" role="dialog" aria-label="About this event" style="--ph:#4ade80"><button type="button" class="av-x" onclick="avdClosePanel()" aria-label="Close">✕</button>
+    <div class="av-pan-b"><h4>ⓘ About this event</h4><p>${avdEsc(AVD_ABOUT.intro)}</p><ul>${AVD_ABOUT.points.map(t=>`<li>${avdEsc(t)}</li>`).join('')}</ul><small>${avdEsc(AVD_ABOUT.foot)}</small>
+    <button type="button" class="av-go" onclick="avdClosePanel()">GOT IT</button></div></div>`;
+  ov.classList.add('on'); }
 const TR_COURTS={
   crimson:{n:'The Crimson Court',c:['red','yellow'],s:'Blitz',hex:'#ef4444'},
   royal:{n:'The Royal Court',c:['purple','white'],s:'Royal Ascension',hex:'#a855f7'},
@@ -49035,9 +49068,9 @@ function mkBuildSections(){
   [['backs',['back']],['mats',['mat']],['frames',['frame','plate']],['titles',['title']],['entrances',['entrance']]].forEach(([sid,types])=>{
     const ids=byType(types); if(!ids.length) return;
     S[sid]={id:sid,name:mkSecName(sid),sub:'Rotates daily',html:`<header class="mk-sh"><h2 class="mk-f mk-i">${mkEsc(mkSecName(sid))}</h2><span class="mk-sub">ROTATES DAILY · <b class="mk-tmx">${mkFmtLeft()}</b></span></header><div class="mk-grid">${ids.map(id=>mkTile('cos:'+id,{tags:R.pinned.includes(id)?[['ALWAYS HERE','d']]:[]})).join('')}</div>`}; });
-  { const _evOn=typeof evVisible==='function'&&evVisible();   // build 10.20: Harvest of Courts
-    if(_evOn||(typeof isFeatureEnabled==='function'&&isFeatureEnabled('events_enabled'))) S.events={id:'events',name:mkSecName('events'),sub:'Limited time',html:`<header class="mk-sh"><h2 class="mk-f mk-i">${mkEsc(mkSecName('events'))}</h2><span class="mk-sub">LIMITED TIME</span></header>`+(_evOn
-      ?`<button type="button" class="mk-ev-tile" onclick="openHarvest()" style="display:grid;grid-template-columns:1fr 38%;width:100%;min-height:calc(var(--u)*16);border:1px solid rgba(240,197,106,.45);border-radius:calc(var(--u)*1.2);overflow:hidden;cursor:pointer;text-align:left;padding:0;color:#f7ead5;background:linear-gradient(90deg,#1d0a06,rgba(29,10,6,.6)),url('${EV_MAT_IMG}') center/cover"><span style="padding:calc(var(--u)*2)"><small style="font-family:'Share Tech Mono',monospace;letter-spacing:.3em;color:#e8913a;font-size:calc(var(--u)*1)">LIMITED-TIME EVENT · ${evLeftText()}</small><b style="display:block;font-family:Cinzel,serif;font-weight:900;font-size:calc(var(--u)*3);letter-spacing:.1em;color:#ffe3a3;margin:calc(var(--u)*.6) 0">HARVEST OF COURTS</b><span style="font-size:calc(var(--u)*1.3)">7 missions · 9 challenges · 13 event-only cards · earned, never sold. Open the event →</span></span><span style="background:url('${EV_ART_HERO}') center 20%/cover"></span></button>`
+  { const L=liveEvents();   // build 10.78: every running event gets a tile (soonest to end first)
+    if(L.length||(typeof isFeatureEnabled==='function'&&isFeatureEnabled('events_enabled'))) S.events={id:'events',name:mkSecName('events'),sub:'Limited time',html:`<header class="mk-sh"><h2 class="mk-f mk-i">${mkEsc(mkSecName('events'))}</h2><span class="mk-sub">LIMITED TIME${L.length>1?` · <b>${L.length}</b> EVENTS RUNNING`:''}</span></header>`+(L.length
+      ?`<div class="mk-ev-list" style="display:grid;gap:calc(var(--u)*1.4)">${L.map(e=>e.tile()).join('')}</div>`
       :`<div class="mk-empty">No events are running right now. Seasonal packs and exclusive rewards will show up here during limited-time events.</div>`)}; }
   // order
   let order=(C.order&&C.order.length?C.order.filter(x=>MK_SECTION_IDS.includes(x)):[]); mkFillOrder(order);
@@ -49045,6 +49078,17 @@ function mkBuildSections(){
   const out=[]; order.forEach(x=>{ if(x==='collections') cols.forEach(c=>out.push(c)); else if(S[x]) out.push(S[x]); });
   return out;
 }
+// build 10.78: every running limited-time event, soonest to end first (the Market's Events section, SHOP → Events, the Events card art)
+function liveEvents(){
+  const L=[];
+  if(typeof avdVisible==='function'&&avdVisible()) L.push({id:'avd',name:'Avengers: Doomsday',end:avdEndTs(),open:()=>openDoomsday(),tile:mkAvdTile,art:()=>avdArt('doctor_doom_avd')});
+  if(typeof evVisible==='function'&&evVisible()) L.push({id:'hoc',name:'Harvest of Courts',end:evEndTs(),open:()=>openHarvest(),tile:mkHocTile,art:()=>EV_ART_HERO});
+  return L.sort((x,y)=>x.end-y.end);
+}
+function openEvents(){ const L=liveEvents(); if(L.length===1) L[0].open(); else openMarket('events'); }
+function mkHocTile(){ return `<button type="button" class="mk-ev-tile" onclick="openHarvest()" style="display:grid;grid-template-columns:1fr 38%;width:100%;min-height:calc(var(--u)*16);border:1px solid rgba(240,197,106,.45);border-radius:calc(var(--u)*1.2);overflow:hidden;cursor:pointer;text-align:left;padding:0;color:#f7ead5;background:linear-gradient(90deg,#1d0a06,rgba(29,10,6,.6)),url('${EV_MAT_IMG}') center/cover"><span style="padding:calc(var(--u)*2)"><small style="font-family:'Share Tech Mono',monospace;letter-spacing:.3em;color:#e8913a;font-size:calc(var(--u)*1)">LIMITED-TIME EVENT · ${evLeftText()}</small><b style="display:block;font-family:Cinzel,serif;font-weight:900;font-size:calc(var(--u)*3);letter-spacing:.1em;color:#ffe3a3;margin:calc(var(--u)*.6) 0">HARVEST OF COURTS</b><span style="font-size:calc(var(--u)*1.3)">7 missions · 9 challenges · 13 event-only cards · earned, never sold. Open the event →</span></span><span style="background:url('${EV_ART_HERO}') center 20%/cover"></span></button>`; }
+function mkAvdTile(){ const m=typeof cosItem==='function'&&cosItem('mat_avd_incursion'); const mat=(m&&m.img)||'';
+  return `<button type="button" class="mk-ev-tile avd" onclick="openDoomsday()" style="display:grid;grid-template-columns:1fr 38%;width:100%;min-height:calc(var(--u)*16);border:1px solid rgba(74,222,128,.5);border-radius:calc(var(--u)*1.2);overflow:hidden;cursor:pointer;text-align:left;padding:0;color:#e8fff2;background:linear-gradient(90deg,#020a05,rgba(2,10,5,.62)),url('${mat}') center/cover"><span style="padding:calc(var(--u)*2);display:flex;flex-direction:column;justify-content:center"><small style="font-family:'Share Tech Mono',monospace;letter-spacing:.3em;color:#4ade80;font-size:calc(var(--u)*1)">LIMITED-TIME EVENT · ${avdLeftText()}</small><img src="${AVD_CREST}" alt="" style="width:calc(var(--u)*13);max-width:55%;margin:calc(var(--u)*.6) 0 0;filter:drop-shadow(0 0 calc(var(--u)*1) rgba(74,222,128,.55))"><b style="display:block;font-family:Cinzel,serif;font-weight:900;font-size:calc(var(--u)*3);letter-spacing:.1em;color:#bbf7d0;margin:calc(var(--u)*.4) 0">AVENGERS: DOOMSDAY</b><span style="font-size:calc(var(--u)*1.3)">2 story paths · a Daily Incursion every day · Weapon X · 11 challenges · 16 event cards + 4 Secret Rares · earned, never sold. Open the event →</span></span><span style="background:url('${avdArt('doctor_doom_avd')}') center 20%/cover"></span></button>`; }
 function mkFmtLeft(){ const ms=mkMsLeft(); const h=Math.floor(ms/36e5), m=Math.floor(ms%36e5/6e4), s=Math.floor(ms%6e4/1e3); return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); }
 
 // ── screen ──
