@@ -10498,7 +10498,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.78 · events list</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.79 · event copy</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11619,6 +11619,15 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 // ═══════════════════════════════════════════════════════════════════════
 const GAME_BUILD='10.76'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.79', date:'2026-12-02',
+    cards:[],
+    abilities:[],
+    screens:["EVENT COPY (reads like an invitation, no dots or dashes). Market → Events tiles share one layout (mkEvTile): 'LIMITED TIME EVENT', the crest (Doomsday only), the title, one short line (EV_COPY), an ENTER EVENT pill in the event's color and 'N DAYS LEFT' (mkEvLeft: N days / 1 day / N hours left / Event ended).",
+      "EV_COPY.hoc: 'The courts gather for the harvest, but not every guest came to celebrate. Fight through the story and claim cards you can only earn while the event lasts.' · EV_COPY.avd: 'Worlds are colliding, and Doom is waiting at the end of it all. Stand with the heroes or kneel to the king, and earn cards you won't find anywhere else.'",
+      "PLAY cards: Harvest of Courts and Avengers: Doomsday subtitle 'LIMITED TIME EVENT'; lines 'The courts gather for the harvest, but not every guest came to celebrate. Earn cards you can only get during the event.' and 'Worlds are colliding. Stand with the heroes or kneel to Doom, and earn cards you won't find anywhere else.'",
+      "Doomsday event page blurb: 'Worlds are colliding. Stand with the heroes and stop Doom, or kneel and help him rule. Then take on the challenges and collect the whole set before the clock runs out.'"],
+    rules:["WEB_BUILD '10.79'. GAME_BUILD stays '10.76'."],
+    data:[] },
   { build:'10.78', date:'2026-12-02',
     cards:[],
     abilities:[],
@@ -29628,8 +29637,8 @@ const MENU_TABS=[
   {id:'trial',t:'Trial of Courts',s:'GAUNTLET',d:'Take one deck up through seven Courts to the High Throne. Win, pick a reward, keep climbing.',when:()=>typeof trOn==='function'&&trOn(),go:()=>openTrial()},
   {id:'limited',t:'Draft & Sealed',s:'BUILD FROM PACKS',d:'Open packs or draft against 7 CPU drafters, build a 40-card deck and play until 3 wins or 2 losses. The cards are borrowed for the run.',when:()=>typeof ltOn==='function'&&ltOn(),go:()=>openLimited()},
   {id:'arcade',t:'Arcade',s:'CHALLENGE TOWERS',d:'Sealed challenge towers vs the CPU. Unlock one with a code, then climb it floor by floor for rewards you can only earn there.',when:()=>typeof arcOn==='function'&&arcOn(),go:()=>openArcade()},
-  {id:'harvest',t:'Harvest of Courts',s:'EVENT · LIMITED TIME',d:'Seven missions, nine challenges and 13 cards you can only earn during the event.',when:()=>typeof evVisible==='function'&&evVisible(),go:()=>openHarvest()},
-  {id:'doomsday',t:'Avengers: Doomsday',s:'EVENT · LIMITED TIME',d:'Stop Doom or serve him: two story paths, a new Daily Incursion every day, Weapon X, 11 challenges and 16 event cards (plus 4 hidden Secret Rares).',when:()=>typeof avdVisible==='function'&&avdVisible(),go:()=>openDoomsday()},
+  {id:'harvest',t:'Harvest of Courts',s:'LIMITED TIME EVENT',d:'The courts gather for the harvest, but not every guest came to celebrate. Earn cards you can only get during the event.',when:()=>typeof evVisible==='function'&&evVisible(),go:()=>openHarvest()},
+  {id:'doomsday',t:'Avengers: Doomsday',s:'LIMITED TIME EVENT',d:"Worlds are colliding. Stand with the heroes or kneel to Doom, and earn cards you won't find anywhere else.",when:()=>typeof avdVisible==='function'&&avdVisible(),go:()=>openDoomsday()},
   {id:'match',t:'Find Match',s:'RANKED · ONLINE',d:'Queue for a ranked 1v1. Prize, Life Force or Combined rules.',go:()=>{showScreen('matchmaking-screen');openMatchmaking();}},
   {id:'ai',t:'VS AI',s:'PRACTICE',d:'Fight the CPU at your own pace. Pick a difficulty below.',chips:[['EASY','easy'],['MEDIUM','medium'],['HARD','hard']],go:()=>goToDeckSelect('medium')},
   {id:'room',t:'Private Room',s:'PUBLIC OR PRIVATE',d:'Join an open room or make your own and share the code.',go:()=>{showScreen('online-lobby-screen');openOnlineLobby();}},
@@ -33610,7 +33619,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.78';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.79';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
@@ -46495,7 +46504,7 @@ function avdRender(){
   <section class="av-hero" style="--art:url('${avdArt('doctor_doom_avd')}')">
     <div class="av-hero-t">
       ${avdCrestHtml()}
-      <p>Worlds are colliding. Pick a side — stop Doom with the heroes, or kneel and help him rule — then finish the challenges and earn all 16 cards before the clock runs out.</p>
+      <p>Worlds are colliding. Stand with the heroes and stop Doom, or kneel and help him rule. Then take on the challenges and collect the whole set before the clock runs out.</p>
       <div class="av-count" id="av-count"></div>
       <ul class="av-stats"><li><b>${S.cards}<small>/16</small></b><span>CARDS</span></li><li><b>${S.heroes}<small>/5</small></b><span>HEROES</span></li><li><b>${S.doom}<small>/5</small></b><span>DOOM</span></li><li><b>${S.ch}<small>/${AVD_CHALLENGES.length}</small></b><span>CHALLENGES</span></li><li class="sr"><b>${AVD_SECRETS.filter(id=>avdOwned(id)>0).length}<small>/4</small></b><span>SECRETS</span></li></ul>${avdCommHtml()}
       ${ended?`<div class="av-end">The event has ended. ${avdClaimOpen()?'Finished challenges can still be claimed for a few more days.':''}</div>`:''}${avdAdmin()&&!avdFlag()?'<div class="av-end adm">ADMIN PREVIEW — the event is switched off for players (Admin → Game switches).</div>':''}
@@ -49086,9 +49095,22 @@ function liveEvents(){
   return L.sort((x,y)=>x.end-y.end);
 }
 function openEvents(){ const L=liveEvents(); if(L.length===1) L[0].open(); else openMarket('events'); }
-function mkHocTile(){ return `<button type="button" class="mk-ev-tile" onclick="openHarvest()" style="display:grid;grid-template-columns:1fr 38%;width:100%;min-height:calc(var(--u)*16);border:1px solid rgba(240,197,106,.45);border-radius:calc(var(--u)*1.2);overflow:hidden;cursor:pointer;text-align:left;padding:0;color:#f7ead5;background:linear-gradient(90deg,#1d0a06,rgba(29,10,6,.6)),url('${EV_MAT_IMG}') center/cover"><span style="padding:calc(var(--u)*2)"><small style="font-family:'Share Tech Mono',monospace;letter-spacing:.3em;color:#e8913a;font-size:calc(var(--u)*1)">LIMITED-TIME EVENT · ${evLeftText()}</small><b style="display:block;font-family:Cinzel,serif;font-weight:900;font-size:calc(var(--u)*3);letter-spacing:.1em;color:#ffe3a3;margin:calc(var(--u)*.6) 0">HARVEST OF COURTS</b><span style="font-size:calc(var(--u)*1.3)">7 missions · 9 challenges · 13 event-only cards · earned, never sold. Open the event →</span></span><span style="background:url('${EV_ART_HERO}') center 20%/cover"></span></button>`; }
+// build 10.79: Market event tiles share one layout — a short invitation, an ENTER EVENT pill and the time left (no dots or dashes)
+const EV_COPY={hoc:"The courts gather for the harvest, but not every guest came to celebrate. Fight through the story and claim cards you can only earn while the event lasts.",avd:"Worlds are colliding, and Doom is waiting at the end of it all. Stand with the heroes or kneel to the king, and earn cards you won't find anywhere else."};
+function mkEvLeft(end){ const ms=end-Date.now(); if(ms<=0) return 'Event ended'; const d=Math.floor(ms/864e5); if(d>=2) return d+' days left'; if(d===1) return '1 day left'; const h=Math.max(1,Math.floor(ms/36e5)); return h+(h===1?' hour left':' hours left'); }
+function mkEvTile(o){
+  return `<button type="button" class="mk-ev-tile ${o.cls}" onclick="${o.open}" style="display:grid;grid-template-columns:1fr 34%;width:100%;min-height:calc(var(--u)*16);border:1px solid ${o.line};border-radius:calc(var(--u)*1.2);overflow:hidden;cursor:pointer;text-align:left;padding:0;color:#f3efe6;background:${o.bg}">`
+    +`<span style="padding:calc(var(--u)*2.2) calc(var(--u)*2.4);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*.8)">`
+    +`<small style="font-family:'Share Tech Mono',monospace;letter-spacing:.32em;color:${o.accent};font-size:calc(var(--u)*1)">LIMITED TIME EVENT</small>`
+    +(o.logo?`<img src="${o.logo}" alt="" style="width:calc(var(--u)*10.5);max-width:50%;filter:drop-shadow(0 0 calc(var(--u)*1) ${o.glow})">`:'')
+    +`<b style="display:block;font-family:Cinzel,serif;font-weight:900;font-size:calc(var(--u)*3);line-height:1.05;letter-spacing:.08em;color:${o.titleColor};text-shadow:0 2px 10px rgba(0,0,0,.7)">${o.title}</b>`
+    +`<span style="font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:calc(var(--u)*1.3);line-height:1.5;color:rgba(243,239,230,.92);max-width:calc(var(--u)*46)">${mkEsc(o.desc)}</span>`
+    +`<span style="display:flex;align-items:center;gap:calc(var(--u)*1.4);flex-wrap:wrap;margin-top:calc(var(--u)*.3)"><span class="mk-ev-cta" style="font-family:'Share Tech Mono',monospace;font-size:calc(var(--u)*1.1);letter-spacing:.2em;padding:calc(var(--u)*.6) calc(var(--u)*1.5);border-radius:calc(var(--u)*.6);background:${o.accent};color:#0b0603;font-weight:700">ENTER EVENT</span>`
+    +`<span class="mk-ev-left" style="font-family:'Share Tech Mono',monospace;font-size:calc(var(--u)*1.1);letter-spacing:.16em;color:${o.accent}">${mkEvLeft(o.end).toUpperCase()}</span></span></span>`
+    +`<span style="background:url('${o.art}') center 20%/cover"></span></button>`; }
+function mkHocTile(){ return mkEvTile({cls:'hoc',open:'openHarvest()',bg:`linear-gradient(90deg,#1d0a06,rgba(29,10,6,.62)),url('${EV_MAT_IMG}') center/cover`,line:'rgba(240,197,106,.45)',accent:'#f0a04b',title:'HARVEST OF COURTS',titleColor:'#ffe3a3',desc:EV_COPY.hoc,art:EV_ART_HERO,end:evEndTs()}); }
 function mkAvdTile(){ const m=typeof cosItem==='function'&&cosItem('mat_avd_incursion'); const mat=(m&&m.img)||'';
-  return `<button type="button" class="mk-ev-tile avd" onclick="openDoomsday()" style="display:grid;grid-template-columns:1fr 38%;width:100%;min-height:calc(var(--u)*16);border:1px solid rgba(74,222,128,.5);border-radius:calc(var(--u)*1.2);overflow:hidden;cursor:pointer;text-align:left;padding:0;color:#e8fff2;background:linear-gradient(90deg,#020a05,rgba(2,10,5,.62)),url('${mat}') center/cover"><span style="padding:calc(var(--u)*2);display:flex;flex-direction:column;justify-content:center"><small style="font-family:'Share Tech Mono',monospace;letter-spacing:.3em;color:#4ade80;font-size:calc(var(--u)*1)">LIMITED-TIME EVENT · ${avdLeftText()}</small><img src="${AVD_CREST}" alt="" style="width:calc(var(--u)*13);max-width:55%;margin:calc(var(--u)*.6) 0 0;filter:drop-shadow(0 0 calc(var(--u)*1) rgba(74,222,128,.55))"><b style="display:block;font-family:Cinzel,serif;font-weight:900;font-size:calc(var(--u)*3);letter-spacing:.1em;color:#bbf7d0;margin:calc(var(--u)*.4) 0">AVENGERS: DOOMSDAY</b><span style="font-size:calc(var(--u)*1.3)">2 story paths · a Daily Incursion every day · Weapon X · 11 challenges · 16 event cards + 4 Secret Rares · earned, never sold. Open the event →</span></span><span style="background:url('${avdArt('doctor_doom_avd')}') center 20%/cover"></span></button>`; }
+  return mkEvTile({cls:'avd',open:'openDoomsday()',bg:`linear-gradient(90deg,#020a05,rgba(2,10,5,.62)),url('${mat}') center/cover`,line:'rgba(74,222,128,.5)',accent:'#4ade80',glow:'rgba(74,222,128,.55)',logo:AVD_CREST,title:'AVENGERS: DOOMSDAY',titleColor:'#d1fae5',desc:EV_COPY.avd,art:avdArt('doctor_doom_avd'),end:avdEndTs()}); }
 function mkFmtLeft(){ const ms=mkMsLeft(); const h=Math.floor(ms/36e5), m=Math.floor(ms%36e5/6e4), s=Math.floor(ms%6e4/1e3); return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0'); }
 
 // ── screen ──
