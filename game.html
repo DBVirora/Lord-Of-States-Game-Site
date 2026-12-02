@@ -10170,7 +10170,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.72 · Stormstride Anklets · Royal Court Signet · Shield Breaker</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.73 · Hold the Line</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11272,8 +11272,14 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 //   build, date, cards: [{id, set, number, rarity, scan, newAbilities:[labels]}],
 //   abilities: [labels whose rules changed], screens: [what UI changed], data: [other].
 // ═══════════════════════════════════════════════════════════════════════
-const GAME_BUILD='10.72'; // rules version — must match the opponent's client (web or PC) for online play
+const GAME_BUILD='10.73'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.73', date:'2026-12-01',
+    cards:[{id:'hold_the_line_bse', set:'base_set', number:'087/150', rarity:'common', scan:'Sets/BASE SET/087-150 (Hold the Line).png', newAbilities:['Hold the Line'], note:"Hold the Line · Instant · White · Common · cost 2 · HAND_CHOICE_INSTANTS. Main menu art: 'Main Menu Images/Hold the Line.jpg'."}],
+    abilities:["HOLD THE LINE (instant, charge on confirm): choose one of YOUR characters (tokens OK) → paid → fc._holdLine = holdLineKey() (1v1: G.turn; 2v2: G.turn + ':' + turnIndex, since 2v2 G.turn counts rounds). killCard(p, fc), right after its 'already gone' check: a character with _holdLine === holdLineKey() isn't destroyed — currentHP = 1, log '🛡 Hold the Line', return (no Prize, no death triggers). Covers damage, destroy effects and lost bonus Health. Not stopped: sacrifices (doSacrifice), the Rift (riftCard / sendToRift), return to hand and shuffle effects, which never go through killCard. Playable in the Burst window (burstPick → onHandClick). Chip 🛡 Hold the Line. Two uses (Rulk): (1) the Burst window when one of your characters is attacked; (2) your own Main phase before attacking, so your attacker survives retaliation. It doesn't answer opposing activated abilities (no window for that). CPU: in a Burst window (aiBurstResponse) it plays it on a defender worth ≥ 6 that would die (_aiHoldHint); in its Main phase only through aiHoldLinePlan(p): a ready attacker worth ≥ 6 with an attack that takes at least half the target's Health without destroying it (a defender only hits back when it survives) and whose hit back would destroy the attacker; held, that attack scores > 0 (instant score 24 + min(10, value × 0.4)). aiAttackOptionsFor: a held target doesn't count as killed, a held attacker doesn't count as dying (options also carry kills / dies / ret / thp).",
+      "CPU BURST RESPONSE (fix): combatGate now calls aiBurstResponse(ap, afc, dp, dfc) before the Power Struggle / Burst window when the defender isn't a local human (1v1, not online / 2v2 / tutorial). It had only been called from the old Burst panel (openBurstWindow), which nothing has opened since build 10.22, so the CPU's Burst saves (Blade of Udun, heals, Grove Senzu, Harvest Pie, Saiyan Blood) never happened. If the response removes either fighter, the attack fizzles."],
+    rules:["GAME_BUILD '10.73' (new card: web ↔ PC online needs both on 10.73). WEB_BUILD '10.73'."],
+    data:["Fields: fc._holdLine (holdLineKey() string). No printed quote."] },
   { build:'10.72', date:'2026-12-01',
     cards:[
       {id:'stormstride_anklets_bse', set:'base_set', number:'096/150', rarity:'common', scan:'Sets/BASE SET/096-150 (Stormstride Anklets).png', newAbilities:['Stormstride'], note:"Stormstride Anklets · Equipment · Yellow · Common · cost 2 · persistent · EQUIP_GIVES [1,0]. Main menu art: 'Main Menu Images/Stormstride Anklets.jpg'."},
@@ -12630,6 +12636,7 @@ const DEFAULTS={
   stormstride_anklets_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/096-150%20(Stormstride%20Anklets).png',
   royal_court_signet_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/097-150%20(Royal%20Court%20Signet).png',
   shield_breaker_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/105-150%20(Shield%20Breaker).png',
+  hold_the_line_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/087-150%20(Hold%20the%20Line).png',
   ki_lens_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/100-150%20(Ki%20Lens).png',
   billy_ssb_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/132-150%20(Billy%20SSB).png',
   ilaria_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/134-150%20(Ilaria).png',
@@ -13252,6 +13259,11 @@ const DB={
   //    (isSaiyanChar — Royal Saiyans count). Not targeted (executeInstantEffect).
   rebuild_sadala_bse:{id:'rebuild_sadala_bse',rarity:'common',name:'Rebuild Sadala',color:'green',charName:'Rebuild Sadala',subtypes:['Instant'],type:'instant',race:'Instant',cost:2,atk:0,hp:0,sym:'🏗️',setId:'base_set',cardNumber:'083/150',nextForms:[],
     abilities:[{label:'Raise the Banners',type:'instant',cost:0,text:'Heal 1 on each of your characters. Your Saiyans heal 2 instead.'}],transforms:[]},
+  // ── HOLD THE LINE (087/150) — build 10.73. White Common Instant (charge on confirm). Choose one of your characters → paid →
+  //    fc._holdLine = G.turn: killCard leaves it at 1 Health instead of destroying it for the rest of this turn (damage, destroy effects,
+  //    lost bonus Health…). Sacrifices aren't destruction (doSacrifice doesn't go through killCard).
+  hold_the_line_bse:{id:'hold_the_line_bse',rarity:'common',name:'Hold the Line',color:'white',charName:'Hold the Line',subtypes:['Instant'],type:'instant',race:'Instant',cost:2,atk:0,hp:0,sym:'🛡',setId:'base_set',cardNumber:'087/150',nextForms:[],
+    abilities:[{label:'Hold the Line',type:'instant',cost:0,text:"Target character you control can't be destroyed this turn. If it would be, it stays at 1 Health instead."}],transforms:[]},
   // ── SHIELD BREAKER (105/150) — build 10.72. Red Common Instant (charge on confirm). Choose an Equipment with printed cost 4 or less on an
   //    opposing character → paid → roll a d6 (dieShow) → 4+ : removeEquipFrom (its bonuses go, it goes to the discard pile). Not a character
   //    target, so no toll.
@@ -15641,6 +15653,7 @@ function fxEffectsOf(fc){
   if(fc._heatAbs>0) cond('🔥','Heat Absorption','+'+fc._heatAbs+' Attack until the end of this turn.',null);
   if(fc._weights>0) cond('🏋','Drop the Weights','+'+fc._weights+' Attack until the end of this turn.',null);   // build 10.68
   if(fc._primalOff>0) cond('🩸','Primal Offering','+'+fc._primalOff+' Attack until the end of this turn.',null);   // build 10.71
+  if(fc._holdLine!=null&&typeof G!=='undefined'&&G&&fc._holdLine===holdLineKey()) cond('🛡','Hold the Line',"Can't be destroyed this turn — if it would be, it stays at 1 Health.",null);   // build 10.73
   if(fc._fury>0) cond('🐾',fc._furyL||'Fury','−'+fc._fury+' Attack until the end of this turn.',null);
   if(fc._theftDn>0) cond('🐾','Primal Theft','Its Attack was stolen: −'+fc._theftDn+' until the end of this turn.',byLabel('Primal Theft'));
   if(fc._theftUp) cond('🐾','Primal Theft','Its Attack is a stolen '+(fc.currentATK||0)+' until the end of this turn.',null);
@@ -16843,9 +16856,12 @@ function devouringDark(p, fc){
   h._ddN=(h._ddN||0)+1; G.players[p].energy+=1;
   log(`🌑 Devouring Dark: ${pname(p)} gains 1 Energy (${h._ddN}/2 this turn).`,'gain');
 }
+// build 10.73 · HOLD THE LINE: the turn it's played in (1v1 G.turn counts every turn; 2v2 counts rounds, so add the seat).
+function holdLineKey(){ return (G&&G.is2v2)?G.turn+':'+(G.turnIndex||0):String(G?G.turn:0); }
 function killCard(p,fc){
   const c=DB[fc.cid];if(!c)return;
   if(!G.players[p]||!G.players[p].field.some(f=>f.uid===fc.uid)) return; // already gone (no double Prize / Energy)
+  if(isChar(c)&&fc._holdLine!=null&&fc._holdLine===holdLineKey()){ fc.currentHP=1; log(`🛡 Hold the Line: ${c.name} can't be destroyed this turn — it stays at 1 Health.`,'gain'); if(typeof renderAll==='function') renderAll(); return; }   // build 10.73
   if(typeof emCpuOnKill==='function') try{ emCpuOnKill(p,c); }catch(e){}
   if(G.arcade&&typeof arcOnKill==='function') try{ arcOnKill(p,c); }catch(e){}   // build 10.59: Arcade lines
   // FINAL VERDICT (The Last Magistrate, build 10.20): a character it destroys in battle goes to the Rift instead of the discard pile.
@@ -17643,6 +17659,11 @@ function combatGate(ap,auid,dp,duid,finish){
     if(!a||!d){ G._psOutcome=null; log('The attack fizzles — a fighter left the field.','info'); renderAll(); return; } finish(); };
   const burstStep=()=>{ if(!burstHumanDefender(ap,dp)){ go(); return; } const opts=burstOptions(dp); if(!opts.length){ go(); return; } G._combatHold=true; burstShow(ap,auid,dp,duid,opts,go); };
   const afc=G.players[ap]?.field.find(f=>f.uid===auid), dfc=G.players[dp]?.field.find(f=>f.uid===duid);
+  // build 10.73: a CPU defender answers before the hit (Blade of Udun, heals, Grove Senzu, Harvest Pie, Hold the Line, Saiyan Blood).
+  //   aiBurstResponse was only called by the old Burst panel, which nothing has opened since the Burst window v2 (build 10.22).
+  if(afc&&dfc&&ap!==dp&&!G.onlineMode&&!G.is2v2&&!G.tutorialMode&&!G.gameOver&&!window._noBurst&&!seqIsLocalHuman(dp)&&typeof aiBurstResponse==='function'){
+    try{ aiBurstResponse(ap,afc,dp,dfc); }catch(e){ console.warn('[AI] burst response',e); }
+    if(!G.players[ap]?.field.some(f=>f.uid===auid)||!G.players[dp]?.field.some(f=>f.uid===duid)){ go(); return; } }
   if(typeof psEligible==='function'&&psEligible(ap,afc,dp,dfc)){ G._combatHold=true; psStart(ap,auid,dp,duid,burstStep); return; }
   if(!burstHumanDefender(ap,dp)) return finish();
   burstStep();
@@ -19505,6 +19526,21 @@ function onHandClick(p,uid,fc){
       else { const v=aiVoidToll(p); const t=v?v.uid:mine().slice().sort((a,b)=>aiFcValue(a)-aiFcValue(b))[0].uid; pay(t); }
       return;
     }
+    // HOLD THE LINE (build 10.73): choose one of your characters, then it's paid; it can't be destroyed this turn.
+    if(c.id==='hold_the_line_bse'){
+      const mine=()=>pl.field.filter(f=>isChar(DB[f.cid]));
+      if(!mine().length){ log('Hold the Line: you have no character to protect.','dmg'); return; }
+      const go=(uid)=>{ const f=mine().find(x=>x.uid===uid); if(!f){ renderAll(); return; } if(!commitPlay()){ renderAll(); return; } pl.discard.push(c.id);
+        const _fx=(typeof fxPush==='function')?fxPush(c.id,c.name,fco.uid):null;
+        try{ f._holdLine=holdLineKey(); log(`🛡 Hold the Line: ${DB[f.cid]?.name} can't be destroyed this turn.`,'gain'); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+        closeAllModals(); renderAll(); };
+      if(seqIsLocalHuman(p)&&!G._aiAuto) seqChoose('🛡 Hold the Line',"Choose one of your characters. It can't be destroyed this turn — if it would be, it stays at 1 Health.",
+        mine().map(f=>({label:DB[f.cid].name, sub:`❤️${f.currentHP||0} · ⚔${f.currentATK||0}`+(f._holdLine===holdLineKey()?' · already held':''), val:f.uid})), go, ()=>{});
+      else { const hint=(typeof _aiHoldHint!=='undefined'&&_aiHoldHint)?mine().find(f=>f.uid===_aiHoldHint):null;
+        const plan=(!hint&&typeof aiHoldLinePlan==='function')?aiHoldLinePlan(p):null;
+        const t=hint||(plan&&mine().find(f=>f.uid===plan.uid))||mine().filter(f=>f._holdLine!==holdLineKey()).sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0]; if(!t){ log('AI: nothing to protect with Hold the Line.','info'); return; } go(t.uid); }
+      return;
+    }
     // SHIELD BREAKER (build 10.72): choose the Equipment, then it's paid and the d6 is rolled; 4+ destroys it.
     if(c.id==='shield_breaker_bse'){
       if(!shieldBreakerTargets(p).length){ log('Shield Breaker: no opposing Equipment with cost 4 or less.','dmg'); return; }
@@ -19608,7 +19644,7 @@ function onHandClick(p,uid,fc){
 
 // Instants that ask for a target before they resolve (charge on confirm in onHandClick).
 function aiTornadoPick(list){ const k=(list||[]).filter(f=>(f.currentHP||0)<=Math.max(0,2-(f.nullify||0))).sort((a,b)=>aiFcValue(b)-aiFcValue(a)); return k[0]||(list||[]).slice().sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0]||null; }
-const HAND_CHOICE_INSTANTS=new Set(['shield_breaker_bse','dark_sorcery_felzyn_bse','grave_coronation_bse','void_toll_bse','vuruna_latte_bse','twin_tornadoes_bse','winters_approach_hoc','saiyan_blood','zephyranth_fruit_bse','vermynth_fruit_bse','royal_matcha_bse','virora_matcha_bse','virora_beer_bse','glacynth_fruit_bse','pink_kamehameha_bse','blade_of_udun_bse','past_perfect_bse']);
+const HAND_CHOICE_INSTANTS=new Set(['hold_the_line_bse','shield_breaker_bse','dark_sorcery_felzyn_bse','grave_coronation_bse','void_toll_bse','vuruna_latte_bse','twin_tornadoes_bse','winters_approach_hoc','saiyan_blood','zephyranth_fruit_bse','vermynth_fruit_bse','royal_matcha_bse','virora_matcha_bse','virora_beer_bse','glacynth_fruit_bse','pink_kamehameha_bse','blade_of_udun_bse','past_perfect_bse']);
 // GENERIC ENEMY TARGET PICKER — pick one enemy character, run callback(uid)
 function openEnemyTargetPicker(targets, callback, opts){
   opts = opts || {};
@@ -26280,6 +26316,7 @@ function aiEnumerateActions(p){
       else if(c.id==='grave_coronation_bse'){ const _g=aiGraveCoronation(p); if(_g) s=_g.score; }   // build 10.67
       else if(c.id==='dark_sorcery_felzyn_bse'){ const _f=aiFelzyn(p); if(_f) s=_f.score; }   // build 10.68
       else if(c.id==='shield_breaker_bse'){ const _b=aiShieldBreaker(p); if(_b) s=_b.score; }   // build 10.72
+      else if(c.id==='hold_the_line_bse'){ const _h=aiHoldLinePlan(p); s=_h?_h.score:-1; }   // build 10.73: main phase only to save an attacker that would trade; otherwise kept for a Burst-window save
       else if(c.id==='nature_focus'){ s=60; }
       else { s=(/damage|destroy|freeze|burn/.test(t)?(enemies.length?34:-1):(/heal/.test(t)?(wounded.length?34:-1):26)); }
       if(s>0) acts.push(Object.assign({score:s,label:'instant '+c.name},base()));
@@ -26341,9 +26378,9 @@ function aiAttackOptionsFor(p, afc){
   pool.forEach(({fc:t,p:tp})=>{
     const toll=seismicSense(afc)?0:((hasGodlyEvasion(t)||hasAbilityLabel(t,'Velocity Blitz'))?2:0); if(toll&&pl.energy<toll) return;
     const power=effPower(afc)+(hasAbilityLabel(afc,'Violet Fist')&&statusActive(t,'paralyze')?3:0);   // build 10.70 · Iyana
-    const kills=power>=t.currentHP&&!(hasKW(t,'resolve')&&t.currentHP>1);
+    const kills=power>=t.currentHP&&!(hasKW(t,'resolve')&&t.currentHP>1)&&!(t._holdLine!=null&&typeof holdLineKey==='function'&&t._holdLine===holdLineKey());   // build 10.73 · Hold the Line
     const retaliation=(kills&&hasKW(afc,'pursuit'))||primalMuzzled(t,afc)?0:effPower(t)+powerImpactBonus(t);
-    const dies=retaliation>=afc.currentHP;
+    const dies=retaliation>=afc.currentHP&&!(afc._holdLine!=null&&typeof holdLineKey==='function'&&afc._holdLine===holdLineKey());   // build 10.73 · Hold the Line
     let s=power*.6; if(kills) s+=14+aiFcValue(t)*.9; if(dies) s-=10+atkVal*.9; else s+=4;
     if(!kills&&retaliation>0) s-=retaliation*.4;
     // Losing our last fighter exposes our Herald to direct attacks — be careful when it's low.
@@ -26351,7 +26388,7 @@ function aiAttackOptionsFor(p, afc){
     s-=toll*2;
     if(hasKW(afc,'breakthrough')&&kills) s+=4;
     if(G.gameMode!=='lifeforce'&&kills) s+=8; // prize for the kill
-    opts.push({score:s,kind:'char',p:tp,uid:t.uid,name:DB[t.cid]?.name});
+    opts.push({score:s,kind:'char',p:tp,uid:t.uid,name:DB[t.cid]?.name,kills,dies,ret:retaliation,thp:t.currentHP});
   });
   // Empty enemy board → the Herald itself is a target (Break = 2 prizes / 15 Life)
   if(!enemies.length){ aiEnemyPlayersOf(p).forEach(e=>{ const oh=G.players[e]?.herald; if(!oh||oh.broken||(oh.currentHP||0)<=0) return;
@@ -26386,6 +26423,19 @@ function aiHeraldOptions(p){
 }
 
 // Defender-side response during the human's attack: play a saving instant if it changes the outcome.
+let _aiHoldHint=null;   // build 10.73: the character the CPU's Hold the Line should protect
+// build 10.73 · the CPU's Main-phase Hold the Line (use 2: before attacking). A defender only hits back when it survives the hit, so
+// the case is: one of its ready attackers worth ≥ 6 can take at least half of a target's Health without destroying it, and the hit
+// back would destroy the attacker. Held, it stays at 1, and that attack scores positive. Returns {uid, score} or null.
+function aiHoldLinePlan(p){
+  const pl=G.players[p]; if(!pl||G.activePlayer!==p||G.phase==='attack') return null; const key=holdLineKey(); let best=null;
+  pl.field.forEach(f=>{ if(!isChar(DB[f.cid])||f.tapped||f._holdLine===key||!aiReady(f)||!canCharacterAttack(p,f)) return;
+    const v=aiFcValue(f); if(v<6) return; const pw=effPower(f);
+    const was=f._holdLine; let opts=[]; f._holdLine=key; try{ opts=aiAttackOptionsFor(p,f)||[]; } finally{ f._holdLine=was; }
+    const o=opts.filter(x=>x.kind==='char'&&!x.kills&&x.ret>=(f.currentHP||0)&&x.score>0&&pw*2>=(x.thp||0)).sort((a,b)=>b.score-a.score)[0]; if(!o) return;
+    const sc=24+Math.min(10,v*.4); if(!best||sc>best.score) best={uid:f.uid,score:sc,target:o.uid}; });
+  return best;
+}
 function aiBurstResponse(ap, afc, dp, dfc){
   const pl=G.players[dp]; if(!pl||G.activePlayer===dp) return;
   const dmg=effPower(afc); if(dmg<(dfc.currentHP||0)) return; // survives anyway
@@ -26405,6 +26455,8 @@ function aiBurstResponse(ap, afc, dp, dfc){
     const i=dfc.attachments.indexOf('grove_senzu_hoc'); dfc.attachments.splice(i,1); pl.discard.push('grove_senzu_hoc'); const h=healFc(dfc,999);
     if(harvestOn(dp)&&dfc.statuses&&Object.keys(dfc.statuses).length) cureAllStatuses(dfc); log(`🌿 Grove Bloom (Burst): ${DB[dfc.cid]?.name} heals ${h} to full Health!`,'gain'); return; }
   { const pie=hand.find(f=>f.cid==='harvest_pie_hoc'); if(pie&&Math.min(mx,dfc.currentHP+(harvestOn(dp)?3:2))>dmg&&tryPlay(pie)) return; }
+  // build 10.73: Hold the Line keeps the defender alive (at 1 Health) this turn
+  { const htl=hand.find(f=>f.cid==='hold_the_line_bse'); if(htl&&dfc._holdLine!==holdLineKey()&&aiFcValue(dfc)>=6){ _aiHoldHint=dfc.uid; try{ if(tryPlay(htl)) return; } finally{ _aiHoldHint=null; } } }
   // 3) Saiyan Blood (+2/+3 DEF)
   const sb=hand.find(f=>f.cid==='saiyan_blood'); if(sb){ const bonus=DB[dfc.cid]?.subtypes?.some(x=>/saiyan/i.test(x))?3:2; if(dfc.currentHP+bonus>dmg&&tryPlay(sb)) return; }
 }
@@ -32716,7 +32768,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.72';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.73';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
