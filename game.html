@@ -10170,7 +10170,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.73 · Hold the Line</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.74 · Avengers: Doomsday cards</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11272,8 +11272,44 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 //   build, date, cards: [{id, set, number, rarity, scan, newAbilities:[labels]}],
 //   abilities: [labels whose rules changed], screens: [what UI changed], data: [other].
 // ═══════════════════════════════════════════════════════════════════════
-const GAME_BUILD='10.73'; // rules version — must match the opponent's client (web or PC) for online play
+const GAME_BUILD='10.74'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.74', date:'2026-12-02',
+    cards:[{id:'doctor_doom_avd', set:'avd', number:'01/16', scan:'Special Events/Avengers Doomsday/001-16 (Doctor Doom Doomsday).png'},
+      {id:'captain_america_sam_avd', set:'avd', number:'02/16', scan:'Special Events/Avengers Doomsday/002-16 (Captain America Sam Wilson).png'},
+      {id:'thor_avd', set:'avd', number:'03/16', scan:'Special Events/Avengers Doomsday/003-16 (Thor).png'},
+      {id:'mister_fantastic_avd', set:'avd', number:'04/16', scan:'Special Events/Avengers Doomsday/004-16 (Mister Fantastic).png'},
+      {id:'steve_rogers_avd', set:'avd', number:'05/16', scan:'Special Events/Avengers Doomsday/005-16 (Steve Rogers).png'},
+      {id:'thing_avd', set:'avd', number:'06/16', scan:'Special Events/Avengers Doomsday/006-16 (The Thing).png'},
+      {id:'human_torch_avd', set:'avd', number:'07/16', scan:'Special Events/Avengers Doomsday/007-16 (Human Torch).png'},
+      {id:'magneto_avd', set:'avd', number:'08/16', scan:'Special Events/Avengers Doomsday/008-16 (Magneto).png'},
+      {id:'gambit_avd', set:'avd', number:'09/16', scan:'Special Events/Avengers Doomsday/009-16 (Gambit).png'},
+      {id:'yelena_belova_avd', set:'avd', number:'10/16', scan:'Special Events/Avengers Doomsday/010-16 (Yelena Belova).png'},
+      {id:'shuri_avd', set:'avd', number:'11/16', scan:'Special Events/Avengers Doomsday/011-16 (Shuri Black Panther).png'},
+      {id:'avengers_assemble_avd', set:'avd', number:'12/16', scan:'Special Events/Avengers Doomsday/012-16 (Avengers Assemble!).png'},
+      {id:'incursion_avd', set:'avd', number:'13/16', scan:'Special Events/Avengers Doomsday/013-16 (Incursion).png'},
+      {id:'vibranium_shield_avd', set:'avd', number:'14/16', scan:'Special Events/Avengers Doomsday/014-16 (Vibranium Shield).png'},
+      {id:'pym_particles_avd', set:'avd', number:'15/16', scan:'Special Events/Avengers Doomsday/015-16 (Pym Particles).png'},
+      {id:'latveria_avd', set:'avd', number:'16/16', scan:'Special Events/Avengers Doomsday/016-16 (Latveria).png'},
+      {id:'doctor_doom_god_emperor_avd', set:'avd', number:'17/16', scan:'Special Events/Avengers Doomsday/017-16 (Doctor Doom God Emperor) (Secret Rare).png'},
+      {id:'spider_man_raimi_avd', set:'avd', number:'18/16', scan:'Special Events/Avengers Doomsday/018-16 (Spider-Man Raimi) (Secret Rare).png'},
+      {id:'wolverine_avd', set:'avd', number:'19/16', scan:'Special Events/Avengers Doomsday/019-16 (Wolverine) (Secret Rare).png'},
+      {id:'battleworld_avd', set:'avd', number:'20/16', scan:'Special Events/Avengers Doomsday/020-16 (Battleworld) (Secret Rare).png'}],
+    abilities:[
+      "NEW SET 'avd' Avengers: Doomsday (DEFAULT_CARD_SETS + saved card_sets migration). All 20 exclusive:'event' (hidden unless owned, never in packs / Daily Singles / Forge / random decks). Secret Rares 17–20 carry eventSecret:'avd'. Dual colors: God Emperor Doom colors ['black','purple'], Battleworld ['black','green'] (color = first).",
+      "ASSEMBLE = avdAssembled(p): the player controls 3+ characters on the field (Heralds don't count, tokens do). Every AVD effect targets field characters only, never Heralds.",
+      "PASSIVES (recalcPassives, never on the Herald): Rally the Teams (Sam Herald) +1/+1 while assembled · Worthy (Thor) +2 Attack while assembled · Magnetic Field (Magneto, each one) +1 Attack to each of your characters with Equipment · Emperor of All Worlds (God Emperor Herald) +1/+1 while you control any Location, +2/+2 if one is Latveria · True Last Stand (Spider-Man) +2/+3 while he's your only character · Berserker Rage +2 Attack while fc._berserk > 0.",
+      "TURN START (avdTurnStart, in startTurnFx before the per-card loop): Doomsday Clock — for each enemy seat with 3+ characters, 1 damage to each of them (fx source = the Herald) · I Can Do This All Day — Steve heals 2 · Domains Collide (each unfrozen Battleworld) — choose +1 Attack until end of turn (fc._avdAtk) or heal 2 each (people: seqChoose, Skip = +1 Attack; CPU: heal when 3+ to heal).",
+      "ACTIVATED (runAbilityEffect, top): Victor's Decree 3⚡ once/turn destroy ≤3 current Health · Multiversal Decree 5⚡ every other turn ≤4 · Ricochet Throw 2⚡ once/turn 2 dmg then 1 to a different foe (second pick shows / pays tolls; Skip auto-picks a toll-free one) · Thunderstrike 3⚡ once/turn 3 dmg + Paralyze · Thwip Shot 2⚡ every other turn Paralyze · Calculated Plan 2⚡ every other turn lookTopPick(3) · Master of Magnetism 3⚡ every other turn: pick a foe with Equipment → which Equipment → your character; stats move with it (avdDetachEquip / applyEquip), losing its bonus Health can destroy the old holder · Kinetic Charge 2⚡ once/turn: target, then discard a hand card (closing either refunds; empty hand → refunded) → 3 dmg · Growth Spurt 1⚡ once/turn +2 Attack until end of turn · Quantum Shrink 1⚡ once/turn fc._pymWard = owner → hasDrunkenStance (the picker blocks opposing abilities AND Instants), cleared at the owner's next turn start.",
+      "ENTRY: Flame On! (Human Torch) 1 dmg to a foe, then Burned · Heart-Shaped Herb (Shuri) heal another of your characters 3 (Skip = the most hurt).",
+      "INSTANTS: Avengers Assemble! (executeInstantEffect) all your characters +1 Attack until end of turn (fc._avdAtk), assembled → +2 and draw 1 · Incursion (HAND_CHOICE_INSTANTS, charge on confirm) foe with printed cost ≤ 5 → avdBounce: owner's hand as a fresh card (keeps its finish), Equipment → owner's discard, fusion parts return too, tokens vanish; if any enemy seat controls 3+ characters you may pick a second (cost ≤ 5, tolls shown/paid).",
+      "COMBAT: Rock Hide = Titan's Armor (−1 from combat damage) · Red Room Training (Yelena) +2 to her attack when the defender's Attack is higher (executeCombatDamage, next to Violet Fist; CPU attack scoring counts it).",
+      "DAMAGE: Berserker Rage (dealDamage, after it survives) → avdBerserk: fc._berserk = max(current, 2 if it's the controller's turn else 1); endTurnFx counts it down on the controller's turn ends only. Healing Factor = regeneration keyword; Tingling Senses = burst_speed; Steve keywords ['guardian'] (KEYWORD_PASSIVES has all three).",
+      "KILLCARD (after Hold the Line) avdKillPrevent: Vibranium Shield (any source) → discarded, hpBonus −2, currentHP = 1 · True Last Stand → an OPPOSING ABILITY can't destroy him while he's alone (avdKillSource reads _fxCtx: combat / turn = no source; DB type instant = Instant; else ability, owner via fxFindFc) · Under Doom's Rule (Battleworld) → opposing abilities and Instants can't destroy it while its controller has an unbroken Herald named Doctor Doom. Destroyed characters → avdOnDestroyed: each enemy Latveria (unfrozen) draws 1, once per turn per Latveria (l._latKey = _braceTurnKey()).",
+      "EQUIPMENT: EQUIP_GIVES vibranium_shield_avd [0,2] (_applyEquipCore +2 Health), pym_particles_avd [0,0]. CPU puts Vibranium Shield on its most valuable character.",
+      "SHOP: mkShopOk lets the admin list exclusive:'event' cards of set 'avd' (still no Heralds, no Secret Rares). econBuildCards gives such a card flag 32 (sold as a single) only while it's in the Shop Cards list — republish the catalog after changing it."],
+    rules:["GAME_BUILD '10.74' (new cards: web ↔ PC online needs both on 10.74). WEB_BUILD '10.74'."],
+    data:["Fields: fc._avdAtk (until end of turn Attack), fc._berserk (turn ends left), fc._pymWard (owner seat), location._latKey. No printed quotes yet (pending from the card maker)."] },
   { build:'10.73', date:'2026-12-01',
     cards:[{id:'hold_the_line_bse', set:'base_set', number:'087/150', rarity:'common', scan:'Sets/BASE SET/087-150 (Hold the Line).png', newAbilities:['Hold the Line'], note:"Hold the Line · Instant · White · Common · cost 2 · HAND_CHOICE_INSTANTS. Main menu art: 'Main Menu Images/Hold the Line.jpg'."}],
     abilities:["HOLD THE LINE (instant, charge on confirm): choose one of YOUR characters (tokens OK) → paid → fc._holdLine = holdLineKey() (1v1: G.turn; 2v2: G.turn + ':' + turnIndex, since 2v2 G.turn counts rounds). killCard(p, fc), right after its 'already gone' check: a character with _holdLine === holdLineKey() isn't destroyed — currentHP = 1, log '🛡 Hold the Line', return (no Prize, no death triggers). Covers damage, destroy effects and lost bonus Health. Not stopped: sacrifices (doSacrifice), the Rift (riftCard / sendToRift), return to hand and shuffle effects, which never go through killCard. Playable in the Burst window (burstPick → onHandClick). Chip 🛡 Hold the Line. Two uses (Rulk): (1) the Burst window when one of your characters is attacked; (2) your own Main phase before attacking, so your attacker survives retaliation. It doesn't answer opposing activated abilities (no window for that). CPU: in a Burst window (aiBurstResponse) it plays it on a defender worth ≥ 6 that would die (_aiHoldHint); in its Main phase only through aiHoldLinePlan(p): a ready attacker worth ≥ 6 with an attack that takes at least half the target's Health without destroying it (a defender only hits back when it survives) and whose hit back would destroy the attacker; held, that attack scores > 0 (instant score 24 + min(10, value × 0.4)). aiAttackOptionsFor: a held target doesn't count as killed, a held attacker doesn't count as dying (options also carry kills / dies / ret / thp).",
@@ -12709,6 +12745,27 @@ const DEFAULTS={
   harvest_pie_hoc: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Harvest%20of%20Courts/013-13%20(Harvest%20Pie).png",
   harvest_curse_hoc: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Harvest%20of%20Courts/014-13%20(The%20Harvest's%20Curse)%20(Secret%20Rare).png",
   oak_ripper_hoc: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Harvest%20of%20Courts/015-13%20(Oak%20the%20Ripper)%20(Secret%20Rare).png",
+  // ── AVENGERS: DOOMSDAY (event set 'avd', build 10.74) ──
+  doctor_doom_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/001-16%20(Doctor%20Doom%20Doomsday).png",
+  captain_america_sam_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/002-16%20(Captain%20America%20Sam%20Wilson).png",
+  thor_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/003-16%20(Thor).png",
+  mister_fantastic_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/004-16%20(Mister%20Fantastic).png",
+  steve_rogers_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/005-16%20(Steve%20Rogers).png",
+  thing_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/006-16%20(The%20Thing).png",
+  human_torch_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/007-16%20(Human%20Torch).png",
+  magneto_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/008-16%20(Magneto).png",
+  gambit_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/009-16%20(Gambit).png",
+  yelena_belova_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/010-16%20(Yelena%20Belova).png",
+  shuri_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/011-16%20(Shuri%20Black%20Panther).png",
+  avengers_assemble_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/012-16%20(Avengers%20Assemble%21).png",
+  incursion_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/013-16%20(Incursion).png",
+  vibranium_shield_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/014-16%20(Vibranium%20Shield).png",
+  pym_particles_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/015-16%20(Pym%20Particles).png",
+  latveria_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/016-16%20(Latveria).png",
+  doctor_doom_god_emperor_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/017-16%20(Doctor%20Doom%20God%20Emperor)%20(Secret%20Rare).png",
+  spider_man_raimi_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/018-16%20(Spider-Man%20Raimi)%20(Secret%20Rare).png",
+  wolverine_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/019-16%20(Wolverine)%20(Secret%20Rare).png",
+  battleworld_avd: "https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Special%20Events/Avengers%20Doomsday/020-16%20(Battleworld)%20(Secret%20Rare).png",
   surana_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/028-150%20(Surana%20Base).png',
   surana_ssg_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/029-150%20(Surana%20SSG).png',
   surana_sss_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/030-150%20(Surana%20SSS).png',
@@ -13259,6 +13316,68 @@ const DB={
   //    (isSaiyanChar — Royal Saiyans count). Not targeted (executeInstantEffect).
   rebuild_sadala_bse:{id:'rebuild_sadala_bse',rarity:'common',name:'Rebuild Sadala',color:'green',charName:'Rebuild Sadala',subtypes:['Instant'],type:'instant',race:'Instant',cost:2,atk:0,hp:0,sym:'🏗️',setId:'base_set',cardNumber:'083/150',nextForms:[],
     abilities:[{label:'Raise the Banners',type:'instant',cost:0,text:'Heal 1 on each of your characters. Your Saiyans heal 2 instead.'}],transforms:[]},
+  // ── AVENGERS: DOOMSDAY (event set 'avd', 01–16/16 + Secret Rares 17–20/16) — build 10.74. Event-only (exclusive:'event').
+  //    ASSEMBLE = "you control 3 or more characters" (Heralds don't count) → avdAssembled(p). Every effect targets characters only (never Heralds).
+  doctor_doom_avd:{id:'doctor_doom_avd',rarity:'mythic',name:'Doctor Doom (Doomsday)',charName:'Doctor Doom',type:'herald',race:'Sorcerer Monarch',cost:0,atk:12,hp:13,sym:'☢',subtypes:['Sorcerer','Monarch'],color:'black',keywords:[],setId:'avd',exclusive:'event',cardNumber:'01/16',
+    heraldFlip:null,autoFlip:false,
+    abilities:[
+      {type:'triggered',label:'Doomsday Clock',cost:0,text:'At the start of your turn, if your opponent controls 3 or more characters, deal 1 damage to each of them.'},
+      {type:'activated',label:"Victor's Decree",cost:3,limit:'once_per_turn',text:'Pay 3 Energy: Destroy an opposing character with 3 or less Health. (Once per turn)'}
+    ]},
+  captain_america_sam_avd:{id:'captain_america_sam_avd',rarity:'mythic',name:'Captain America (Sam Wilson)',charName:'Captain America',type:'herald',race:'Human Avenger',cost:0,atk:11,hp:13,sym:'🛡',subtypes:['Human','Avenger'],color:'white',keywords:[],setId:'avd',exclusive:'event',cardNumber:'02/16',
+    heraldFlip:null,autoFlip:false,
+    abilities:[
+      {type:'passive',label:'Rally the Teams',cost:0,text:"While you control 3 or more characters (Heralds don't count), your characters get +1 Attack and +1 Health."},
+      {type:'activated',label:'Ricochet Throw',cost:2,limit:'once_per_turn',text:'Pay 2 Energy: Deal 2 damage to an opposing character, then 1 damage to a different opposing character. (Once per turn)'}
+    ]},
+  thor_avd:{id:'thor_avd',rarity:'legend',name:'Thor',color:'yellow',charName:'Thor',subtypes:['Asgardian','Avenger'],type:'char',race:'Asgardian Avenger',cost:7,atk:9,hp:6,sym:'THOR',setId:'avd',exclusive:'event',cardNumber:'03/16',keywords:[],nextForms:[],
+    abilities:[{label:'Thunderstrike',type:'activated',cost:3,limit:'once_per_turn',text:'Pay 3 Energy: Deal 3 damage to an opposing character and Paralyze it. (Once per turn)'},
+      {label:'Worthy',type:'passive',cost:0,text:"While you control 3 or more characters (Heralds don't count), this card gets +2 Attack."}],transforms:[]},
+  mister_fantastic_avd:{id:'mister_fantastic_avd',rarity:'rare',name:'Mister Fantastic',color:'blue',charName:'Mister Fantastic',subtypes:['Human','Fantastic Four'],type:'char',race:'Human Fantastic Four',cost:5,atk:4,hp:6,sym:'MRF',setId:'avd',exclusive:'event',cardNumber:'04/16',keywords:[],canAttackLocations:true,nextForms:[],
+    abilities:[{label:'Elastic Reach',type:'passive',cost:0,text:'This card can attack Locations.'},
+      {label:'Calculated Plan',type:'activated',cost:2,limit:'every_other_turn',text:'Pay 2 Energy: Look at the top 3 cards of your deck. Put 1 into your hand and the rest on the bottom. (Every other turn)'}],transforms:[]},
+  steve_rogers_avd:{id:'steve_rogers_avd',rarity:'uncommon',name:'Steve Rogers',color:'green',charName:'Steve Rogers',subtypes:['Human','Avenger'],type:'char',race:'Human Avenger',cost:5,atk:4,hp:6,sym:'CAP',setId:'avd',exclusive:'event',cardNumber:'05/16',keywords:['guardian'],nextForms:[],
+    abilities:[{label:'I Can Do This All Day',type:'passive',cost:0,text:'Guardian. At the start of your turn, this card heals 2 damage.'}],transforms:[]},
+  thing_avd:{id:'thing_avd',rarity:'uncommon',name:'The Thing',color:'green',charName:'The Thing',subtypes:['Monster','Fantastic Four'],type:'char',race:'Monster Fantastic Four',cost:5,atk:5,hp:6,sym:'THG',setId:'avd',exclusive:'event',cardNumber:'06/16',keywords:[],nextForms:[],
+    abilities:[{label:'Rock Hide',type:'passive',cost:0,text:'This card takes 1 less damage from each attack.'}],transforms:[]},
+  human_torch_avd:{id:'human_torch_avd',rarity:'common',name:'Human Torch',color:'red',charName:'Human Torch',subtypes:['Human','Fantastic Four'],type:'char',race:'Human Fantastic Four',cost:3,atk:4,hp:3,sym:'TRC',setId:'avd',exclusive:'event',cardNumber:'07/16',keywords:[],nextForms:[],
+    abilities:[{label:'Flame On!',type:'triggered',cost:0,text:'When this card enters your field, deal 1 damage to an opposing character. That character is Burned.'}],transforms:[]},
+  magneto_avd:{id:'magneto_avd',rarity:'rare',name:'Magneto',color:'purple',charName:'Magneto',subtypes:['Mutant','Brotherhood'],type:'char',race:'Mutant Brotherhood',cost:6,atk:6,hp:6,sym:'MAG',setId:'avd',exclusive:'event',cardNumber:'08/16',keywords:[],nextForms:[],
+    abilities:[{label:'Master of Magnetism',type:'activated',cost:3,limit:'every_other_turn',text:'Pay 3 Energy: Move an Equipment from an opposing character to one of your characters. (Every other turn)'},
+      {label:'Magnetic Field',type:'passive',cost:0,text:'Your characters with Equipment attached get +1 Attack.'}],transforms:[]},
+  gambit_avd:{id:'gambit_avd',rarity:'uncommon',name:'Gambit',color:'red',charName:'Gambit',subtypes:['Mutant','X-Men'],type:'char',race:'Mutant X-Men',cost:4,atk:5,hp:3,sym:'GMB',setId:'avd',exclusive:'event',cardNumber:'09/16',keywords:[],nextForms:[],
+    abilities:[{label:'Kinetic Charge',type:'activated',cost:2,limit:'once_per_turn',text:'Pay 2 Energy and discard a card: Deal 3 damage to an opposing character. (Once per turn)'}],transforms:[]},
+  yelena_belova_avd:{id:'yelena_belova_avd',rarity:'common',name:'Yelena Belova',color:'yellow',charName:'Yelena Belova',subtypes:['Human','Spy'],type:'char',race:'Human Spy',cost:2,atk:3,hp:2,sym:'YEL',setId:'avd',exclusive:'event',cardNumber:'10/16',keywords:[],nextForms:[],
+    abilities:[{label:'Red Room Training',type:'triggered',cost:0,text:'When this card attacks a character with higher Attack, it gets +2 Attack for that attack.'}],transforms:[]},
+  shuri_avd:{id:'shuri_avd',rarity:'common',name:'Shuri (Black Panther)',color:'green',charName:'Shuri',subtypes:['Human','Wakandan'],type:'char',race:'Human Wakandan',cost:3,atk:2,hp:5,sym:'SHU',setId:'avd',exclusive:'event',cardNumber:'11/16',keywords:[],nextForms:[],
+    abilities:[{label:'Heart-Shaped Herb',type:'triggered',cost:0,text:'When this card enters your field, heal another one of your characters 3.'}],transforms:[]},
+  avengers_assemble_avd:{id:'avengers_assemble_avd',rarity:'uncommon',name:'Avengers Assemble!',color:'white',charName:'Avengers Assemble!',subtypes:['Instant'],type:'instant',race:'Instant',cost:3,atk:0,hp:0,sym:'🅰',setId:'avd',exclusive:'event',cardNumber:'12/16',nextForms:[],
+    abilities:[{label:'Heroes United',type:'instant',cost:0,text:"Your characters get +1 Attack until end of turn. If you control 3 or more characters (Heralds don't count), they get +2 Attack instead and you draw 1 card."}],transforms:[]},
+  incursion_avd:{id:'incursion_avd',rarity:'rare',name:'Incursion',color:'blue',charName:'Incursion',subtypes:['Instant'],type:'instant',race:'Instant',cost:4,atk:0,hp:0,sym:'🌍',setId:'avd',exclusive:'event',cardNumber:'13/16',nextForms:[],
+    abilities:[{label:'Worlds Collide',type:'instant',cost:0,text:"Choose an opposing character with cost 5 or less. Take it off the field and put it back into your opponent's hand. Any Equipment on it is discarded. If your opponent controls 3 or more characters, choose up to two characters instead."}],transforms:[]},
+  vibranium_shield_avd:{id:'vibranium_shield_avd',rarity:'common',name:'Vibranium Shield',color:'white',charName:'Vibranium Shield',subtypes:['Equipment'],type:'equipment',persistent:true,race:'Equipment',cost:2,atk:0,hp:0,sym:'🛡',setId:'avd',exclusive:'event',cardNumber:'14/16',
+    abilities:[{label:'Unyielding Alloy',type:'passive',cost:0,text:'The equipped character gets +2 Health. If it would be destroyed, discard this card instead. It stays in play with 1 Health.'}],transforms:[]},
+  pym_particles_avd:{id:'pym_particles_avd',rarity:'common',name:'Pym Particles',color:'purple',charName:'Pym Particles',subtypes:['Equipment'],type:'equipment',persistent:true,race:'Equipment',cost:2,atk:0,hp:0,sym:'🔬',setId:'avd',exclusive:'event',cardNumber:'15/16',
+    abilities:[{label:'Growth Spurt',type:'activated',cost:1,limit:'once_per_turn',text:'Pay 1 Energy: The equipped character gets +2 Attack until end of turn. (Once per turn)'},
+      {label:'Quantum Shrink',type:'activated',cost:1,limit:'once_per_turn',text:"Pay 1 Energy: The equipped character can't be targeted by your opponent's abilities or Instants until your next turn. (Once per turn)"}],transforms:[]},
+  latveria_avd:{id:'latveria_avd',rarity:'rare',name:'Latveria',color:'black',charName:'Latveria',subtypes:['Location','Kingdom'],type:'location',race:'Kingdom',cost:5,atk:0,hp:7,sym:'🏰',canBeAttackedBy:[],setId:'avd',exclusive:'event',cardNumber:'16/16',
+    abilities:[{label:'Iron Dominion',type:'triggered',cost:0,text:'Once per turn, when an opposing character is destroyed, draw 1 card.'}],transforms:[]},
+  doctor_doom_god_emperor_avd:{id:'doctor_doom_god_emperor_avd',rarity:'secret',secretRare:true,name:'Doctor Doom (God Emperor)',charName:'Doctor Doom',type:'herald',race:'Sorcerer Monarch',cost:0,atk:13,hp:14,sym:'👑',subtypes:['Sorcerer','Monarch'],color:'black',colors:['black','purple'],keywords:[],setId:'avd',exclusive:'event',eventSecret:'avd',cardNumber:'17/16',
+    heraldFlip:null,autoFlip:false,
+    abilities:[
+      {type:'passive',label:'Emperor of All Worlds',cost:0,text:'While you control a Location, your characters get +1 Attack and +1 Health. If that Location is Latveria, they get +2 Attack and +2 Health instead.'},
+      {type:'activated',label:'Multiversal Decree',cost:5,limit:'every_other_turn',text:'Pay 5 Energy: Destroy an opposing character with 4 or less Health. (Every other turn)'}
+    ]},
+  spider_man_raimi_avd:{id:'spider_man_raimi_avd',rarity:'secret',secretRare:true,name:'Spider-Man (Raimi)',color:'yellow',charName:'Spider-Man',subtypes:['Human','Spider'],type:'char',race:'Human Spider',cost:6,atk:5,hp:4,sym:'🕷',setId:'avd',exclusive:'event',eventSecret:'avd',cardNumber:'18/16',keywords:['burst_speed'],nextForms:[],
+    abilities:[{label:'Tingling Senses',type:'passive',cost:0,keyword:'burst_speed',text:'Burst Speed.'},
+      {label:'Thwip Shot',type:'activated',cost:2,limit:'every_other_turn',text:'Pay 2 Energy: Paralyze an opposing character. (Every other turn)'},
+      {label:'True Last Stand',type:'passive',cost:0,text:"While this is the only character you control (Heralds don't count), it gets +2 Attack and +3 Health and can't be destroyed by your opponent's abilities."}],transforms:[]},
+  wolverine_avd:{id:'wolverine_avd',rarity:'secret',secretRare:true,name:'Wolverine',color:'red',charName:'Wolverine',subtypes:['Mutant','X-Men'],type:'char',race:'Mutant X-Men',cost:5,atk:6,hp:5,sym:'🐺',setId:'avd',exclusive:'event',eventSecret:'avd',cardNumber:'19/16',keywords:['regeneration'],nextForms:[],
+    abilities:[{label:'Healing Factor',type:'passive',cost:0,keyword:'regeneration',text:'Regeneration.'},
+      {label:'Berserker Rage',type:'triggered',cost:0,text:"Whenever this card takes damage and isn't destroyed, it gets +2 Attack until the end of your next turn."}],transforms:[]},
+  battleworld_avd:{id:'battleworld_avd',rarity:'secret',secretRare:true,name:'Battleworld',color:'black',colors:['black','green'],charName:'Battleworld',subtypes:['Location','Patchwork World'],type:'location',race:'Patchwork World',cost:6,atk:0,hp:8,sym:'🌐',canBeAttackedBy:[],setId:'avd',exclusive:'event',eventSecret:'avd',cardNumber:'20/16',
+    abilities:[{label:'Domains Collide',type:'triggered',cost:0,text:'At the start of your turn, choose one: your characters get +1 Attack until end of turn, or heal 2 damage from each of your characters.'},
+      {label:"Under Doom's Rule",type:'passive',cost:0,text:"While you control a Doctor Doom Herald, this card can't be destroyed by your opponent's abilities or Instants."}],transforms:[]},
   // ── HOLD THE LINE (087/150) — build 10.73. White Common Instant (charge on confirm). Choose one of your characters → paid →
   //    fc._holdLine = G.turn: killCard leaves it at 1 Health instead of destroying it for the rest of this turn (damage, destroy effects,
   //    lost bonus Health…). Sacrifices aren't destruction (doSacrifice doesn't go through killCard).
@@ -15086,6 +15205,7 @@ function reapplyCarry(fc,list){ fc.carry=[]; (list||[]).forEach(e=>grantCarry(fc
 function tempStatDelta(f){ let a=0,h=0;
   a+=(f._webSling||0)+(f._riseImp||0); // 🕷 Spider-Man (Imperfects)
   a+=(f._beer||0); // 🍺 Virora's Beer
+  a+=(f._avdAtk||0); // AVD (build 10.74): Heroes United · Domains Collide · Growth Spurt
   a+=(f._henshin||0); // 🎬 Viewtiful Joe
   a+=(f._haunt||0); // 🌑 Nightmare Korra
   a+=(f._ironFist||0)+(f._avState||0)+(f._bloodRite||0)+(f._rampage||0)+((f._flame&&f._flame.amt)||0)+(f.krhAtk||0)+(f.ssbAtkBuff||0)+(f._aeth||0)+(f._stonePow||0)+(f._dcmd||0);
@@ -15127,7 +15247,7 @@ function primalBreakerRoll(afc){
 // SEISMIC SENSE (Toph): her attacks ignore Guardian, Godly Evasion / Velocity Blitz tolls and dodge flips (Godly Reflexes, Godly Movement).
 function seismicSense(fc){ return !!(fc&&hasAbilityLabel(fc,'Seismic Sense')); }
 // EQUIPMENT REMOVAL (Metalbending): what one copy of an Equipment gave (attach bonuses in _applyEquipCore), so taking it off removes it.
-const EQUIP_GIVES={stormstride_anklets_bse:[1,0],royal_court_signet_bse:[1,2],ember_knuckle_wraps_bse:[1,0],sparring_weights_bse:[0,2],void_rift_shard_bse:[1,0],aquatic_hearth:[0,5],destroyers_gift:[5,12],crystal_73:[0,5],wca_overdrive_belt_promo:[2,3],void_crystal_bse:[2,2],the_dark_hold_bse:[3,0],potara_earrings_bse:[1,1],twin_soul_bands_test:[1,1],infinity_gauntlet_promo:[1,2],infinity_stones_promo:[2,2]};
+const EQUIP_GIVES={vibranium_shield_avd:[0,2],pym_particles_avd:[0,0],stormstride_anklets_bse:[1,0],royal_court_signet_bse:[1,2],ember_knuckle_wraps_bse:[1,0],sparring_weights_bse:[0,2],void_rift_shard_bse:[1,0],aquatic_hearth:[0,5],destroyers_gift:[5,12],crystal_73:[0,5],wca_overdrive_belt_promo:[2,3],void_crystal_bse:[2,2],the_dark_hold_bse:[3,0],potara_earrings_bse:[1,1],twin_soul_bands_test:[1,1],infinity_gauntlet_promo:[1,2],infinity_stones_promo:[2,2]};
 function removeEquipFrom(p, fc, eqId, why){
   const i=(fc.attachments||[]).indexOf(eqId); if(i<0) return false;
   let g=EQUIP_GIVES[eqId];
@@ -15653,6 +15773,9 @@ function fxEffectsOf(fc){
   if(fc._heatAbs>0) cond('🔥','Heat Absorption','+'+fc._heatAbs+' Attack until the end of this turn.',null);
   if(fc._weights>0) cond('🏋','Drop the Weights','+'+fc._weights+' Attack until the end of this turn.',null);   // build 10.68
   if(fc._primalOff>0) cond('🩸','Primal Offering','+'+fc._primalOff+' Attack until the end of this turn.',null);   // build 10.71
+  if(fc._avdAtk>0) cond('⚔','Until end of turn','+'+fc._avdAtk+' Attack until the end of this turn.',null);   // build 10.74
+  if(fc._pymWard) cond('🔬','Quantum Shrink',"Can't be targeted by opposing abilities or Instants until its owner's next turn.",null);   // build 10.74
+  if(fc._berserk>0) cond('🐺','Berserker Rage',"+2 Attack until the end of its controller's next turn.",null);   // build 10.74
   if(fc._holdLine!=null&&typeof G!=='undefined'&&G&&fc._holdLine===holdLineKey()) cond('🛡','Hold the Line',"Can't be destroyed this turn — if it would be, it stays at 1 Health.",null);   // build 10.73
   if(fc._fury>0) cond('🐾',fc._furyL||'Fury','−'+fc._fury+' Attack until the end of this turn.',null);
   if(fc._theftDn>0) cond('🐾','Primal Theft','Its Attack was stolen: −'+fc._theftDn+' until the end of this turn.',byLabel('Primal Theft'));
@@ -15863,6 +15986,17 @@ function recalcPassives(){
       // field (never below 0 Attack, so the number comes back exactly when the Confusion ends).
       if(fc!==pl.herald&&statusActive(fc,'confuse')) hocEnemies(p).forEach(op=>(G.players[op]?.field||[]).filter(f=>hasAbilityLabel(f,'Naughty List')).forEach(f=>{
         const _room=Math.max(0,(fc.currentATK||0)-prevA+addA); if(_room>0) add(-1,0,f.cid,'Naughty List',f.uid); }));
+      // ── AVENGERS: DOOMSDAY (build 10.74) — Heralds never get these.
+      if(fc!==pl.herald){
+        const _avdN=pl.field.filter(f=>DB[f.cid]&&isChar(DB[f.cid])).length;   // characters you control (Heralds aren't on the field)
+        if(_avdN>=3&&pl.herald&&!pl.herald.broken&&hasAbilityLabel(pl.herald,'Rally the Teams')) add(1,1,pl.herald.cid,'Rally the Teams',pl.herald.uid);
+        if(_avdN>=3&&abils.some(a=>a.label==='Worthy')) add(2,0,fc.cid,'Worthy',fc.uid);
+        if(hasEquipmentAttached(fc)) pl.field.filter(f=>isChar(DB[f.cid])&&hasAbilityLabel(f,'Magnetic Field')).forEach(f=>add(1,0,f.cid,'Magnetic Field',f.uid));
+        if(pl.herald&&!pl.herald.broken&&hasAbilityLabel(pl.herald,'Emperor of All Worlds')){ const _locs=pl.field.filter(f=>isLoc(DB[f.cid]));
+          if(_locs.length){ const _lat=_locs.some(f=>f.cid==='latveria_avd'); add(_lat?2:1,_lat?2:1,pl.herald.cid,'Emperor of All Worlds',pl.herald.uid); } }
+        if(abils.some(a=>a.label==='True Last Stand')&&_avdN===1) add(2,3,fc.cid,'True Last Stand',fc.uid);
+        if(abils.some(a=>a.label==='Berserker Rage')&&(fc._berserk||0)>0) add(2,0,fc.cid,'Berserker Rage',fc.uid);
+      }
       // Apply delta to current stats
       const deltaA=addA-prevA, deltaH=addH-prevH;
       fc.passiveAtk=addA; fc.passiveHp=addH; fc.passiveSrc=src;
@@ -16760,7 +16894,7 @@ function refractionSurge(r){
 }
 function refractRisk(t){ // CPU: counter damage an attacker should expect from hitting t
   const q=_fcOwner(t); if(q==null) return 0; const n=(G.players[q].field||[]).filter(f=>isChar(DB[f.cid])&&hasAbilityLabel(f,'Refraction Surge')).length; if(!n) return 0;
-  const red=(t._prismShield>0)||(t.nullify>0)||['Inferno Ward','Diamond Calm',"Titan's Armor"].some(l=>hasAbilityLabel(t,l))||(hasAbilityLabel(t,'Spider-Sense')&&t._spiderTurn!==_braceTurnKey())||(hasAbilityLabel(t,'Azure Afterimage')&&t._azureTurn!==_braceTurnKey());
+  const red=(t._prismShield>0)||(t.nullify>0)||['Inferno Ward','Diamond Calm',"Titan's Armor",'Rock Hide'].some(l=>hasAbilityLabel(t,l))||(hasAbilityLabel(t,'Spider-Sense')&&t._spiderTurn!==_braceTurnKey())||(hasAbilityLabel(t,'Azure Afterimage')&&t._azureTurn!==_braceTurnKey());
   return red?2*n:0;
 }
 function tickPrismBarrier(p){
@@ -16772,7 +16906,7 @@ function dealDamage(tp,tuid,amt){
   const c=DB[fc.cid];if(!c)return;
   if(isChar(c)&&statusActive(fc,'burn')){ const _s=_dmgSourceFc(tuid); if(_s&&String(_s.uid)!==String(tuid)&&hasAbilityLabel(_s,'Inferno Fist')){ amt+=2; log(`🔥 Inferno Fist: +2 damage to the Burned ${c.name}.`,'dmg'); } } // Red She-Hulk
   if(isSaiyanChar(c)){ const _an=archNemesisBonus(tp,tuid); if(_an>0){ amt+=_an; log(`🌀 Arch-Nemesis: +${_an} damage to ${c.name} (Saiyan).`,'dmg'); } } // Vildrex
-  let dmg=isChar(c)?Math.max(0,amt-(fc.nullify||0)-(hasAbilityLabel(fc,'Inferno Ward')?1:0)-(hasAbilityLabel(fc,'Diamond Calm')?2:0)-((hasAbilityLabel(fc,'Half-Divine')&&_dmgSrcIsGod(tuid))?2:0)-((hasAbilityLabel(fc,"Titan's Armor")&&typeof _fxCtx!=='undefined'&&_fxCtx&&_fxCtx.combat)?1:0)):amt; // Inferno Ward (Crystora) −1 · Diamond Calm (Crystora SSBM) −2 · Half-Divine (Asa) −2 vs Gods
+  let dmg=isChar(c)?Math.max(0,amt-(fc.nullify||0)-(hasAbilityLabel(fc,'Inferno Ward')?1:0)-(hasAbilityLabel(fc,'Diamond Calm')?2:0)-((hasAbilityLabel(fc,'Half-Divine')&&_dmgSrcIsGod(tuid))?2:0)-(((hasAbilityLabel(fc,"Titan's Armor")||hasAbilityLabel(fc,'Rock Hide'))&&typeof _fxCtx!=='undefined'&&_fxCtx&&_fxCtx.combat)?1:0)):amt; // Inferno Ward (Crystora) −1 · Diamond Calm (Crystora SSBM) −2 · Half-Divine (Asa) −2 vs Gods
   if(G._pierceHit&&isChar(c)&&dmg<amt){ log(`💥 Primal Breaker ignores ${c.name}'s damage reduction (${amt}).`,'dmg'); dmg=amt; } // Tynie (Primal Destroyer)
   if(isChar(c)&&dmg>0&&fc._henshinTurn){ const _hs=_dmgSourceFc(tuid), _ho=_hs?_fcOwner(_hs):null; // 🎬 Henshin-a-go-go, Baby!
     if(_hs&&_ho!=null&&_ho!==tp&&isChar(DB[_hs.cid])&&!(G.is2v2&&typeof teamOf==='function'&&teamOf(_ho)===teamOf(tp))){ log(`🎬 Henshin: ${DB[_hs.cid]?.name} can't damage ${c.name} this turn.`,'gain'); dmg=0; } }
@@ -16844,6 +16978,7 @@ function dealDamage(tp,tuid,amt){
     } else { killCard(tp,fc); }
   }
   if(isChar(c)&&dmg>0&&fc.currentHP>0&&hasAbilityLabel(fc,'Legendary Escalation')&&(G.players[tp]?.field||[]).some(f=>f.uid===fc.uid)) escalationBank(fc); // 💥 Keon
+  if(isChar(c)&&dmg>0&&fc.currentHP>0&&hasAbilityLabel(fc,'Berserker Rage')&&(G.players[tp]?.field||[]).some(f=>f.uid===fc.uid)) avdBerserk(tp,fc); // 🐺 Wolverine (build 10.74)
   if(_refr) refractionSurge(_refr); // 🔷 Crystal (SSJ2)
 }
 
@@ -16858,10 +16993,110 @@ function devouringDark(p, fc){
 }
 // build 10.73 · HOLD THE LINE: the turn it's played in (1v1 G.turn counts every turn; 2v2 counts rounds, so add the seat).
 function holdLineKey(){ return (G&&G.is2v2)?G.turn+':'+(G.turnIndex||0):String(G?G.turn:0); }
+// ══ AVENGERS: DOOMSDAY (event set 'avd', build 10.74) ══
+function avdChars(p){ return (G.players[p]?.field||[]).filter(f=>DB[f.cid]&&isChar(DB[f.cid])); }   // characters you control (Heralds aren't on the field)
+function avdAssembled(p){ return avdChars(p).length>=3; }
+function avdFoes(p,pred){ const o=[]; hocEnemies(p).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ if(DB[f.cid]&&isChar(DB[f.cid])&&(!pred||pred(f))) o.push({fc:f,p:op}); })); return o; }
+function avdIsFoe(a,b){ return a!=null&&b!=null&&a!==b&&!(G.is2v2&&typeof teamOf==='function'&&teamOf(a)===teamOf(b)); }
+function avdDoomHerald(p){ const h=G.players[p]?.herald; return !!(h&&!h.broken&&/^Doctor Doom\b/i.test(DB[h.cid]?.name||'')); }
+// What is destroying something right now: an Instant, an ability (activated / triggered / entry), or nothing (an attack, the turn itself).
+function avdKillSource(){ const x=(typeof _fxCtx!=='undefined')?_fxCtx:null; if(!x||x.combat||x.turn||!x.cid||!DB[x.cid]) return null;
+  if(DB[x.cid].type==='instant') return {kind:'instant',owner:G.activePlayer};
+  let o=null; try{ const f=(x.uid!=null&&typeof fxFindFc==='function')?fxFindFc(x.uid):null; o=f?fxOwnerOf(f):null; }catch(e){}
+  return {kind:'ability',owner:o!=null?o:G.activePlayer}; }
+function avdLastStand(fc,p){ return !!fc&&hasAbilityLabel(fc,'True Last Stand')&&avdChars(p).length===1&&avdChars(p)[0]===fc; }
+// killCard replacement effects. true = it isn't destroyed.
+function avdKillPrevent(p,fc){
+  const c=DB[fc.cid]; if(!c) return false;
+  // VIBRANIUM SHIELD — Unyielding Alloy (any source): the Shield is discarded instead; the character stays with 1 Health (its +2 Health goes too).
+  if(isChar(c)&&(fc.attachments||[]).includes('vibranium_shield_avd')&&!(typeof isEquipHexed==='function'&&isEquipHexed(fc,'vibranium_shield_avd'))){
+    fc.attachments.splice(fc.attachments.indexOf('vibranium_shield_avd'),1); G.players[p].discard.push('vibranium_shield_avd'); fc.hpBonus=(fc.hpBonus||0)-2; fc.currentHP=1;
+    log(`🛡 Unyielding Alloy: Vibranium Shield breaks instead — ${c.name} stays in play with 1 Health.`,'gain');
+    if(typeof recalcPassives==='function') recalcPassives(); if(typeof renderAll==='function') renderAll(); return true; }
+  const src=avdKillSource();
+  // SPIDER-MAN (RAIMI) — True Last Stand: while he's your only character, your opponent's abilities can't destroy him (Instants and attacks can).
+  if(isChar(c)&&src&&src.kind==='ability'&&avdIsFoe(src.owner,p)&&avdLastStand(fc,p)){
+    fc.currentHP=Math.max(1,fc.currentHP||0); log(`🕷 True Last Stand: ${c.name} stands alone — ${pname(src.owner)}'s ability can't destroy him.`,'gain'); if(typeof renderAll==='function') renderAll(); return true; }
+  // BATTLEWORLD — Under Doom's Rule: with a Doctor Doom Herald, your opponent's abilities and Instants can't destroy it (attacks can).
+  if(isLoc(c)&&src&&avdIsFoe(src.owner,p)&&hasAbilityLabel(fc,"Under Doom's Rule")&&avdDoomHerald(p)){
+    fc.currentHP=Math.max(1,fc.currentHP||0); log(`🌐 Under Doom's Rule: Battleworld can't be destroyed by ${pname(src.owner)}'s ${src.kind==='instant'?'Instant':'ability'} while Doom rules.`,'gain'); if(typeof renderAll==='function') renderAll(); return true; }
+  return false;
+}
+// LATVERIA — Iron Dominion: once per turn (each Latveria), when an opposing character is destroyed, its controller draws 1.
+function avdOnDestroyed(p,fc){
+  const c=DB[fc.cid]; if(!c||!isChar(c)||c.type==='herald') return;
+  [1,2,3,4].forEach(q=>{ const Q=G.players[q]; if(!Q||!avdIsFoe(q,p)) return;
+    (Q.field||[]).filter(l=>isLoc(DB[l.cid])&&hasAbilityLabel(l,'Iron Dominion')&&!(typeof isLocationFrozen==='function'&&isLocationFrozen(l))&&l._latKey!==_braceTurnKey()).forEach(l=>{
+      l._latKey=_braceTurnKey(); drawCard(q); log(`🏰 Iron Dominion: ${c.name} falls — ${pname(q)} draws 1 card (Latveria).`,'gain'); }); });
+}
+// WOLVERINE — Berserker Rage: hit and still standing → +2 Attack (recalcPassives) until the end of his controller's next turn. Refreshes, never stacks.
+function avdBerserk(tp,fc){ const was=fc._berserk||0; fc._berserk=Math.max(was,G.activePlayer===tp?2:1);
+  if(!was){ log(`🐺 Berserker Rage: ${DB[fc.cid]?.name} survives and gets +2 Attack until the end of ${pname(tp)}'s next turn!`,'gain'); if(typeof recalcPassives==='function') recalcPassives(); } }
+// "Until end of turn" Attack (Heroes United, Domains Collide, Growth Spurt): fc._avdAtk, cleared in endTurnFx.
+function avdTempAtk(f,n){ f._avdAtk=(f._avdAtk||0)+n; f.currentATK=(f.currentATK||0)+n; f.atkBonus=(f.atkBonus||0)+n; }
+// INCURSION: back to its owner's hand — fresh (damage and statuses gone), Equipment to the discard pile, a token just vanishes.
+function avdBounce(op,f,label){ const P=G.players[op]; if(!P||!P.field.some(x=>x.uid===f.uid)) return false; const d=DB[f.cid]||{};
+  P.field=P.field.filter(x=>x.uid!==f.uid); (f.attachments||[]).forEach(id=>P.discard.push(id)); if(typeof fusionLeaves==='function') try{ fusionLeaves(P,f); }catch(e){}
+  if(d.isToken){ log(`🌍 ${label}: ${d.name||'The token'} is swept into another world and vanishes.`,'dmg'); return true; }
+  const back=[f.cid]; if(f.fusion){ (f.fusion.cards||[]).forEach(c=>{ if(c!==f.cid&&DB[c]) back.push(c); }); (f.fusion.mats||[]).forEach(m=>{ if(m&&DB[m.cid]) back.push(m.cid); }); }
+  back.forEach((cid,i)=>{ const h=newFC(cid); if(h){ if(i===0) h.variant=f.variant||'none'; P.hand.push(h); } });
+  log(`🌍 ${label}: ${d.name} is pulled back to ${pname(op)}'s hand${(f.attachments||[]).length?' — its Equipment goes to the discard pile':''}.`,'dmg');
+  if(typeof checkHandLimit==='function') checkHandLimit(op); return true; }
+// MAGNETO: take an Equipment off one character (stats come off, nothing is discarded) and attach it to another.
+function avdDetachEquip(f,eqId){ const i=(f.attachments||[]).indexOf(eqId); if(i<0) return false; let g=EQUIP_GIVES[eqId];
+  if(!g){ const n=f.attachments.filter(a=>a===eqId).length||1; const L=(typeof fxEquipGives==='function')?fxEquipGives(f,eqId):{atk:0,hp:0}; g=[Math.round((L.atk||0)/n),Math.round((L.hp||0)/n)]; }
+  let a=g[0]||0, h=g[1]||0; if(eqId==='crystal_73') f.nullify=Math.max(0,(f.nullify||0)-1);
+  if(typeof INF_G!=='undefined'&&(eqId===INF_G||eqId===INF_S)&&f._infBond){ f._infBond=false; a+=2; h+=2; }
+  f.attachments.splice(i,1); const ra=Math.min(a,Math.max(0,f.currentATK||0)); f.currentATK=(f.currentATK||0)-ra; f.atkBonus=(f.atkBonus||0)-a; f.hpBonus=(f.hpBonus||0)-h; f.currentHP=(f.currentHP||0)-h; return true; }
+function avdMoveEquip(ap,op,from,eqId,to,src){
+  if(!G.players[op]?.field.includes(from)||!(from.attachments||[]).includes(eqId)||!G.players[ap]?.field.includes(to)){ renderAll(); return; }
+  const _fx=(typeof fxPush==='function')?fxPush(src.cid,'Master of Magnetism',src.uid):null;
+  try{ avdDetachEquip(from,eqId); applyEquip(to,DB[eqId]); if(!to.attachments) to.attachments=[]; to.attachments.push(eqId);
+    log(`🧲 Master of Magnetism: ${DB[eqId].name} is torn off ${DB[from.cid].name} and flies to ${DB[to.cid].name}!`,'gain');
+    if(typeof fxEquip==='function') setTimeout(()=>fxEquip(eqId,to.uid,ap),0);
+    if((from.currentHP||0)<=0&&G.players[op].field.includes(from)){ log(`${DB[from.cid].name} loses its bonus Health and has none left.`,'death'); killCard(op,from); } }
+  finally{ if(typeof fxPop==='function') fxPop(_fx); }
+  if(typeof recalcPassives==='function') recalcPassives(); renderAll(); if(typeof checkWin==='function') checkWin(); }
+// Start of a player's turn: Doomsday Clock, I Can Do This All Day, Domains Collide.
+function avdTurnStart(player){
+  const pl=G.players[player]; if(!pl) return; const h=pl.herald;
+  if(h&&!isHeraldBroken(h)&&hasAbilityLabel(h,'Doomsday Clock')){
+    const hits=[]; hocEnemies(player).forEach(op=>{ const ch=avdChars(op); if(ch.length>=3) ch.forEach(f=>hits.push({p:op,uid:f.uid})); });
+    if(hits.length){ log(`🕰 Doomsday Clock: the hour strikes — 1 damage to each of ${hits.length} opposing characters!`,'dmg');
+      const _fx=(typeof fxPush==='function')?fxPush(h.cid,'Doomsday Clock',h.uid):null;
+      try{ hits.forEach(t=>dealDamage(t.p,t.uid,1)); } finally{ if(typeof fxPop==='function') fxPop(_fx); } }
+  }
+  pl.field.filter(f=>isChar(DB[f.cid])&&hasAbilityLabel(f,'I Can Do This All Day')).forEach(f=>{
+    const _fx=(typeof fxPush==='function')?fxPush(f.cid,'I Can Do This All Day',f.uid):null; let n=0;
+    try{ n=healFc(f,2); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+    if(n>0) log(`🛡 I Can Do This All Day: ${DB[f.cid].name} heals ${n}.`,'gain'); });
+  pl.field.filter(l=>isLoc(DB[l.cid])&&hasAbilityLabel(l,'Domains Collide')&&!(typeof isLocationFrozen==='function'&&isLocationFrozen(l))).forEach(l=>avdDomainsCollide(player,l));
+}
+function avdDomainsCollide(player,l){
+  if(!avdChars(player).length) return;
+  const doAtk=()=>{ const m=avdChars(player); if(!m.length) return; const _fx=(typeof fxPush==='function')?fxPush(l.cid,'Domains Collide',l.uid):null;
+    try{ m.forEach(f=>avdTempAtk(f,1)); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+    log(`🌐 Domains Collide: ${pname(player)}'s characters get +1 Attack until end of turn.`,'gain'); renderAll(); };
+  const doHeal=()=>{ const _fx=(typeof fxPush==='function')?fxPush(l.cid,'Domains Collide',l.uid):null; let n=0;
+    try{ avdChars(player).forEach(f=>{ n+=healFc(f,2); }); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+    log(`🌐 Domains Collide: ${pname(player)}'s characters heal ${n?n+' in all':'nothing (nobody was hurt)'}.`,'gain'); renderAll(); };
+  const hurt=()=>avdChars(player).reduce((n,f)=>n+Math.min(2,Math.max(0,aiMaxHP(f)-(f.currentHP||0))),0);
+  if(seqIsLocalHuman(player)&&!G._aiAuto) seqAbility(player,l.cid,'Domains Collide',null,{kind:'START OF TURN'},()=>{ const hh=hurt();
+    seqChoose('🌐 Domains Collide','Battleworld — choose one for this turn.',[{label:'+1 Attack',sub:'Your characters get +1 Attack until end of turn',val:'atk'},
+      {label:'Heal 2',sub:'Heal 2 damage from each of your characters'+(hh?` (${hh} to heal)`:' (nobody is hurt)'),val:'heal'}],(v)=>(v==='heal'?doHeal:doAtk)(),()=>doAtk()); });
+  else (hurt()>=3?doHeal:doAtk)();
+}
+// CPU picks
+function avdAiKillable(f,p,by){ return !(f.attachments||[]).includes('vibranium_shield_avd')&&!(f._holdLine!=null&&typeof holdLineKey==='function'&&f._holdLine===holdLineKey())&&!avdLastStand(f,p); }
+function avdAiFoes(ap,list){ const pool=list.filter(x=>!hasDrunkenStance(x.fc)&&!spaceShielded(x.fc)&&tollAffordable(ap,x.fc)); return pool; }
+function avdAiDamagePick(ap,list,n){ const P=avdAiFoes(ap,list); if(!P.length) return null; const kill=x=>(x.fc.currentHP||0)<=Math.max(0,n-(x.fc.nullify||0))&&avdAiKillable(x.fc,x.p)?1:0;
+  return P.slice().sort((a,b)=>(kill(b)-kill(a))||(aiFcValue(b.fc)-aiFcValue(a.fc)))[0]; }
+function avdAiBounceValue(f){ return aiFcValue(f)+(f.attachments||[]).length*3+(DB[f.cid]?.isToken?-4:0)+(f.turnPlayed>=G.turn-1?2:0); }
 function killCard(p,fc){
   const c=DB[fc.cid];if(!c)return;
   if(!G.players[p]||!G.players[p].field.some(f=>f.uid===fc.uid)) return; // already gone (no double Prize / Energy)
   if(isChar(c)&&fc._holdLine!=null&&fc._holdLine===holdLineKey()){ fc.currentHP=1; log(`🛡 Hold the Line: ${c.name} can't be destroyed this turn — it stays at 1 Health.`,'gain'); if(typeof renderAll==='function') renderAll(); return; }   // build 10.73
+  if(typeof avdKillPrevent==='function'&&avdKillPrevent(p,fc)) return;   // build 10.74: Vibranium Shield · True Last Stand · Under Doom's Rule
   if(typeof emCpuOnKill==='function') try{ emCpuOnKill(p,c); }catch(e){}
   if(G.arcade&&typeof arcOnKill==='function') try{ arcOnKill(p,c); }catch(e){}   // build 10.59: Arcade lines
   // FINAL VERDICT (The Last Magistrate, build 10.20): a character it destroys in battle goes to the Rift instead of the discard pile.
@@ -16890,6 +17125,7 @@ function killCard(p,fc){
   triggerInevitable(fc); // ♾ Thanos
   msKill(p,fc); // end-of-match stats
   devouringDark(p, fc);
+  if(typeof avdOnDestroyed==='function') try{ avdOnDestroyed(p,fc); }catch(e){ console.warn('[Iron Dominion]',e); }   // 🏰 Latveria (build 10.74)
   if(hasAbilityLabel(fc,'The Horde Rises')) createZombieTokens(p,2,'The Horde Rises');
   if(hasAbilityLabel(fc,'Twin Bond')) twinBondSearch(p); // Pavi & Nisha
   if(typeof SFX!=='undefined')SFX.death();
@@ -18113,6 +18349,7 @@ function executeCombatDamage(ap,auid,dp,duid){
   if(!_pierce) atkDmg=applyWaterStance(dfc, afc, atkDmg); // 🌊 Nisha: an attack on her is 3 weaker (Primal Breaker ignores it)
   // ☀️ SUN'S JUDGMENT (Falcore): its attack on a Paralyzed character deals +2.
   // 🟣 VIOLET FIST (Iyana, build 10.70): her attack on a Paralyzed character is +3.
+  if(hasAbilityLabel(afc,'Red Room Training')&&(dfc.currentATK||0)>(afc.currentATK||0)){ atkDmg+=2; log(`🕶 Red Room Training: ${DB[afc.cid]?.name} goes after the stronger ${DB[dfc.cid]?.name} — +2!`,'dmg'); }   // build 10.74 · Yelena
   if(hasAbilityLabel(afc,'Violet Fist')&&statusActive(dfc,'paralyze')){ atkDmg+=3; log(`🟣 Violet Fist: ${DB[afc.cid]?.name} finds the Paralyzed ${DB[dfc.cid]?.name}'s fault line — +3!`,'dmg'); }
   if(hasAbilityLabel(afc,"Sun's Judgment")&&statusActive(dfc,'paralyze')){ atkDmg+=2; log(`☀️ Sun's Judgment: ${DB[afc.cid]?.name} strikes the Paralyzed ${DB[dfc.cid]?.name} for +2!`,'dmg'); }
   // 💥 LEGENDARY ESCALATION (Keon): the banked bonus goes into this attack, then it's spent.
@@ -18623,7 +18860,7 @@ function hasGodlyEvasion(fc){
 // (no toll, absolute). Attacks are NOT restricted by it.
 function hasDrunkenStance(fc){
   const c=DB[fc.cid];
-  return hasAbilityLabel(fc,'Drunken Stance') || !!(fc&&fc._frostWard) || !!(fc&&fc._hopWard); // 🌀 Rick Sanchez's Dimension Hop (build 10.67) too // ❄ Glacynth Fruit's Frostbloom Ward (build 10.42) works the same way until its owner's next turn
+  return hasAbilityLabel(fc,'Drunken Stance') || !!(fc&&fc._frostWard) || !!(fc&&fc._hopWard) || !!(fc&&fc._pymWard);   // 🔬 Pym Particles' Quantum Shrink (build 10.74): abilities AND Instants (the picker blocks both) // 🌀 Rick Sanchez's Dimension Hop (build 10.67) too // ❄ Glacynth Fruit's Frostbloom Ward (build 10.42) works the same way until its owner's next turn
 }
 // Returns true if attackerPlayer may target targetFc, paying the 2⚡ toll if
 // Godly Evasion applies. Charges + logs when paid; returns false if unaffordable.
@@ -19282,6 +19519,14 @@ function executeInstantEffect(p, cardId){
       log(`🥧 Shared Slices: ${k?k+' of '+pname(p)+"'s characters heal up to "+n:'nobody needed healing'}${n===3?' (Harvest)':''}.`,'gain');
       break;
     }
+    case 'avengers_assemble_avd': {   // build 10.74: Heroes United — +1 Attack until end of turn; assembled (3+ characters): +2 instead and draw 1
+      const mine=avdChars(p); const big=mine.length>=3, n=big?2:1;
+      if(!mine.length){ log('🅰 Heroes United: no characters to rally.','info'); break; }
+      mine.forEach(f=>avdTempAtk(f,n));
+      log(`🅰 Heroes United: ${pname(p)}'s ${mine.length} character${mine.length===1?'':'s'} get +${n} Attack until end of turn${big?' — Avengers, assemble!':''}`,'gain');
+      if(big){ drawCard(p); log(`🅰 Heroes United: ${pname(p)} draws 1 card.`,'gain'); }
+      break;
+    }
     case 'rebuild_sadala_bse': {   // build 10.60: Raise the Banners
       let k=0, t=0;
       pl.field.filter(f=>isChar(DB[f.cid])).forEach(f=>{ const h=healFc(f,isSaiyanChar(DB[f.cid])?2:1); if(h>0){ k++; t+=h; } });
@@ -19526,6 +19771,28 @@ function onHandClick(p,uid,fc){
       else { const v=aiVoidToll(p); const t=v?v.uid:mine().slice().sort((a,b)=>aiFcValue(a)-aiFcValue(b))[0].uid; pay(t); }
       return;
     }
+    // INCURSION (build 10.74): choose an opposing character with cost 5 or less → paid → back to its owner's hand (Equipment discarded).
+    //   If that opponent side controls 3+ characters, you may choose a second one.
+    if(c.id==='incursion_avd'){
+      const foes=()=>avdFoes(p,f=>(DB[f.cid]?.cost||0)<=5);
+      if(!foes().length){ log('Incursion: no opposing character with cost 5 or less.','dmg'); return; }
+      const two=()=>hocEnemies(p).some(op=>avdChars(op).length>=3);
+      const ok2=f=>!hasDrunkenStance(f)&&!spaceShielded(f);
+      const go=(list)=>{ const _fx=(typeof fxPush==='function')?fxPush(c.id,'Worlds Collide',fco.uid):null;
+        try{ list.forEach(x=>avdBounce(x.p,x.fc,'Worlds Collide')); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+        if(typeof recalcPassives==='function') recalcPassives(); closeAllModals(); renderAll(); };
+      const first=(uid)=>{ const a=foes().find(x=>x.fc.uid===uid); if(!a) return; const can2=two(); if(!commitPlay()){ renderAll(); return; } pl.discard.push(c.id); closeAllModals();
+        if(!can2){ go([a]); return; }
+        const rest=foes().filter(x=>x.fc.uid!==uid&&ok2(x.fc)&&(!ownAbilityToll(x.fc)||G.players[p].energy>=tollNeed(x.fc)));
+        const second=(u2)=>{ const b=rest.find(x=>x.fc.uid===u2); if(b&&hasAbilityToll(b.fc)&&!canPayEvasionToll(p,b.fc)){ go([a]); return; } go(b?[a,b]:[a]); };
+        if(!rest.length){ go([a]); return; }
+        if(seqIsLocalHuman(p)&&!G._aiAuto) seqChoose('🌍 Incursion','Worlds collide — choose a second opposing character with cost 5 or less (or Skip).',rest.map(x=>({label:DB[x.fc.cid].name,sub:'cost '+(DB[x.fc.cid].cost||0)+' · ❤️'+(x.fc.currentHP||0)+tollTag(p,x.fc),val:x.fc.uid})),(u)=>second(u),()=>go([a]));
+        else { const P2=avdAiFoes(p,rest); const t=P2.slice().sort((x,y)=>avdAiBounceValue(y.fc)-avdAiBounceValue(x.fc))[0]; second(t&&t.fc.uid); } };
+      if(seqIsLocalHuman(p)&&!G._aiAuto) openEnemyTargetPicker(foes().map(x=>x.fc), first, {playCost:()=>_paid?0:effectiveCost, sourcePlayer:p, sourceUid:fco.uid, title:'🌍 Incursion', desc:"Choose an opposing character with cost 5 or less — it goes back to its owner's hand."});
+      else { const pool=foes().filter(x=>ok2(x.fc)&&(!hasAbilityToll(x.fc)||G.players[p].energy>=c.cost+tollNeed(x.fc))); const t=pool.slice().sort((x,y)=>avdAiBounceValue(y.fc)-avdAiBounceValue(x.fc))[0];
+        if(!t){ log('AI: no valid target for '+c.name+'.','info'); return; } if(hasAbilityToll(t.fc)&&!canPayEvasionToll(p,t.fc)) return; first(t.fc.uid); }
+      return;
+    }
     // HOLD THE LINE (build 10.73): choose one of your characters, then it's paid; it can't be destroyed this turn.
     if(c.id==='hold_the_line_bse'){
       const mine=()=>pl.field.filter(f=>isChar(DB[f.cid]));
@@ -19644,7 +19911,7 @@ function onHandClick(p,uid,fc){
 
 // Instants that ask for a target before they resolve (charge on confirm in onHandClick).
 function aiTornadoPick(list){ const k=(list||[]).filter(f=>(f.currentHP||0)<=Math.max(0,2-(f.nullify||0))).sort((a,b)=>aiFcValue(b)-aiFcValue(a)); return k[0]||(list||[]).slice().sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0]||null; }
-const HAND_CHOICE_INSTANTS=new Set(['hold_the_line_bse','shield_breaker_bse','dark_sorcery_felzyn_bse','grave_coronation_bse','void_toll_bse','vuruna_latte_bse','twin_tornadoes_bse','winters_approach_hoc','saiyan_blood','zephyranth_fruit_bse','vermynth_fruit_bse','royal_matcha_bse','virora_matcha_bse','virora_beer_bse','glacynth_fruit_bse','pink_kamehameha_bse','blade_of_udun_bse','past_perfect_bse']);
+const HAND_CHOICE_INSTANTS=new Set(['incursion_avd','hold_the_line_bse','shield_breaker_bse','dark_sorcery_felzyn_bse','grave_coronation_bse','void_toll_bse','vuruna_latte_bse','twin_tornadoes_bse','winters_approach_hoc','saiyan_blood','zephyranth_fruit_bse','vermynth_fruit_bse','royal_matcha_bse','virora_matcha_bse','virora_beer_bse','glacynth_fruit_bse','pink_kamehameha_bse','blade_of_udun_bse','past_perfect_bse']);
 // GENERIC ENEMY TARGET PICKER — pick one enemy character, run callback(uid)
 function openEnemyTargetPicker(targets, callback, opts){
   opts = opts || {};
@@ -20253,6 +20520,33 @@ function onEntry(p,fc){
         else log(`🎅 Sack Snatch: ${pname(_opp)} has no Energy to take.`,'info'); }
       finally{ if(typeof fxPop==='function') fxPop(_fx); } }
   }
+  // ── HUMAN TORCH: Flame On! (build 10.74) — on entry: 1 damage to an opposing character, and it's Burned.
+  if(hasAbilityLabel(fc,'Flame On!')){
+    const _p=p, _src=fc; const tg=()=>avdFoes(_p);
+    if(!tg().length) log('🔥 Flame On!: no opposing character to hit.','info');
+    else { const hit=(uid)=>{ const t=tg().find(x=>x.fc.uid===uid); if(!t) return;
+        const _fx=(typeof fxPush==='function')?fxPush(_src.cid,'Flame On!',_src.uid):null;
+        try{ log(`🔥 Flame On!: ${DB[t.fc.cid].name} takes 1 damage and is Burned!`,'dmg'); dealDamage(t.p,uid,1);
+          const tf=(G.players[t.p]?.field||[]).find(f=>f.uid===uid); if(tf&&applyStatus(tf,'burn',(STATUS_META.burn&&STATUS_META.burn.dur)||3)&&typeof showStatusFx==='function') try{ showStatusFx(uid,'burn'); }catch(e){} }
+        finally{ if(typeof fxPop==='function') fxPop(_fx); }
+        if(typeof recalcPassives==='function') recalcPassives(); renderAll(); if(typeof checkWin==='function') checkWin(); };
+      if(seqIsLocalHuman(_p)&&!G._aiAuto) openEnemyTargetPicker(tg().map(x=>x.fc),hit,{sourcePlayer:_p,title:'🔥 Flame On!',desc:'Deal 1 damage to an opposing character. It is Burned.'});
+      else { const P2=avdAiFoes(_p,tg()); const best=P2.slice().sort((a,b)=>(((b.fc.currentHP||0)<=1?1:0)-((a.fc.currentHP||0)<=1?1:0))||((statusActive(a.fc,'burn')?1:0)-(statusActive(b.fc,'burn')?1:0))||(aiFcValue(b.fc)-aiFcValue(a.fc)))[0];
+        if(best) openEnemyTargetPicker([best.fc],hit,{sourcePlayer:_p,title:'Flame On!'}); } }
+  }
+  // ── SHURI (BLACK PANTHER): Heart-Shaped Herb (build 10.74) — on entry: heal another one of your characters 3 (not optional: Skip heals the most hurt).
+  if(hasAbilityLabel(fc,'Heart-Shaped Herb')){
+    const _p=p, _src=fc; const others=()=>avdChars(_p).filter(f=>f.uid!==_src.uid);
+    const heal=(uid)=>{ const t=others().find(f=>f.uid===uid); if(!t){ renderAll(); return; } const _fx=(typeof fxPush==='function')?fxPush(_src.cid,'Heart-Shaped Herb',_src.uid):null; let n=0;
+      try{ n=healFc(t,3); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+      log(`🌿 Heart-Shaped Herb: ${DB[t.cid].name} heals ${n}.`,'gain'); renderAll(); };
+    const hurt=()=>others().filter(f=>(f.currentHP||0)<aiMaxHP(f)); const most=()=>hurt().slice().sort((a,b)=>(aiMaxHP(b)-(b.currentHP||0))-(aiMaxHP(a)-(a.currentHP||0))||aiFcValue(b)-aiFcValue(a))[0];
+    if(!others().length) log('🌿 Heart-Shaped Herb: no other character to heal.','info');
+    else if(!hurt().length) log('🌿 Heart-Shaped Herb: none of your other characters is hurt.','info');
+    else if(seqIsLocalHuman(_p)&&!G._aiAuto) seqChoose('🌿 Heart-Shaped Herb','Heal another one of your characters 3. (Skip heals the most hurt one.)',
+      hurt().map(f=>({label:DB[f.cid].name, sub:'❤️'+(f.currentHP||0)+' / '+aiMaxHP(f), val:f.uid})),(u)=>heal(u),()=>{ const m=most(); if(m) heal(m.uid); });
+    else { const m=most(); if(m) heal(m.uid); }
+  }
   // ── VELODY: Astral Calling (build 10.68) — on entry: look at the top 3, you may put a Royal Saiyan card into your hand, the rest on the bottom.
   if(hasAbilityLabel(fc,'Astral Calling')) velodyCalling(p, fc);
   // ── KING KONG: Skyscraper Smash (build 10.65) — on entry: 3 damage to a target opposing Location, or 2 to a target opposing character.
@@ -20610,6 +20904,7 @@ function _applyEquipCore(fc,eq){
   if(eq.id==='potara_earrings_bse'){fc.currentATK+=1;fc.atkBonus+=1;fc.currentHP+=1;fc.hpBonus+=1;log('Twin Bands: +1/+1.','gain');}
   if(eq.id==='void_rift_shard_bse'){fc.currentATK+=1;fc.atkBonus+=1;log('Rift-Bound Edge: +1 Attack.','gain');}   // build 10.65
   if(eq.id==='ember_knuckle_wraps_bse'){fc.currentATK+=1;fc.atkBonus+=1;log('Searing Knuckles: +1 Attack.','gain');}   // build 10.68
+  if(eq.id==='vibranium_shield_avd'){fc.currentHP+=2;fc.hpBonus+=2;log('Unyielding Alloy: +2 Health.','gain');}   // build 10.74
   if(eq.id==='stormstride_anklets_bse'){fc.currentATK+=1;fc.atkBonus+=1;log('Stormstride: +1 Attack and Burst Speed.','gain');}   // build 10.72
   if(eq.id==='royal_court_signet_bse'){fc.currentATK+=1;fc.atkBonus+=1;fc.currentHP+=2;fc.hpBonus+=2;log('Signet of the Court: +1 Attack, +2 Health.','gain');}   // build 10.72
   if(eq.id==='sparring_weights_bse'){fc.currentHP+=2;fc.hpBonus+=2;log('Sparring Weights: +2 Health.','gain');}   // build 10.68
@@ -23020,6 +23315,100 @@ function _activateAbilityCore(fc,abl){
 // ═══════════════════════════════════════════════════
 function runAbilityEffect(fc, abl, pl){
   const label = abl.label;
+  // ══ AVENGERS: DOOMSDAY (build 10.74) ══
+  // Victor's Decree (Doom, 3⚡ once per turn: ≤ 3 Health) · Multiversal Decree (God Emperor Doom, 5⚡ every other turn: ≤ 4 Health) — destroy.
+  if(label==="Victor's Decree"||label==='Multiversal Decree'){
+    const ap=G.activePlayer, lim=label==="Victor's Decree"?3:4; const foes=()=>avdFoes(ap,f=>(f.currentHP||0)<=lim);
+    if(!foes().length){ if(_abilityUndo) _abilityUndo(); log(`👑 ${label}: no opposing character has ${lim} or less Health — not used.`,'dmg'); renderAll(); return; }
+    const go=(uid)=>{ const t=foes().find(x=>x.fc.uid===uid); if(!t){ renderAll(); return; } log(`👑 ${label}: Doom condemns ${DB[t.fc.cid].name}.`,'dmg');
+      const _fx=(typeof fxPush==='function')?fxPush(fc.cid,label,fc.uid):null; try{ killCard(t.p,t.fc); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+      if(typeof recalcPassives==='function') recalcPassives(); renderAll(); if(typeof checkWin==='function') checkWin(); };
+    if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(foes().map(x=>x.fc),go,{sourcePlayer:ap,title:`👑 ${label}`,desc:`Destroy an opposing character with ${lim} or less Health.`});
+    else { const P2=avdAiFoes(ap,foes()); const pool=P2.filter(x=>avdAiKillable(x.fc,x.p)); const best=(pool.length?pool:(P2.length?P2:foes())).slice().sort((a,b)=>aiFcValue(b.fc)-aiFcValue(a.fc))[0];
+      openEnemyTargetPicker([best.fc],go,{sourcePlayer:ap,title:label}); }
+    return;
+  }
+  // Ricochet Throw (Captain America (Sam Wilson), 2⚡ once per turn): 2 damage, then 1 to a different opposing character (Skip picks one for you).
+  if(label==='Ricochet Throw'){
+    const ap=G.activePlayer, P=G.players[ap]; const foes=()=>avdFoes(ap);
+    if(!foes().length){ if(_abilityUndo) _abilityUndo(); log('🛡 Ricochet Throw: no opposing characters — not used.','dmg'); renderAll(); return; }
+    const ok2=f=>!hasDrunkenStance(f)&&!spaceShielded(f);
+    const first=(uid)=>{ const a=foes().find(x=>x.fc.uid===uid); if(!a){ renderAll(); return; }
+      const _fx=(typeof fxPush==='function')?fxPush(fc.cid,'Ricochet Throw',fc.uid):null;
+      try{ log(`🛡 Ricochet Throw: ${DB[a.fc.cid].name} takes 2 damage!`,'dmg'); dealDamage(a.p,uid,2); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+      if(typeof recalcPassives==='function') recalcPassives(); renderAll(); if(typeof checkWin==='function') checkWin(); if(G.gameOver) return;
+      const rest=foes().filter(x=>x.fc.uid!==uid&&ok2(x.fc)&&(!ownAbilityToll(x.fc)||P.energy>=tollNeed(x.fc)));
+      const second=(u2)=>{ const b=rest.find(x=>x.fc.uid===u2); if(!b||!(G.players[b.p]?.field||[]).includes(b.fc)){ renderAll(); return; }
+        if(hasAbilityToll(b.fc)&&!canPayEvasionToll(ap,b.fc)){ renderAll(); return; }
+        const _fx2=(typeof fxPush==='function')?fxPush(fc.cid,'Ricochet Throw',fc.uid):null;
+        try{ log(`🛡 Ricochet Throw: the shield bounces — ${DB[b.fc.cid].name} takes 1 damage!`,'dmg'); dealDamage(b.p,u2,1); } finally{ if(typeof fxPop==='function') fxPop(_fx2); }
+        if(typeof recalcPassives==='function') recalcPassives(); renderAll(); if(typeof checkWin==='function') checkWin(); };
+      if(!rest.length) return;
+      const auto=()=>{ const t=avdAiDamagePick(ap,rest.filter(x=>!hasAbilityToll(x.fc)),1); if(t) second(t.fc.uid); };
+      if(seqIsLocalHuman(ap)&&!G._aiAuto) seqChoose('🛡 Ricochet Throw','The shield bounces: choose a different opposing character to take 1 damage. (Skip picks one for you.)',
+        rest.map(x=>({label:DB[x.fc.cid].name,sub:'❤️'+(x.fc.currentHP||0)+' · ⚔'+(x.fc.currentATK||0)+tollTag(ap,x.fc),val:x.fc.uid})),(u)=>second(u),auto);
+      else { const t=avdAiDamagePick(ap,rest,1); if(t) second(t.fc.uid); } };
+    if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(foes().map(x=>x.fc),first,{sourcePlayer:ap,title:'🛡 Ricochet Throw',desc:'2 damage to an opposing character, then 1 damage to a different opposing character.'});
+    else { const best=avdAiDamagePick(ap,foes(),2)||foes()[0]; openEnemyTargetPicker([best.fc],first,{sourcePlayer:ap,title:'Ricochet Throw'}); }
+    return;
+  }
+  // Thunderstrike (Thor, 3⚡ once per turn): 3 damage and Paralyze · Thwip Shot (Spider-Man (Raimi), 2⚡ every other turn): Paralyze.
+  if(label==='Thunderstrike'||label==='Thwip Shot'){
+    const ap=G.activePlayer, dmg=label==='Thunderstrike'?3:0; const foes=()=>avdFoes(ap);
+    if(!foes().length){ if(_abilityUndo) _abilityUndo(); log(`${label}: no opposing characters — not used.`,'dmg'); renderAll(); return; }
+    const hit=(uid)=>{ const t=foes().find(x=>x.fc.uid===uid); if(!t){ renderAll(); return; } const _fx=(typeof fxPush==='function')?fxPush(fc.cid,label,fc.uid):null;
+      try{ if(dmg){ log(`⚡ Thunderstrike: lightning hits ${DB[t.fc.cid].name} for 3!`,'dmg'); dealDamage(t.p,uid,dmg); }
+        const tf=(G.players[t.p]?.field||[]).find(f=>f.uid===uid);
+        if(tf&&applyStatus(tf,'paralyze',(STATUS_META.paralyze&&STATUS_META.paralyze.dur)||2)){ if(typeof showStatusFx==='function') try{ showStatusFx(uid,'paralyze'); }catch(e){} log(`${dmg?'⚡':'🕸'} ${label}: ${DB[tf.cid].name} is Paralyzed!`,'dmg'); } }
+      finally{ if(typeof fxPop==='function') fxPop(_fx); }
+      if(typeof recalcPassives==='function') recalcPassives(); renderAll(); if(typeof checkWin==='function') checkWin(); };
+    if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(foes().map(x=>x.fc),hit,{sourcePlayer:ap,title:dmg?'⚡ Thunderstrike':'🕸 Thwip Shot',desc:dmg?'3 damage to an opposing character, and it is Paralyzed.':'Paralyze an opposing character.'});
+    else { const P2=avdAiFoes(ap,foes()); const kill=x=>dmg&&(x.fc.currentHP||0)<=Math.max(0,dmg-(x.fc.nullify||0))&&avdAiKillable(x.fc,x.p)?1:0;
+      const best=(P2.length?P2:foes()).slice().sort((a,b)=>(kill(b)-kill(a))||((statusActive(a.fc,'paralyze')?1:0)-(statusActive(b.fc,'paralyze')?1:0))||(effPower(b.fc)-effPower(a.fc)))[0];
+      openEnemyTargetPicker([best.fc],hit,{sourcePlayer:ap,title:label}); }
+    return;
+  }
+  // Calculated Plan (Mister Fantastic, 2⚡ every other turn): look at the top 3, 1 to your hand, the rest on the bottom.
+  if(label==='Calculated Plan'){ lookTopPick(G.activePlayer,3,'Calculated Plan','📐'); return; }
+  // Master of Magnetism (Magneto, 3⚡ every other turn): move an Equipment from an opposing character to one of your characters.
+  if(label==='Master of Magnetism'){
+    const ap=G.activePlayer; const holders=()=>avdFoes(ap,f=>(f.attachments||[]).some(id=>isEquip(DB[id]))); const mine=()=>avdChars(ap);
+    if(!holders().length||!mine().length){ if(_abilityUndo) _abilityUndo(); log('🧲 Master of Magnetism: no opposing Equipment to take — not used.','dmg'); renderAll(); return; }
+    const eqVal=id=>{ const g=EQUIP_GIVES[id]||[0,0]; return (g[0]||0)*2+(g[1]||0)+(DB[id]?.cost||0)+((DB[id]?.abilities||[]).length); };
+    const pickHolder=(uid)=>{ const h=holders().find(x=>x.fc.uid===uid); if(!h){ renderAll(); return; }
+      const eqs=[...new Set((h.fc.attachments||[]).filter(id=>isEquip(DB[id])))];
+      const pickEq=(eqId)=>{ const give=(muid)=>{ const m=mine().find(f=>f.uid===muid); if(!m){ renderAll(); return; } avdMoveEquip(ap,h.p,h.fc,eqId,m,fc); };
+        const best=()=>aiPickFriendlyTarget(mine(),DB[eqId]);
+        if(seqIsLocalHuman(ap)&&!G._aiAuto) seqChoose('🧲 Master of Magnetism',`Give ${DB[eqId].name} to one of your characters.`,mine().map(f=>({label:DB[f.cid].name,sub:'⚔'+(f.currentATK||0)+' · ❤️'+(f.currentHP||0),val:f.uid})),(u)=>give(u),()=>{ const b=best(); if(b) give(b.uid); });
+        else { const b=best(); if(b) give(b.uid); } };
+      if(eqs.length===1) pickEq(eqs[0]);
+      else if(seqIsLocalHuman(ap)&&!G._aiAuto) seqChoose('🧲 Master of Magnetism',`Which Equipment do you pull off ${DB[h.fc.cid].name}?`,eqs.map(id=>({label:DB[id].name,sub:(DB[id].abilities||[]).map(a=>a.label).join(' · '),val:id})),(v)=>pickEq(v),()=>pickEq(eqs[0]));
+      else pickEq(eqs.slice().sort((a,b)=>eqVal(b)-eqVal(a))[0]); };
+    if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(holders().map(x=>x.fc),pickHolder,{sourcePlayer:ap,title:'🧲 Master of Magnetism',desc:'Choose an opposing character with Equipment attached.'});
+    else { const P2=avdAiFoes(ap,holders()); const sc=x=>Math.max(...x.fc.attachments.filter(id=>isEquip(DB[id])).map(eqVal)); const best=(P2.length?P2:holders()).slice().sort((a,b)=>sc(b)-sc(a))[0];
+      openEnemyTargetPicker([best.fc],pickHolder,{sourcePlayer:ap,title:'Master of Magnetism'}); }
+    return;
+  }
+  // Kinetic Charge (Gambit, 2⚡ + discard a card, once per turn): 3 damage. Pick the target, then the card to discard (closing either refunds).
+  if(label==='Kinetic Charge'){
+    const ap=G.activePlayer, P=G.players[ap], undo=_abilityUndo; const foes=()=>avdFoes(ap);
+    if(!P.hand.length){ if(undo) undo(); log('🃏 Kinetic Charge: you need a card in your hand to discard — not used.','dmg'); renderAll(); return; }
+    if(!foes().length){ if(undo) undo(); log('🃏 Kinetic Charge: no opposing characters — not used.','dmg'); renderAll(); return; }
+    const hit=(uid)=>{ const t=foes().find(x=>x.fc.uid===uid); if(!t){ renderAll(); return; }
+      const fire=(hu)=>{ const i=P.hand.findIndex(h=>h.uid===hu); if(i<0){ if(undo) undo(); renderAll(); return; } const d=P.hand.splice(i,1)[0]; P.discard.push(d.cid);
+        log(`🃏 Kinetic Charge: ${pname(ap)} charges ${DB[d.cid]?.name} and throws it — ${DB[t.fc.cid].name} takes 3 damage!`,'dmg');
+        const _fx=(typeof fxPush==='function')?fxPush(fc.cid,'Kinetic Charge',fc.uid):null; try{ dealDamage(t.p,uid,3); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+        if(typeof recalcPassives==='function') recalcPassives(); renderAll(); if(typeof checkWin==='function') checkWin(); };
+      if(seqIsLocalHuman(ap)&&!G._aiAuto) seqChoose('🃏 Kinetic Charge','Discard a card to charge it.',P.hand.map(h=>({label:DB[h.cid]?.name||h.cid,sub:(DB[h.cid]?.type||'').replace('_',' '),val:h.uid})),(u)=>fire(u),()=>{ if(undo) undo(); renderAll(); });
+      else { const ev=f=>{ const d=DB[f.cid]; return (d&&d.type==='energy_card')?-100+(d.energyGain||1):aiCardValue(d); }; fire(P.hand.slice().sort((a,b)=>ev(a)-ev(b))[0].uid); } };
+    if(seqIsLocalHuman(ap)&&!G._aiAuto) openEnemyTargetPicker(foes().map(x=>x.fc),hit,{sourcePlayer:ap,title:'🃏 Kinetic Charge',desc:'Deal 3 damage to an opposing character — then choose a card to discard.'});
+    else { const best=avdAiDamagePick(ap,foes(),3)||foes()[0]; openEnemyTargetPicker([best.fc],hit,{sourcePlayer:ap,title:'Kinetic Charge'}); }
+    return;
+  }
+  // Pym Particles — Growth Spurt (+2 Attack until end of turn) · Quantum Shrink (untargetable by opposing abilities / Instants until your next turn).
+  if(label==='Growth Spurt'){ const _fx=(typeof fxPush==='function')?fxPush('pym_particles_avd','Growth Spurt',fc.uid):null; try{ avdTempAtk(fc,2); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+    log(`🔬 Growth Spurt: ${DB[fc.cid]?.name} grows — +2 Attack until end of turn (now ${fc.currentATK}).`,'gain'); if(typeof recalcPassives==='function') recalcPassives(); renderAll(); return; }
+  if(label==='Quantum Shrink'){ fc._pymWard=G.activePlayer; log(`🔬 Quantum Shrink: ${DB[fc.cid]?.name} shrinks out of reach — opposing abilities and Instants can't target it until ${pname(G.activePlayer)}'s next turn.`,'gain'); renderAll(); return; }
   // ── MAGNUS (SSB): Court Sight — look at the top 4, take one character, rest to the bottom.
   if(label==='Court Sight' && fc.cid==='magnus_ssb_bse'){
     const ap=G.activePlayer; const P=G.players[ap];
@@ -25000,7 +25389,7 @@ function startTurnFx(player){
   [1,2,3,4].forEach(q=>(G.players[q]?.field||[]).forEach(f=>{ if(f._abyss&&f._abyss.owner===player) f._abyss.seen=true;   // 🌀 Ilaria: "until the end of its owner's next turn" (build 10.68)
     if(Array.isArray(f.gainedAbilities)) f.gainedAbilities.forEach(a=>{ if(a&&a._gyuCopy&&a._gyuCopy.owner===player) a._gyuCopy.seen=true; }); }));   // 🌀 Gyudagan copies last through your next turn
   [1,2,3,4].forEach(q=>(G.players[q]?.field||[]).forEach(f=>{ if(f._hopWard===player){ f._hopWard=0; log(`🌀 ${DB[f.cid]?.name}'s Dimension Hop protection ends.`,'info'); } })); // 🌀 Rick Sanchez (build 10.67)
-  [1,2,3,4].forEach(q=>(G.players[q]?.field||[]).forEach(f=>{ if(f._frostWard===player){ f._frostWard=0; log(`❄ ${DB[f.cid]?.name}'s Frostbloom Ward fades.`,'info'); } })); // ❄ Glacynth Fruit
+  [1,2,3,4].forEach(q=>(G.players[q]?.field||[]).forEach(f=>{ if(f._pymWard===player){ f._pymWard=0; log(`🔬 ${DB[f.cid]?.name}'s Quantum Shrink wears off.`,'info'); } if(f._frostWard===player){ f._frostWard=0; log(`❄ ${DB[f.cid]?.name}'s Frostbloom Ward fades.`,'info'); } })); // ❄ Glacynth Fruit
   if(typeof applyStatusDoT==='function') applyStatusDoT(player); // Burn/Poison chip at turn start
   const pl=G.players[player]; if(!pl) return;
   pl.field.forEach(f=>{ if(f._crash) f._crash.seen=true; }); // Crash the Feast: the frozen Location's owner's turn has begun — it thaws when this turn ends
@@ -25029,6 +25418,7 @@ function startTurnFx(player){
     pl.field.filter(f=>isChar(DB[f.cid])).forEach(f=>{ const h=healFc(f,1); if(h>0) log(`✨ Aetherion Light: ${DB[f.cid].name} heals ${h}.`,'gain'); });
     if(typeof fxPop==='function') fxPop(_fx);
   }
+  try{ avdTurnStart(player); }catch(e){ console.warn('[AVD turn start]',e); }   // build 10.74: Doomsday Clock · I Can Do This All Day · Domains Collide
   const cards=[...pl.field]; if(pl.herald) cards.push(pl.herald);
   cards.forEach(fc=>{
     const c=DB[fc.cid]; if(!c) return;
@@ -25200,6 +25590,8 @@ function endTurnFx(p){
     if(f._heatAbs){ f.currentATK=Math.max(0,(f.currentATK||0)-f._heatAbs); f.atkBonus=(f.atkBonus||0)-f._heatAbs; f._heatAbs=0; } // 🔥 Red Hulk: Heat Absorption ends with the turn
     if(f._weights){ f.currentATK=Math.max(0,(f.currentATK||0)-f._weights); f.atkBonus=(f.atkBonus||0)-f._weights; f._weights=0; } // 🏋 Drop the Weights ends with the turn (build 10.68)
     if(f._primalOff){ f.currentATK=Math.max(0,(f.currentATK||0)-f._primalOff); f.atkBonus=(f.atkBonus||0)-f._primalOff; f._primalOff=0; } // 🩸 Primal Offering ends with the turn (build 10.71)
+    if(f._avdAtk){ f.currentATK=Math.max(0,(f.currentATK||0)-f._avdAtk); f.atkBonus=(f.atkBonus||0)-f._avdAtk; f._avdAtk=0; } // AVD (build 10.74): Heroes United / Domains Collide / Growth Spurt end with the turn
+    if(f._berserk>0&&pp===p&&--f._berserk<=0){ f._berserk=0; log(`🐺 ${DB[f.cid]?.name}'s Berserker Rage cools down.`,'info'); } // 🐺 Wolverine: until the end of his controller's next turn
     if(f._santa&&f._santa.by===p&&--f._santa.ends<=0) endSecretSanta(f); // 🎁 Virora (Santa): until the end of your next turn
     if(f._decree&&f._decree.by===p&&--f._decree.ends<=0) endEvolvedDecree(f); // 👑 Theoden (SSBE): until the end of your next turn
     if(f._lensThaw&&f._lensThaw.by===p&&--f._lensThaw.ends<=0){ f._lensLbl=f._lensThaw.lbl; delete f._lensThaw; if(statusActive(f,'freeze')){ delete f.statuses.freeze; if(f.statusSrc) delete f.statusSrc.freeze; log(`❄️ ${f._lensLbl||'Glacial Lens'}: ${DB[f.cid]?.name} thaws.`,'info'); } }
@@ -25971,6 +26363,7 @@ function aiPickEnemyTarget(targets, opts){
   return pool.reduce((a,b)=>(effPower(b)>effPower(a)||(effPower(b)===effPower(a)&&b.currentHP<a.currentHP))?b:a);
 }
 function aiPickFriendlyTarget(chars, card){
+  if(card&&card.id==='vibranium_shield_avd'&&(chars||[]).length) return chars.slice().sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0];   // build 10.74: protect the best one
   if(card&&card.id==='stormstride_anklets_bse'&&(chars||[]).length){   // build 10.72: Burst Speed matters most on a character that just entered
     const fresh=chars.filter(f=>f.turnPlayed>=G.turn&&!hasKW(f,'burst_speed')&&!statusActive(f,'freeze')&&!statusActive(f,'paralyze')); if(fresh.length) return fresh.slice().sort((a,b)=>effPower(b)-effPower(a))[0]; }
   if(card&&card.id==='royal_court_signet_bse'&&(chars||[]).length){   // build 10.72: the holder that shares a subtype with the most of its other characters
@@ -26097,6 +26490,22 @@ function aiScoreAbility(p, fc, abl, src){
     const _k=_es.filter(e=>(e.fc.currentHP||0)<=Math.max(0,3-(e.fc.nullify||0))).length; return 10+_k*14+Math.min(6,Math.max(..._es.map(e=>e.fc.currentATK||0))); }
   if(abl.label==='Apex Predator'){ const _es=aiEnemyChars(p); if(_es.length<2) return -1;   // build 10.33: once per game — wait for a wide board
     const _a=_es.reduce((n,e)=>n+Math.min(3,Math.max(0,e.fc.currentATK||0)),0); if(_a<5) return -1; return 14+_es.length*6+Math.min(12,_a); }
+  // ── AVENGERS: DOOMSDAY (build 10.74)
+  if(abl.label==="Victor's Decree"||abl.label==='Multiversal Decree'){ const lim=abl.label==="Victor's Decree"?3:4; const _t=avdAiFoes(p,avdFoes(p,f=>(f.currentHP||0)<=lim)).filter(x=>avdAiKillable(x.fc,x.p)); if(!_t.length) return -1;
+    const _v=Math.max(..._t.map(x=>aiFcValue(x.fc))); return (_v<4?6:14)+Math.min(22,_v*.9); }
+  if(abl.label==='Ricochet Throw'){ const _e=avdAiFoes(p,avdFoes(p)); if(!_e.length) return -1; const _k2=_e.filter(x=>(x.fc.currentHP||0)<=Math.max(0,2-(x.fc.nullify||0))).length, _k1=_e.filter(x=>(x.fc.currentHP||0)<=Math.max(0,1-(x.fc.nullify||0))).length;
+    return 8+Math.min(1,_k2)*14+(_e.length>1?Math.min(1,_k1)*8+3:0); }
+  if(abl.label==='Thunderstrike'){ const _e=avdAiFoes(p,avdFoes(p)); if(!_e.length) return -1; const _k=_e.filter(x=>(x.fc.currentHP||0)<=Math.max(0,3-(x.fc.nullify||0))&&avdAiKillable(x.fc,x.p)).length;
+    return 10+Math.min(1,_k)*14+Math.min(8,Math.max(..._e.map(x=>effPower(x.fc)))*.6); }
+  if(abl.label==='Thwip Shot'){ if(ablCooldownLeft(fc,abl)>0) return -1; const _e=avdAiFoes(p,avdFoes(p,f=>!statusActive(f,'paralyze')&&!f.tapped)); if(!_e.length) return -1; const _top=Math.max(..._e.map(x=>effPower(x.fc))); return _top>=4?8+Math.min(10,_top):-1; }
+  if(abl.label==='Calculated Plan'){ if(ablCooldownLeft(fc,abl)>0||!(pl.deck||[]).length) return -1; return 9+(pl.hand.length<=3?6:0); }
+  if(abl.label==='Master of Magnetism'){ if(ablCooldownLeft(fc,abl)>0||!avdChars(p).length) return -1; const _h=avdAiFoes(p,avdFoes(p,f=>(f.attachments||[]).some(id=>isEquip(DB[id])))); if(!_h.length) return -1;
+    const _v=Math.max(..._h.map(x=>Math.max(...x.fc.attachments.filter(id=>isEquip(DB[id])).map(id=>{ const g=EQUIP_GIVES[id]||[0,0]; return (g[0]||0)*2+(g[1]||0)+(DB[id]?.cost||0); })))); return 10+Math.min(16,_v*1.5); }
+  if(abl.label==='Kinetic Charge'){ if(!pl.hand.length) return -1; const _e=avdAiFoes(p,avdFoes(p)); if(!_e.length) return -1; const _k=_e.filter(x=>(x.fc.currentHP||0)<=Math.max(0,3-(x.fc.nullify||0))&&avdAiKillable(x.fc,x.p)).length;
+    const _junk=pl.hand.some(h=>DB[h.cid]?.type==='energy_card')||pl.hand.length>=5; return (_k?20:6)+(_junk?4:-4); }
+  if(abl.label==='Growth Spurt'){ if(!aiReady(fc)||!canCharacterAttack(p,fc)) return -1; const _a=fc.currentATK||0;
+    return avdAiFoes(p,avdFoes(p)).some(x=>(x.fc.currentHP||0)>Math.max(0,_a-(x.fc.nullify||0))&&(x.fc.currentHP||0)<=Math.max(0,_a+2-(x.fc.nullify||0)))?16:-1; }
+  if(abl.label==='Quantum Shrink'){ if(fc._pymWard||aiFcValue(fc)<12) return -1; return 5; }
   if(abl.label==="Ripper's Axe"){ const _es=aiEnemyChars(p).filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)); if(!_es.length) return -1;   // build 10.29
     const _k=_es.filter(e=>(e.fc.currentHP||0)<=Math.max(0,2-(e.fc.nullify||0))).length; return 9+_k*14+Math.min(6,_es.length*2); }
   if(abl.label==='Night of the Reaping'){ if(fc.abilityUsed&&fc.abilityUsed['Night of the Reaping']) return -1;
@@ -26316,7 +26725,9 @@ function aiEnumerateActions(p){
       else if(c.id==='grave_coronation_bse'){ const _g=aiGraveCoronation(p); if(_g) s=_g.score; }   // build 10.67
       else if(c.id==='dark_sorcery_felzyn_bse'){ const _f=aiFelzyn(p); if(_f) s=_f.score; }   // build 10.68
       else if(c.id==='shield_breaker_bse'){ const _b=aiShieldBreaker(p); if(_b) s=_b.score; }   // build 10.72
-      else if(c.id==='hold_the_line_bse'){ const _h=aiHoldLinePlan(p); s=_h?_h.score:-1; }   // build 10.73: main phase only to save an attacker that would trade; otherwise kept for a Burst-window save
+      else if(c.id==='hold_the_line_bse'){ const _h=aiHoldLinePlan(p); s=_h?_h.score:-1; }
+      else if(c.id==='avengers_assemble_avd'){ const _r=chars.filter(f=>aiReady(f)&&canCharacterAttack(p,f)); s=(_r.length&&enemies.length)?22+(avdAssembled(p)?12:0)+Math.min(10,_r.length*3):-1; }   // build 10.74
+      else if(c.id==='incursion_avd'){ const _t=avdAiFoes(p,avdFoes(p,f=>(DB[f.cid]?.cost||0)<=5)); if(_t.length){ const _v=Math.max(..._t.map(x=>avdAiBounceValue(x.fc))); s=_v>=8?26+Math.min(16,_v*.6)+(hocEnemies(p).some(op=>avdChars(op).length>=3)&&_t.length>1?8:0):-1; } }   // build 10.74   // build 10.73: main phase only to save an attacker that would trade; otherwise kept for a Burst-window save
       else if(c.id==='nature_focus'){ s=60; }
       else { s=(/damage|destroy|freeze|burn/.test(t)?(enemies.length?34:-1):(/heal/.test(t)?(wounded.length?34:-1):26)); }
       if(s>0) acts.push(Object.assign({score:s,label:'instant '+c.name},base()));
@@ -26377,7 +26788,7 @@ function aiAttackOptionsFor(p, afc){
   const pool=guardians.length?guardians:enemies;
   pool.forEach(({fc:t,p:tp})=>{
     const toll=seismicSense(afc)?0:((hasGodlyEvasion(t)||hasAbilityLabel(t,'Velocity Blitz'))?2:0); if(toll&&pl.energy<toll) return;
-    const power=effPower(afc)+(hasAbilityLabel(afc,'Violet Fist')&&statusActive(t,'paralyze')?3:0);   // build 10.70 · Iyana
+    const power=effPower(afc)+(hasAbilityLabel(afc,'Violet Fist')&&statusActive(t,'paralyze')?3:0)+(hasAbilityLabel(afc,'Red Room Training')&&(t.currentATK||0)>(afc.currentATK||0)?2:0);   // build 10.70 · Iyana · 10.74 Yelena
     const kills=power>=t.currentHP&&!(hasKW(t,'resolve')&&t.currentHP>1)&&!(t._holdLine!=null&&typeof holdLineKey==='function'&&t._holdLine===holdLineKey());   // build 10.73 · Hold the Line
     const retaliation=(kills&&hasKW(afc,'pursuit'))||primalMuzzled(t,afc)?0:effPower(t)+powerImpactBonus(t);
     const dies=retaliation>=afc.currentHP&&!(afc._holdLine!=null&&typeof holdLineKey==='function'&&afc._holdLine===holdLineKey());   // build 10.73 · Hold the Line
@@ -26723,7 +27134,7 @@ function hasKW(fc, kw){ if(DB[fc.cid]?.keywords?.includes(kw))return true; if(Ar
   if(fc&&fc.stance&&(kw==='onslaught'||kw==='guardian')&&stanceGrantsKW(fc,kw)) return true;
   return false; }
 // Passive abilities that are really a keyword in disguise — stealing one grants the keyword.
-const KEYWORD_PASSIVES={'Blue Tempest':'onslaught','Rage of Sparta':'burst_speed','Flash Step':'burst_speed','Spider Agility':'burst_speed','Hulk Smash':'breakthrough','Four as One':'onslaught','Four Elements Unbound':'onslaught','Muladhara':'resolve','Unbreakable':'resolve','Legendary Wall':'guardian','Worldbreaker':'breakthrough','Radiation Regrowth':'regeneration'};
+const KEYWORD_PASSIVES={'Blue Tempest':'onslaught','Rage of Sparta':'burst_speed','Flash Step':'burst_speed','Spider Agility':'burst_speed','Hulk Smash':'breakthrough','Four as One':'onslaught','Four Elements Unbound':'onslaught','Muladhara':'resolve','Unbreakable':'resolve','Legendary Wall':'guardian','Worldbreaker':'breakthrough','Radiation Regrowth':'regeneration','Healing Factor':'regeneration','Tingling Senses':'burst_speed','I Can Do This All Day':'guardian'};
 function renderKeywordBadges(fc){
   const kws=DB[fc.cid]?.keywords; if(!kws||!kws.length) return '';
   return kws.map(kw=>{ const k=KEYWORDS[kw]; if(!k) return ''; return '<span class="kw-badge '+k.cls+'"'+(kwTipsOn()?' data-kw="'+kw+'"':' title="'+k.desc+'"')+'>'+k.label+'</span>'; }).join('');
@@ -32768,7 +33179,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.73';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.74';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
@@ -32791,6 +33202,7 @@ function econBuildCards(){
     if(set&&set!=='promo'&&!c.exclusive&&!(f&6)&&econPlayable(id)&&inPacks(id,set)) f|=8;
     try{ if(typeof craftIsPassCard==='function'&&craftIsPassCard(id)) f|=16; }catch(e){}
     if(singles.has(id)) f|=32;
+    else if(c.setId==='avd'&&c.exclusive==='event'){ try{ if(typeof mkShopCards==='function'&&mkShopCards().includes(id)) f|=32; }catch(e){} }   // build 10.74: an AVD card the admin listed in Shop Cards
     const r=ri(getRarity(id)), cr=ri(typeof craftRarity==='function'?craftRarity(id):getRarity(id));
     out[id]=cr!==r?[r,f,cr]:[r,f]; });
   return out;
@@ -33761,7 +34173,7 @@ async function saveDisabledCards(){
 // Both persisted in Supabase app_settings ('card_sets' / 'card_set_overrides').
 // getCardSet(cid) is the single source of truth (override first, else DB setId).
 // ═══════════════════════════════════════════════════════
-const DEFAULT_CARD_SETS=[{id:'base_set',name:'Base Set'},{id:'promo',name:'Promo'},{id:'hoc',name:'Harvest of Courts'},{id:'shop',name:'Shop'}];
+const DEFAULT_CARD_SETS=[{id:'base_set',name:'Base Set'},{id:'promo',name:'Promo'},{id:'hoc',name:'Harvest of Courts'},{id:'avd',name:'Avengers: Doomsday'},{id:'shop',name:'Shop'}];
 let _cardSets = DEFAULT_CARD_SETS.map(s=>({...s}));
 let _cardSetOverrides = {};
 
@@ -33778,6 +34190,7 @@ async function loadCardSets(){
     if(data&&data.value){ const arr=JSON.parse(data.value); if(Array.isArray(arr)&&arr.length) _cardSets=arr; }
     if(!_cardSets.some(x=>x.id==='hoc')) _cardSets.push({id:'hoc',name:'Harvest of Courts'}); // build 10.20: the event set
     if(!_cardSets.some(x=>x.id==='shop')) _cardSets.push({id:'shop',name:'Shop'}); // build 10.51: Market-only cards
+    if(!_cardSets.some(x=>x.id==='avd')) _cardSets.push({id:'avd',name:'Avengers: Doomsday'}); // build 10.74: the event set
   }catch(e){ console.warn('[CardSets] load error:',e); }
   try{
     const {data}=await _celSB.from('app_settings').select('value').eq('key','card_set_overrides').maybeSingle();
@@ -47237,7 +47650,7 @@ function mkSinglesPool(){ return Object.keys(DB).filter(id=>{ const c=DB[id]; if
   if(c.type==='energy_card'&&!c.specialEnergy) return false; if((typeof cardHiddenFor==='function'&&cardHiddenFor(id))||(typeof _disabledCards!=='undefined'&&_disabledCards[id])) return false;
   const set=(typeof getCardSet==='function')?getCardSet(id):(c.setId||''); if(!set||set==='promo'||set==='shop') return false; if((mkCfg().singlesHidden||[]).includes(id)) return false; return getRarity(id)!=='secret'; }); }
 // Cards the server can sell as singles (econSinglesPool's rule: no exclusives, promos, Secret Rares, Heralds, forms or basic Energy).
-function mkShopOk(id){ const c=DB[id]; if(!c||c.exclusive||c.isToken||c.transformOnly||c.type==='token'||c.type==='system'||c.type==='herald') return false;
+function mkShopOk(id){ const c=DB[id]; if(!c||(c.exclusive&&!(c.exclusive==='event'&&c.setId==='avd'))||c.isToken||c.transformOnly||c.type==='token'||c.type==='system'||c.type==='herald') return false;
   if(c.type==='energy_card'&&!c.specialEnergy) return false; if(typeof _disabledCards!=='undefined'&&_disabledCards[id]) return false;
   const set=(typeof getCardSet==='function')?getCardSet(id):(c.setId||''); if(!set||set==='promo') return false; return getRarity(id)!=='secret'; }
 function mkSingles(D){ const C=mkCfg(); const pin=(C.singlesPinned||[]).filter((id,i,a)=>a.indexOf(id)===i&&mkShopOk(id)&&getCardSet(id)!=='shop');
