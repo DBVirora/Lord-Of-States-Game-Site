@@ -10059,6 +10059,20 @@ body.use-glow #game-screen .hand-card.playable,body.use-glow #game-screen-2v2 .h
 .av-wxq{display:grid;place-items:center;width:72px;aspect-ratio:63/88;border-radius:6px;border:1px dashed rgba(245,158,11,.6);background:radial-gradient(circle,rgba(245,158,11,.18),rgba(2,8,5,.9));
   font-family:'Cinzel',serif;font-size:22px;color:#fcd34d;text-shadow:0 0 10px rgba(245,158,11,.8)}
 
+/* build 10.77: the LOC Doomsday crest on the event page */
+.av-crest{display:block;position:relative;width:min(400px,100%);margin:-8px 0 8px -6px;padding:0;border:0;background:none;cursor:pointer;perspective:900px;-webkit-tap-highlight-color:transparent}
+.av-crest img{display:block;width:100%;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s cubic-bezier(.2,.8,.3,1);animation:avCrest 4.2s ease-in-out infinite;will-change:transform,filter}
+@keyframes avCrest{0%,100%{filter:drop-shadow(0 0 10px rgba(74,222,128,.35)) drop-shadow(0 6px 14px rgba(0,0,0,.7))}50%{filter:drop-shadow(0 0 26px rgba(74,222,128,.7)) drop-shadow(0 6px 14px rgba(0,0,0,.7))}}
+.av-crest::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+  -webkit-mask:var(--crest) center/contain no-repeat;mask:var(--crest) center/contain no-repeat;
+  background:linear-gradient(110deg,transparent 35%,rgba(240,255,245,.55) 48%,transparent 60%);background-size:250% 100%;background-position:120% 0}
+.av-crest:hover::after,.av-crest:focus-visible::after{opacity:1;animation:avCrestSheen 1.1s ease-out}
+@keyframes avCrestSheen{from{background-position:120% 0}to{background-position:-120% 0}}
+.av-crest:active img{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(.97)}
+.av-crest-tip{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.24em;color:rgba(167,216,189,.0);transition:color .3s;white-space:nowrap}
+.av-crest:hover .av-crest-tip{color:rgba(167,216,189,.75)}
+@media (prefers-reduced-motion:reduce){.av-crest img{animation:none;transition:none}.av-crest:hover::after{animation:none}}
+@media (max-width:760px){.av-crest{width:min(330px,100%);margin:-4px auto 8px}}
 #harvest-screen{--hv-ink:#f7ead5;--hv-mute:#c9ab8a;--hv-dim:#8a6a52;--hv-gold:#f0c56a;--hv-gold2:#ffe3a3;--hv-amber:#e8913a;--hv-ember:#c2410c;--hv-line:rgba(240,197,106,.24);--hv-panel:rgba(22,8,6,.84);
   padding:58px 16px 30px;color:var(--hv-ink);min-height:100vh;box-sizing:border-box;position:relative;overflow-x:hidden}
 #harvest-screen .hv-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#0d0504 url('https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Playing%20Matts/Harvest%20of%20Courts%20playmat.jpg') center/cover no-repeat}
@@ -10476,7 +10490,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.76 · Doomsday: daily, Weapon X, secrets</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.77 · Doomsday crest</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11596,6 +11610,12 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 // ═══════════════════════════════════════════════════════════════════════
 const GAME_BUILD='10.76'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.77', date:'2026-12-02',
+    cards:[],
+    abilities:[],
+    screens:["AVENGERS: DOOMSDAY event page: the LOC Doomsday logo ('Special Events/Avengers Doomsday/Icons/LOC_Doomsday_Main_Logo_web.png', 840×561; original LOC_Doomsday_Main_Logo.png) as a crest at the top of the hero's text column (max 400 px wide, centered on phones), above the blurb. Breathing green glow (4.2 s), tilts toward the mouse (±7° Y, ±5° X; not on touch), a light sheen sweeps across it on hover, 'TAP TO REPLAY THE INTRO' fades in on hover; tap/click replays the full event-open intro (the video once AVD_INTRO_VIDEO is set). The main menu logo is unchanged."],
+    rules:["WEB_BUILD '10.77'. GAME_BUILD stays '10.76' (no match changes — web and PC 10.76 still play each other)."],
+    data:[] },
   { build:'10.76', date:'2026-12-02',
     cards:[],
     abilities:[],
@@ -33571,7 +33591,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.76';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.77';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
@@ -46455,6 +46475,7 @@ function avdRender(){
   B.innerHTML=`
   <section class="av-hero" style="--art:url('${avdArt('doctor_doom_avd')}')">
     <div class="av-hero-t">
+      ${avdCrestHtml()}
       <p>Worlds are colliding. Pick a side — stop Doom with the heroes, or kneel and help him rule — then finish the challenges and earn all 16 cards before the clock runs out.</p>
       <div class="av-count" id="av-count"></div>
       <ul class="av-stats"><li><b>${S.cards}<small>/16</small></b><span>CARDS</span></li><li><b>${S.heroes}<small>/5</small></b><span>HEROES</span></li><li><b>${S.doom}<small>/5</small></b><span>DOOM</span></li><li><b>${S.ch}<small>/${AVD_CHALLENGES.length}</small></b><span>CHALLENGES</span></li><li class="sr"><b>${AVD_SECRETS.filter(id=>avdOwned(id)>0).length}<small>/4</small></b><span>SECRETS</span></li></ul>${avdCommHtml()}
@@ -46472,7 +46493,7 @@ function avdRender(){
   <section class="av-sec"><header class="av-h"><h3>EVENT COSMETICS</h3><span>EARNED ONLY — NEVER SOLD</span></header><div class="av-coss">${cos}</div></section>
   <section class="av-sec av-set"><header class="av-h"><h3>THE SET</h3><span>16 CARDS · ${(n=>n?n+' SECRET RARE'+(n>1?'S':'')+' STILL HIDDEN':'ALL 4 SECRET RARES FOUND')(AVD_SECRETS.filter(id=>!avdOwned(id)).length)}</span></header>
     <div class="av-setg">${AVD_CARDS.map(id=>`<div class="av-sc${avdOwned(id)?' own':''}">${evThumb(id,{big:true})}<small>${avdOwned(id)?'×'+avdOwned(id):'—'}</small></div>`).join('')}${avdSetSlots()}</div></section>`;
-  avdClockTick();
+  avdClockTick(); avdCrestWire();
 }
 function avdView(pid){ _avd.view=pid; avdRender(); }
 function avdEquip(id){ if(typeof cosEquip==='function') cosEquip(id); avdRender(); }
@@ -46950,6 +46971,15 @@ function avdAnimIntro(full){
   L.onclick=fin; timers.push(setTimeout(fin,full?2600:1000));
 }
 
+// build 10.77: the LOC Doomsday crest (event page hero) — tilts toward the pointer; tap replays the event intro
+const AVD_CREST=AVD_ICON+'LOC_Doomsday_Main_Logo_web.png';
+function avdCrestHtml(){ return `<button type="button" class="av-crest" id="av-crest" style="--crest:url('${AVD_CREST}')" onclick="avdCrestTap()" aria-label="Lord of Courts · Avengers: Doomsday — replay the intro"><img src="${AVD_CREST}" alt="Lord of Courts — Avengers: Doomsday"><span class="av-crest-tip">TAP TO REPLAY THE INTRO</span></button>`; }
+function avdCrestWire(){ const c=document.getElementById('av-crest'); if(!c||c._wired) return; c._wired=1;
+  if(typeof trMotion==='function'&&!trMotion()) return;
+  c.addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; const r=c.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    c.style.setProperty('--ry',(x*14).toFixed(2)+'deg'); c.style.setProperty('--rx',(-y*10).toFixed(2)+'deg'); });
+  c.addEventListener('pointerleave',()=>{ c.style.setProperty('--ry','0deg'); c.style.setProperty('--rx','0deg'); }); }
+function avdCrestTap(){ if(typeof avdPlayVideo==='function'&&AVD_INTRO_VIDEO) avdPlayVideo(AVD_INTRO_VIDEO,ok=>{ if(!ok) avdAnimIntro(true); }); else avdAnimIntro(true); }
 const TR_COURTS={
   crimson:{n:'The Crimson Court',c:['red','yellow'],s:'Blitz',hex:'#ef4444'},
   royal:{n:'The Royal Court',c:['purple','white'],s:'Royal Ascension',hex:'#a855f7'},
