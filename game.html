@@ -10055,6 +10055,7 @@ body.use-glow #game-screen .hand-card.playable,body.use-glow #game-screen-2v2 .h
 #av-video{position:fixed;inset:0;z-index:9750;display:none;place-items:center;background:#000}
 #av-video.on{display:grid}#av-video.out{opacity:0;transition:opacity .35s}
 #av-video video{width:100%;height:100%;object-fit:contain;background:#000}
+#av-video .av-vend{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .2s;pointer-events:none}#av-video.held .av-vend{opacity:1}
 .av-vskip{position:absolute;right:16px;bottom:16px;font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:.18em;color:#e8fff2;background:rgba(2,8,5,.6);border:1px solid rgba(134,239,172,.4);border-radius:8px;padding:8px 14px;cursor:pointer}
 .av-wxq{display:grid;place-items:center;width:72px;aspect-ratio:63/88;border-radius:6px;border:1px dashed rgba(245,158,11,.6);background:radial-gradient(circle,rgba(245,158,11,.18),rgba(2,8,5,.9));
   font-family:'Cinzel',serif;font-size:22px;color:#fcd34d;text-shadow:0 0 10px rgba(245,158,11,.8)}
@@ -10499,7 +10500,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.81 · cosmetic previews</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.82 · Veelden Sealing Technique · Royal Pardon · Doomsday intro + music</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11618,8 +11619,17 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 //   build, date, cards: [{id, set, number, rarity, scan, newAbilities:[labels]}],
 //   abilities: [labels whose rules changed], screens: [what UI changed], data: [other].
 // ═══════════════════════════════════════════════════════════════════════
-const GAME_BUILD='10.80'; // rules version — must match the opponent's client (web or PC) for online play
+const GAME_BUILD='10.82'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.82', date:'2026-12-02',
+    cards:[{id:'royal_pardon_bse', set:'base_set', number:'085/150', rarity:'common', scan:'Sets/BASE SET/085-150 (Royal Pardon).png', newAbilities:['Royal Pardon'], note:"Royal Pardon · Instant · White · Common · cost 2 · full art · quote 'Paradox... your past is not who you are. This kingdom needs you, even if you cannot see it yet. Rise. I free you from these chains.' · HAND_CHOICE_INSTANTS. Main menu art: 'Main Menu Images/Royal Pardon.jpg'."},
+      {id:'veelden_sealing_technique_bse', set:'base_set', number:'089/150', rarity:'uncommon', scan:'Sets/BASE SET/089-150 (Veelden Sealing Technique).png', newAbilities:['Veelden Sealing Technique'], note:"Veelden Sealing Technique · Instant · Blue · Uncommon · cost 2 · full art (fullArt:true) · HAND_CHOICE_INSTANTS (charged when the target is picked). Main menu art: 'Main Menu Images/Veelden Sealing Technique.jpg'."}],
+    abilities:["AVENGERS: DOOMSDAY MUSIC (songs made by Virora; Scans repo music/Events/Avengers Doomsday Event/December 2026/, AVD_MUSIC_BASE). Event screen song: 'Lord Of Courts - (Doomsday Event #2) The Incursions Haven - Made By Virora.mp3' loops while #avd-screen is active (its mission/deck panels and pop-ups included), fades in over 1.2 s, pauses (keeps its place) on every other screen and in matches; menu music is off on #avd-screen (_menuMusicWanted). Volume = Music volume x AVD_BGM_GAIN (1). Intro song: 'Intro Cuts/Kneel Below (Intro Full).mp3' (28.4 s, its big hit at 22.0 s on the bell, next hit 23.33 s on the logo) with the full and mobile videos; 'Intro Cuts/Kneel Below (Intro Short).mp3' (6.4 s, hit at 0.33 s) with the short video. Started muted in the tap, unmuted and synced to the video's time when it starts playing (resynced if > 0.3 s off, pauses while the video buffers), volume = Music volume x AVD_INTRO_GAIN (0.8); fades out through the end hold, 0.4 s fade on SKIP; the event song stays off during the intro and fades in after. Music off → no intro song, no event song.",
+      "AVENGERS: DOOMSDAY INTRO VIDEO (avdOpenIntro, not when returning from a match, skipped with animations off): files on GitHub Pages videos/events/avengers-doomsday/december-2026/ (AVD_VID_BASE). First open each Eastern day → event_intro_subtitled.mp4 (27 s), or event_intro_mobile.mp4 when the screen is portrait (innerHeight > innerWidth); later opens → event_intro_short.mp4 (5.33 s). Always muted + playsinline (no audio track). Game sounds on cues (seconds): full 1 / 3 / 5.4 / 6.93 / 16.27 tick (click), 22.0 bell (secretUnlock), 23.33 slam (heraldSlam); short 0.33 bell, 1.67 slam. On end: hold event_intro_end.png ~1 s (short 0.6 s), then fade. SKIP button. Error / not playable within 6 s → the animated intro instead. The crest (tap) replays the full intro.",
+      "ROYAL PARDON (Instant): choose one of your FIELD characters (not a Herald, not a token) → royalPardonReturn: off the field, Equipment to your discard pile, a Fusion returns its materials too, and the card goes to your hand as a fresh copy (same finish) — so no damage, statuses or bonuses. Charged when the character is picked (closing = free). Playable in the Burst Window (the attacked defender leaves, the attack doesn't land). CPU: in aiBurstResponse after Hold the Line, saves a defender that would die (value ≥ 6); in its main phase, resets a valuable character (value ≥ 8) at ≤ 40% Health or Frozen/Paralyzed/sealed that it can afford to replay.",
+      "VEELDEN SEALING TECHNIQUE (Instant): choose an opposing FIELD character (Heralds aren't on the field, so they can't be chosen; normal targeting: Godly Evasion toll, Drunken Stance etc. via openEnemyTargetPicker). Then fc._veelden={owner:<its controller>, seen:false}. Until it ends: isAbilitySealed → its activated abilities can't be used (log '🔯 … sealed'); hasAbilityLabel(fc,…) → false, so every label-keyed triggered/passive hook on it (and anything it gives others, like anthems found by label) goes dark; hasKW ignores its own keywords and stance keywords (Equipment-given keywords such as Stormstride's Burst Speed stay); recalcPassives skips its own abilities. It can still attack and retaliate. TIMER = Ilaria's _abyss: at the start of its owner's turn seen=true; at the end of its owner's turn, if seen → removed ('abilities are back'). So cast on your turn it lasts through their next turn; cast in the Burst Window during their turn it lasts through their following turn. Card view: condition row 🔯. CPU: aiVeeldenPick — the reachable, unsealed opposing character with the most ability value (aiFcValue/2 + 4 per ability + passive/activated/keyword bonuses), plays it when that value ≥ 10."],
+    rules:["GAME_BUILD '10.82' (new card: web ↔ PC online needs both on 10.82). WEB_BUILD '10.82'."],
+    data:["Scan: Sets/BASE SET/089-150 (Veelden Sealing Technique).png. Field: fc._veelden {owner, seen}."] },
   { build:'10.81', date:'2026-12-02',
     cards:[],
     abilities:[],
@@ -13090,6 +13100,8 @@ const DEFAULTS={
   iyana_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/118-150%20(Iyana).png',
   kvon_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/124-150%20(K%27Von).png',
   primal_pulse_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/091-150%20(Primal%20Pulse).png',
+  veelden_sealing_technique_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/089-150%20(Veelden%20Sealing%20Technique).png',
+  royal_pardon_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/085-150%20(Royal%20Pardon).png',
   keith_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/044-150%20(Keith%20Base).png',
   keith_primal_chaotic_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/135-150%20(Keith%20Primal%20Chaotic).png',
   navi_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/055-150%20(Navi).png',
@@ -13715,6 +13727,14 @@ const DB={
   keith_primal_chaotic_bse:{id:'keith_primal_chaotic_bse',rarity:'uncommon',name:'Keith (Primal Chaotic)',color:'black',charName:'Keith',charLine:'keith',formTier:'primal_chaotic',transformOnly:true,transformsFrom:'keith_bse',subtypes:['Prime','Saiyan'],type:'char',race:'Prime Saiyan',cost:6,atk:7,hp:5,sym:'KEIPC',setId:'base_set',cardNumber:'135/150',keywords:[],nextForms:[],
     abilities:[{label:'Chaotic Hunger',type:'triggered',cost:0,text:'When Keith (Primal Chaotic) destroys a character in combat, gain 2 Energy.'},
       {label:'Primal Offering',type:'triggered',cost:0,text:'Whenever you sacrifice one of your characters, Keith (Primal Chaotic) gets +3 ATK until end of turn.'}],transforms:[]},
+  // ── ROYAL PARDON (085/150) — build 10.82. White Common Instant: one of your characters back to your hand as a fresh card. Full art.
+  royal_pardon_bse:{id:'royal_pardon_bse',rarity:'common',name:'Royal Pardon',color:'white',charName:'Royal Pardon',subtypes:['Instant'],type:'instant',race:'Instant',cost:2,atk:0,hp:0,sym:'⚜',setId:'base_set',cardNumber:'085/150',fullArt:true,keywords:[],nextForms:[],
+    quote:"Paradox... your past is not who you are. This kingdom needs you, even if you cannot see it yet. Rise. I free you from these chains.",
+    abilities:[{label:'Royal Pardon',type:'instant',cost:0,text:'Return one of your characters to your hand. Remove all damage and statuses from it.'}],transforms:[]},
+  // ── VEELDEN SEALING TECHNIQUE (089/150) — build 10.82. Blue Uncommon Instant: seal an opposing character's abilities
+  //    (activated, triggered, passive) until the end of its owner's next turn; it can still attack. Full art.
+  veelden_sealing_technique_bse:{id:'veelden_sealing_technique_bse',rarity:'uncommon',name:'Veelden Sealing Technique',color:'blue',charName:'Veelden Sealing Technique',subtypes:['Instant'],type:'instant',race:'Instant',cost:2,atk:0,hp:0,sym:'🔯',setId:'base_set',cardNumber:'089/150',fullArt:true,keywords:[],nextForms:[],
+    abilities:[{label:'Veelden Sealing Technique',type:'instant',cost:0,text:"Choose an opposing character. Its abilities can't be used until the end of your opponent's next turn."}],transforms:[]},
   // ── PRIMAL PULSE (091/150) — build 10.80. Yellow Uncommon Instant: +2 White Energy; with 3+ characters (not Heralds) draw 1.
   primal_pulse_bse:{id:'primal_pulse_bse',rarity:'uncommon',name:'Primal Pulse',color:'yellow',charName:'Primal Pulse',subtypes:['Instant'],type:'instant',race:'Instant',cost:1,atk:0,hp:0,sym:'⚡',setId:'base_set',cardNumber:'091/150',keywords:[],nextForms:[],
     abilities:[{label:'Primal Pulse',type:'instant',cost:0,text:"Gain 2 White Energy. If you control 3 or more characters (Heralds don't count), draw 1 card."}],transforms:[]},
@@ -15324,6 +15344,7 @@ function newFC(cid){
 // Reusable so a stolen ability plugs straight into every existing label-based hook.
 function hasAbilityLabel(fc,label){
   if(!fc)return false;
+  if(fc._veelden)return false; // 🔯 Veelden Sealing Technique (build 10.82): a sealed card's abilities don't apply
   const own=(DB[fc.cid]?.abilities||[]).some(a=>a&&a.label===label);
   if(own)return true;
   return Array.isArray(fc.gainedAbilities)&&fc.gainedAbilities.some(a=>a&&a.label===label);
@@ -16025,6 +16046,7 @@ function isAbilitySealed(fc){
   if(fc&&fc._kb)return true; // Kinetic Bind (Magnus SSB)
   if(isImprisoned(fc))return true; // 🔒 Aetherak Prison
   if(fc&&fc._abyss)return true; // 🌀 Ilaria's Abyssal Discord (build 10.68)
+  if(fc&&fc._veelden)return true; // 🔯 Veelden Sealing Technique (build 10.82)
   if(!fc||!fc._soulCage)return false;
   const sourceUid=fc._soulCage.sourceUid;
   for(const pn of [1,2]){
@@ -16250,6 +16272,7 @@ function fxEffectsOf(fc){
   if(fc._frostWard) cond('❄️','Frostbloom Ward',"Can't be targeted by opposing abilities until its owner's next turn.",null);
   if(fc._hopWard) cond('🌀','Dimension Hop',"Can't be targeted by opposing abilities until its owner's next turn.",null);   // build 10.67
   if(fc._abyss) cond('🌀','Abyssal Discord',"Can't use abilities until the end of its owner's next turn.",null);   // build 10.68
+  if(fc._veelden) cond('🔯','Veelden Sealing Technique',"Its abilities (activated, triggered and passive) are sealed until the end of its owner's next turn. It can still attack.",null);   // build 10.82
   if(fc._kiLock) cond('🔍','Power Scan',"Stays tapped through its owner's next turn (Ki Lens), then untaps.",null);   // build 10.68
   if(Array.isArray(fc.gainedAbilities)) fc.gainedAbilities.filter(a=>a&&a._gyuCopy).forEach(a=>cond('🌀','Gyudagan copy: '+a.label,"Copied from a canceled ability — use it once before the end of your next turn, paying its cost.",null));   // build 10.68
   if(fc._beer>0) cond('🍺','Liquid Courage','+'+fc._beer+' Attack until the end of this turn.',null);
@@ -16311,7 +16334,7 @@ function recalcPassives(){
       const prevA=fc.passiveAtk||0, prevH=fc.passiveHp||0;
       let addA=0, addH=0; const src=[];
       const add=(a,h,cid,label,uid)=>{ addA+=a; addH+=h; if(a||h) src.push({cid,label,atk:a,hp:h,uid:uid||null}); };
-      const abils=(c.abilities||[]).concat(Array.isArray(fc.gainedAbilities)?fc.gainedAbilities:[]); // stolen passives count too
+      const abils=fc._veelden?[]:(c.abilities||[]).concat(Array.isArray(fc.gainedAbilities)?fc.gainedAbilities:[]); // stolen passives count too · 🔯 sealed → none (build 10.82)
       if(G.trial&&fc!==pl.herald&&typeof trPassive==='function'){ const _tp=trPassive(fc,p); if(_tp) add(_tp.a,_tp.h,fc.cid,_tp.label,fc.uid); }   // build 10.18: Trial of Courts (Ascend, Boons, Court rules)
       if(G.avd&&fc!==pl.herald&&typeof avdEvPassive==='function'){ const _ap=avdEvPassive(fc,p); if(_ap) add(_ap.a,_ap.h,fc.cid,_ap.label,fc.uid); }   // build 10.75: Avengers: Doomsday mission rules
       if(G.event&&fc!==pl.herald&&typeof evPassive==='function'){ const _ep=evPassive(fc,p); if(_ep) add(_ep.a,_ep.h,fc.cid,_ep.label,fc.uid); }   // build 10.20: Harvest of Courts mission rules
@@ -20242,6 +20265,33 @@ function onHandClick(p,uid,fc){
         if(!t){ log('AI: no valid target for '+c.name+'.','info'); return; } if(hasAbilityToll(t.fc)&&!canPayEvasionToll(p,t.fc)) return; first(t.fc.uid); }
       return;
     }
+    // ROYAL PARDON (build 10.82): choose one of your characters (not a token), then it's paid; it goes back to your hand as a fresh card.
+    if(c.id==='royal_pardon_bse'){
+      const mine=()=>pl.field.filter(f=>isChar(DB[f.cid])&&!DB[f.cid]?.isToken);
+      if(!mine().length){ log('Royal Pardon: you have no character to pardon.','dmg'); return; }
+      const go=(uid)=>{ const f=mine().find(x=>x.uid===uid); if(!f){ renderAll(); return; } if(!commitPlay()){ renderAll(); return; } pl.discard.push(c.id);
+        const _fx=(typeof fxPush==='function')?fxPush(c.id,c.name,fco.uid):null;
+        try{ royalPardonReturn(p,f); } finally{ if(typeof fxPop==='function') fxPop(_fx); }
+        if(typeof recalcPassives==='function') recalcPassives(); closeAllModals(); renderAll(); };
+      if(seqIsLocalHuman(p)&&!G._aiAuto) seqChoose('⚜ Royal Pardon','Choose one of your characters. It returns to your hand with no damage and no statuses; its Equipment goes to the discard pile.',
+        mine().map(f=>{ const st=Object.keys(f.statuses||{}).filter(k=>f.statuses[k]>0); return {label:DB[f.cid].name, sub:`❤️${f.currentHP||0} · ⚔${f.currentATK||0}`+(st.length?' · '+st.map(k=>STATUS_META[k]?.icon||k).join(' '):'')+((f.attachments||[]).length?' · Equipment → discard':''), val:f.uid}; }), go, ()=>{});
+      else { const hint=(typeof _aiHoldHint!=='undefined'&&_aiHoldHint)?mine().find(f=>f.uid===_aiHoldHint):null;
+        const pick=hint||(()=>{ const r=aiRoyalPardonPick(p); return r&&mine().find(f=>f.uid===r.uid); })(); if(!pick){ log('AI: nobody to pardon.','info'); return; } go(pick.uid); }
+      return;
+    }
+    // VEELDEN SEALING TECHNIQUE (build 10.82): choose an opposing character (picker = normal targeting rules), then it's paid.
+    if(c.id==='veelden_sealing_technique_bse'){
+      const foes=()=>{ const o=[]; hocEnemies(p).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ if(isChar(DB[f.cid])) o.push({fc:f,p:op}); })); return o; };
+      if(!foes().length){ log(c.name+': no opposing character to seal.','dmg'); return; }
+      const seal=(uid)=>{ const t=foes().find(x=>x.fc.uid===uid); if(!t) return; if(!commitPlay()){ renderAll(); return; } pl.discard.push(c.id);
+        const _fx=(typeof fxPush==='function')?fxPush(c.id,c.name,fco.uid):null;
+        try{ t.fc._veelden={owner:t.p,seen:false}; log(`🔯 Veelden Sealing Technique: ${DB[t.fc.cid]?.name}'s abilities are sealed until the end of ${pname(t.p)}'s next turn. It can still attack.`,'dmg'); }
+        finally{ if(typeof fxPop==='function') fxPop(_fx); }
+        if(typeof recalcPassives==='function') recalcPassives(); closeAllModals(); renderAll(); };
+      if(seqIsLocalHuman(p)&&!G._aiAuto) openEnemyTargetPicker(foes().map(x=>x.fc), seal, {playCost:()=>_paid?0:effectiveCost, sourcePlayer:p, sourceUid:fco.uid, title:'🔯 Veelden Sealing Technique', desc:"Choose an opposing character: its abilities (activated, triggered and passive) are sealed until the end of its owner's next turn. It can still attack."});
+      else { const t=aiVeeldenPick(p,foes()); if(!t){ log('AI: no target worth sealing for '+c.name+'.','info'); return; } if(hasAbilityToll(t.fc)&&!canPayEvasionToll(p,t.fc)) return; seal(t.fc.uid); }
+      return;
+    }
     // HOLD THE LINE (build 10.73): choose one of your characters, then it's paid; it can't be destroyed this turn.
     if(c.id==='hold_the_line_bse'){
       const mine=()=>pl.field.filter(f=>isChar(DB[f.cid]));
@@ -20360,7 +20410,7 @@ function onHandClick(p,uid,fc){
 
 // Instants that ask for a target before they resolve (charge on confirm in onHandClick).
 function aiTornadoPick(list){ const k=(list||[]).filter(f=>(f.currentHP||0)<=Math.max(0,2-(f.nullify||0))).sort((a,b)=>aiFcValue(b)-aiFcValue(a)); return k[0]||(list||[]).slice().sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0]||null; }
-const HAND_CHOICE_INSTANTS=new Set(['incursion_avd','hold_the_line_bse','shield_breaker_bse','dark_sorcery_felzyn_bse','grave_coronation_bse','void_toll_bse','vuruna_latte_bse','twin_tornadoes_bse','winters_approach_hoc','saiyan_blood','zephyranth_fruit_bse','vermynth_fruit_bse','royal_matcha_bse','virora_matcha_bse','virora_beer_bse','glacynth_fruit_bse','pink_kamehameha_bse','blade_of_udun_bse','past_perfect_bse']);
+const HAND_CHOICE_INSTANTS=new Set(['royal_pardon_bse','veelden_sealing_technique_bse','incursion_avd','hold_the_line_bse','shield_breaker_bse','dark_sorcery_felzyn_bse','grave_coronation_bse','void_toll_bse','vuruna_latte_bse','twin_tornadoes_bse','winters_approach_hoc','saiyan_blood','zephyranth_fruit_bse','vermynth_fruit_bse','royal_matcha_bse','virora_matcha_bse','virora_beer_bse','glacynth_fruit_bse','pink_kamehameha_bse','blade_of_udun_bse','past_perfect_bse']);
 // GENERIC ENEMY TARGET PICKER — pick one enemy character, run callback(uid)
 function openEnemyTargetPicker(targets, callback, opts){
   opts = opts || {};
@@ -22088,6 +22138,7 @@ function _activateAbilityCore(fc,abl){
   // FROZEN: a frozen card cannot attack OR use abilities (e.g. Godly Restriction).
   if(statusActive(fc,'freeze')){ log(`${DB[fc.cid]?.name} is frozen — it can't use abilities.`,'dmg'); return; }
   if(fc._abyss){ log(`🌀 Abyssal Discord: ${DB[fc.cid]?.name} can't use abilities until the end of its owner's next turn.`,'dmg'); return; }   // build 10.68
+  if(fc._veelden){ log(`🔯 Veelden Sealing Technique: ${DB[fc.cid]?.name}'s abilities are sealed until the end of its owner's next turn.`,'dmg'); return; }   // build 10.82
   // SOUL CAGE (Raven): a sealed card cannot use any activated abilities.
   if(isAbilitySealed(fc)){ log(`${DB[fc.cid]?.name} is sealed by Soul Cage — it can't use abilities.`,'dmg'); return; }
   // ── VOLARIS (PRISM) special routing — intercept before energy spend ──
@@ -25857,6 +25908,7 @@ function startTurnFx(player){
   tickPrismBarrier(player); // 💠 Crystal (SSJ): Prism Barriers this player placed last ran "before your next turn"
   _lastAblCtx=null;
   try{ royalSignetTurnStart(player); }catch(e){ console.warn('[Royal Summons]',e); }   // 💍 Royal Court Signet (build 10.72)
+  [1,2,3,4].forEach(q=>(G.players[q]?.field||[]).forEach(f=>{ if(f._veelden&&f._veelden.owner===player) f._veelden.seen=true; }));   // 🔯 Veelden Sealing Technique (build 10.82)
   [1,2,3,4].forEach(q=>(G.players[q]?.field||[]).forEach(f=>{ if(f._abyss&&f._abyss.owner===player) f._abyss.seen=true;   // 🌀 Ilaria: "until the end of its owner's next turn" (build 10.68)
     if(Array.isArray(f.gainedAbilities)) f.gainedAbilities.forEach(a=>{ if(a&&a._gyuCopy&&a._gyuCopy.owner===player) a._gyuCopy.seen=true; }); }));   // 🌀 Gyudagan copies last through your next turn
   [1,2,3,4].forEach(q=>(G.players[q]?.field||[]).forEach(f=>{ if(f._hopWard===player){ f._hopWard=0; log(`🌀 ${DB[f.cid]?.name}'s Dimension Hop protection ends.`,'info'); } })); // 🌀 Rick Sanchez (build 10.67)
@@ -26055,6 +26107,7 @@ function endTurnFx(p){
     if(f._fury){ f.currentATK=(f.currentATK||0)+f._fury; f.atkBonus=(f.atkBonus||0)+f._fury; f._fury=0; f._furyL=null; } // 🐾 Elise's Fury ends with the turn
     divineMirrorEnd(f); // 🪞 Virora (SSB): Divine Mirror copies last until the end of the turn (build 10.65)
     if(f._abyss&&f._abyss.owner===p&&f._abyss.seen){ delete f._abyss; log(`🌀 ${DB[f.cid]?.name} can use abilities again (Abyssal Discord ends).`,'info'); }   // build 10.68
+    if(f._veelden&&f._veelden.owner===p&&f._veelden.seen){ delete f._veelden; log(`🔯 ${DB[f.cid]?.name}'s abilities are back (Veelden Sealing Technique ends).`,'info'); }   // build 10.82
     if(Array.isArray(f.gainedAbilities)) f.gainedAbilities.filter(a=>a&&a._gyuCopy&&a._gyuCopy.owner===p&&a._gyuCopy.seen).forEach(a=>gyudaganDropCopy(f,a,'fades unused'));   // build 10.68
     if(f._theftDn){ f.currentATK=(f.currentATK||0)+f._theftDn; f.atkBonus=(f.atkBonus||0)+f._theftDn; f._theftDn=0; log(`🐾 ${DB[f.cid]?.name} gets its Attack back (Primal Theft ends).`,'info'); }
     if(f._theftUp){ f.currentATK=Math.max(0,(f.currentATK||0)-f._theftUp); f.atkBonus=(f.atkBonus||0)-f._theftUp; f._theftUp=0; }
@@ -26258,6 +26311,7 @@ function _menuMusicWanted(){
   if(gs && gs.classList.contains('active')) return false; // in an actual battle
   const gs2 = document.getElementById('game-screen-2v2');
   if(gs2 && gs2.classList.contains('active')) return false; // 2v2 battle
+  if(typeof avdOnScreen==='function' && avdOnScreen()) return false; // build 10.82: the Avengers: Doomsday screen has its own song
   return true;
 }
 
@@ -26272,6 +26326,7 @@ function updateMenuMusic(){
     if(!a.paused) a.pause();
   }
   updateBattleMusic();
+  if(typeof updateAvdMusic==='function') updateAvdMusic();   // build 10.82: Avengers: Doomsday event song
 }
 
 function stopMenuMusic(){ if(_menuAudio && !_menuAudio.paused) _menuAudio.pause(); }
@@ -26691,6 +26746,23 @@ function aiPowerScanPick(p, list){ const ok=(list||[]).filter(x=>_aiReach(p,x.fc
 function aiSkyfallPick(p, list){ const ok=(list||[]).filter(x=>_aiReach(p,x.fc)&&!statusActive(x.fc,'freeze')&&!hasAbilityLabel(x.fc,'Vortex Shield'));
   return ok.slice().sort((a,b)=>(isTransformationCard(b.fc.cid)-isTransformationCard(a.fc.cid))||effPower(b.fc)-effPower(a.fc))[0]||null; }
 function _aiHasActive(f){ return (DB[f.cid]?.abilities||[]).concat(f.gainedAbilities||[]).some(a=>a&&a.type==='activated'); }
+// ⚜ Royal Pardon (build 10.82): one of your characters back to your hand as a fresh card (finish kept); Equipment → discard pile;
+//   a Fusion brings its materials back too. Tokens never come here (they can't be in a hand).
+function royalPardonReturn(p,f){ const P=G.players[p]; if(!P||!P.field.some(x=>x.uid===f.uid)) return false; const d=DB[f.cid]||{};
+  P.field=P.field.filter(x=>x.uid!==f.uid); const eq=(f.attachments||[]).slice(); eq.forEach(id=>P.discard.push(id)); if(typeof fusionLeaves==='function') try{ fusionLeaves(P,f); }catch(e){}
+  const back=[f.cid]; if(f.fusion){ (f.fusion.cards||[]).forEach(c=>{ if(c!==f.cid&&DB[c]) back.push(c); }); (f.fusion.mats||[]).forEach(m=>{ if(m&&DB[m.cid]) back.push(m.cid); }); }
+  back.forEach((cid,i)=>{ const h=newFC(cid); if(h){ if(i===0) h.variant=f.variant||'none'; P.hand.push(h); } });
+  log(`⚜ Royal Pardon: ${d.name} returns to ${pname(p)}'s hand, free of damage and statuses${eq.length?' — its Equipment goes to the discard pile':''}.`,'gain');
+  if(typeof checkHandLimit==='function') checkHandLimit(p); return true; }
+// CPU (main phase): reset a valuable character that's badly hurt or locked down, if it can afford to replay it soon.
+function aiRoyalPardonPick(p){ const pl=G.players[p]; const L=pl.field.filter(f=>isChar(DB[f.cid])&&!DB[f.cid]?.isToken&&aiFcValue(f)>=8);
+  const bad=L.filter(f=>{ const mx=aiMaxHP(f); const hurt=(f.currentHP||0)<=Math.max(1,Math.floor(mx*.4)); const locked=statusActive(f,'freeze')||statusActive(f,'paralyze')||f._veelden||f._abyss;
+    return (hurt||locked)&&(pl.energy||0)-2>=(DB[f.cid]?.cost||0)-1; });
+  if(!bad.length) return null; const t=bad.slice().sort((a,b)=>aiFcValue(b)-aiFcValue(a))[0]; return {uid:t.uid, s:22+Math.min(14,aiFcValue(t)*.5)}; }
+// 🔯 Veelden Sealing Technique (build 10.82): the opposing character whose abilities matter most (not already sealed, reachable)
+function aiVeeldenPick(p, list){ const L=(list||[]).filter(x=>x&&x.fc&&!x.fc._veelden&&_aiReach(p,x.fc)&&((DB[x.fc.cid]?.abilities||[]).length||(DB[x.fc.cid]?.keywords||[]).length));
+  if(!L.length) return null; const val=x=>{ const d=DB[x.fc.cid], ab=d.abilities||[]; return aiFcValue(x.fc)*.5+ab.length*4+(ab.some(a=>a.type==='passive')?4:0)+(_aiHasActive(x.fc)?3:0)+((d.keywords||[]).length?3:0); };
+  const t=L.slice().sort((a,b)=>val(b)-val(a))[0]; const v=val(t); return v>=10?Object.assign({s:22+Math.min(18,v*.6)},t):null; }
 function aiAbyssalPick(p, list){ const ok=(list||[]).filter(x=>_aiReach(p,x.fc)&&!x.fc._abyss);
   const sil=ok.filter(x=>statusActive(x.fc,'confuse')&&_aiHasActive(x.fc)).sort((a,b)=>aiFcValue(b.fc)-aiFcValue(a.fc))[0]; if(sil) return Object.assign({_s:'silence'},sil);
   const con=ok.filter(x=>!statusActive(x.fc,'confuse')&&!hasAbilityLabel(x.fc,'Vortex Shield')&&!hasAbilityLabel(x.fc,'Spirit Ward')).sort((a,b)=>effPower(b.fc)-effPower(a.fc))[0];
@@ -27186,6 +27258,8 @@ function aiEnumerateActions(p){
       else if(c.id==='virora_beer_bse'){ const _v=chars.filter(f=>isViroraChar(DB[f.cid])&&aiReady(f)&&canCharacterAttack(p,f)); if(_v.length&&enemies.length) s=30; }   // build 10.40
       else if(c.id==='saiyan_blood'){ if(chars.some(f=>DB[f.cid]?.subtypes?.some(x=>/saiyan/i.test(x)))) s=34; else if(chars.length) s=24; }
       else if(c.id==='courts_favor_hoc'){ if(pl._favorTurn!==G.turn){ const gain=harvestOn(p)?4:3; const next=pl.hand.some(h=>h.uid!==fc.uid&&DB[h.cid]&&DB[h.cid].type!=='energy_card'&&!DB[h.cid].transformOnly&&(DB[h.cid].cost||0)>pl.energy-1&&(DB[h.cid].cost||0)<=pl.energy-1+gain); s=next?48:20; } }
+      else if(c.id==='royal_pardon_bse'){ const _r=aiRoyalPardonPick(p); if(_r) s=Math.round(_r.s); }   // build 10.82
+      else if(c.id==='veelden_sealing_technique_bse'){ const _f=[]; hocEnemies(p).forEach(op=>(G.players[op]?.field||[]).forEach(f=>{ if(isChar(DB[f.cid])) _f.push({fc:f,p:op}); })); const _v=aiVeeldenPick(p,_f); if(_v) s=Math.round(_v.s); }   // build 10.82
       else if(c.id==='primal_pulse_bse'){ const _d=chars.length>=3; const _next=pl.hand.some(h=>h.uid!==fc.uid&&DB[h.cid]&&DB[h.cid].type!=='energy_card'&&!DB[h.cid].transformOnly&&(DB[h.cid].cost||0)>pl.energy-1&&(DB[h.cid].cost||0)<=pl.energy+1); s=_d?40:(_next?34:-1); }   // build 10.80: play it for the draw, or when +1 net Energy unlocks a card
       else if(c.id==='twin_tornadoes_bse'){ const _t=enemies.filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)); if(_t.length){ const _k=_t.filter(e=>(e.fc.currentHP||0)<=Math.max(0,2-(e.fc.nullify||0))).length; s=30+Math.min(2,_t.length)*5+Math.min(2,_k)*16; } }   // build 10.51
       else if(c.id==='winters_approach_hoc'){ if(enemies.length) s=30+Math.min(2,enemies.length)*4+(harvestOn(p)&&enemies.length>1?6:0); }
@@ -27343,6 +27417,8 @@ function aiBurstResponse(ap, afc, dp, dfc){
   { const pie=hand.find(f=>f.cid==='harvest_pie_hoc'); if(pie&&Math.min(mx,dfc.currentHP+(harvestOn(dp)?3:2))>dmg&&tryPlay(pie)) return; }
   // build 10.73: Hold the Line keeps the defender alive (at 1 Health) this turn
   { const htl=hand.find(f=>f.cid==='hold_the_line_bse'); if(htl&&dfc._holdLine!==holdLineKey()&&aiFcValue(dfc)>=6){ _aiHoldHint=dfc.uid; try{ if(tryPlay(htl)) return; } finally{ _aiHoldHint=null; } } }
+  // build 10.82: Royal Pardon pulls the defender back to hand before the hit lands
+  { const rp=hand.find(f=>f.cid==='royal_pardon_bse'); if(rp&&!DB[dfc.cid]?.isToken&&aiFcValue(dfc)>=6&&pl.field.some(f=>f.uid===dfc.uid)){ _aiHoldHint=dfc.uid; try{ if(tryPlay(rp)) return; } finally{ _aiHoldHint=null; } } }
   // 3) Saiyan Blood (+2/+3 DEF)
   const sb=hand.find(f=>f.cid==='saiyan_blood'); if(sb){ const bonus=DB[dfc.cid]?.subtypes?.some(x=>/saiyan/i.test(x))?3:2; if(dfc.currentHP+bonus>dmg&&tryPlay(sb)) return; }
 }
@@ -27601,12 +27677,13 @@ const KEYWORDS = {
   drain:        {label:'Drain',        cls:'kw-drain',        desc:'Gain Energy equal to the combat damage it deals.'},
   warp:         {label:'Warp',         cls:'kw-warp',         desc:'Has an enter-the-field effect.'},
 };
-function hasKW(fc, kw){ if(DB[fc.cid]?.keywords?.includes(kw))return true; if(Array.isArray(fc&&fc.gainedKeywords)&&fc.gainedKeywords.includes(kw)) return true;
+function hasKW(fc, kw){ const _sl=!!(fc&&fc._veelden);   // 🔯 Veelden Sealing Technique (build 10.82): its own keywords are off; Equipment-given ones stay
+  if(!_sl&&DB[fc.cid]?.keywords?.includes(kw))return true; if(!_sl&&Array.isArray(fc&&fc.gainedKeywords)&&fc.gainedKeywords.includes(kw)) return true;
   if(kw==='onslaught'&&fc&&fc._avState>0) return true; // 🌀 Aang: Avatar State
   if(kw==='burst_speed'&&fc&&(fc.attachments||[]).includes('stormstride_anklets_bse')) return true; // 🪽 Stormstride Anklets (build 10.72)
   if(fc&&fc._edgeKW&&fc._edgeKW.kw===kw&&typeof G!=='undefined'&&G&&fc._edgeKW.turn===G.turn&&fc._edgeKW.ap===G.activePlayer) return true; // ⚔ Necrid: Ethereal Edge (until end of turn)
   // STANCES (Pavi): Air Stance grants Onslaught, Earth Stance grants Guardian — only while that stance is active.
-  if(fc&&fc.stance&&(kw==='onslaught'||kw==='guardian')&&stanceGrantsKW(fc,kw)) return true;
+  if(fc&&fc.stance&&!_sl&&(kw==='onslaught'||kw==='guardian')&&stanceGrantsKW(fc,kw)) return true;
   return false; }
 // Passive abilities that are really a keyword in disguise — stealing one grants the keyword.
 const KEYWORD_PASSIVES={'Blue Tempest':'onslaught','Rage of Sparta':'burst_speed','Flash Step':'burst_speed','Spider Agility':'burst_speed','Hulk Smash':'breakthrough','Four as One':'onslaught','Four Elements Unbound':'onslaught','Muladhara':'resolve','Unbreakable':'resolve','Legendary Wall':'guardian','Worldbreaker':'breakthrough','Radiation Regrowth':'regeneration','Healing Factor':'regeneration','Tingling Senses':'burst_speed','I Can Do This All Day':'guardian'};
@@ -33674,7 +33751,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.81';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.82';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
@@ -47029,21 +47106,61 @@ function avdAfterDone(){
 // ── the event-open intro: the clock ticks in the dark, green lightning, the set logo slams in with the countdown.
 //    Full (~2.6 s) the first time each Eastern day, a quick 1 s pop after that; tap to skip; off with reduced motion / animations off.
 // Rulk's Blender intro replaces the full animation once AVD_INTRO_VIDEO points at it (Scans repo, Special Events/Avengers Doomsday/Cutscenes/).
-const AVD_INTRO_VIDEO='';
-function avdPlayVideo(url,cb){
-  let L=document.getElementById('av-video'); if(!L){ L=document.createElement('div'); L.id='av-video'; document.body.appendChild(L); }
-  L.innerHTML=`<video playsinline preload="auto"></video><button type="button" class="av-vskip">SKIP ›</button>`; L.className='on';
-  const v=L.querySelector('video'); let done=false;
-  const fin=ok=>{ if(done) return; done=true; try{ v.pause(); }catch(e){} L.classList.add('out'); setTimeout(()=>{ L.className=''; L.innerHTML=''; },380); if(cb) cb(ok); };
-  v.onended=()=>fin(true); v.onerror=()=>fin(false); L.querySelector('.av-vskip').onclick=()=>fin(true);
-  const t=setTimeout(()=>{ if(v.readyState<2) fin(false); },4000);   // slow connection → don't hold the player up
-  v.oncanplay=()=>clearTimeout(t); v.src=url; const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{ v.muted=true; v.play().catch(()=>fin(false)); });
+// build 10.82: Virora's intro videos (no audio track → always muted; the game adds its own sounds on the cues below, in seconds)
+const AVD_VID_BASE='https://dbvirora.github.io/Lord-Of-States-Game-Site/videos/events/avengers-doomsday/december-2026/';
+const AVD_INTRO={full:AVD_VID_BASE+'event_intro_subtitled.mp4', mobile:AVD_VID_BASE+'event_intro_mobile.mp4', short:AVD_VID_BASE+'event_intro_short.mp4', end:AVD_VID_BASE+'event_intro_end.png',
+  cues:{full:[[1,'click'],[3,'click'],[5.4,'click'],[6.93,'click'],[16.27,'click'],[22,'secretUnlock'],[23.33,'heraldSlam']], short:[[0.33,'secretUnlock'],[1.67,'heraldSlam']]}};
+const AVD_INTRO_VIDEO=AVD_INTRO.full;
+function avdPortrait(){ try{ return innerHeight>innerWidth; }catch(e){ return false; } }
+// build 10.82: Avengers: Doomsday music, made by Virora (Scans repo music/Events/Avengers Doomsday Event/December 2026/)
+const AVD_MUSIC_BASE='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/music/Events/Avengers%20Doomsday%20Event/December%202026/';
+const AVD_BGM_URL=AVD_MUSIC_BASE+'Lord%20Of%20Courts%20-%20(Doomsday%20Event%20%232)%20The%20Incursions%20Haven%20-%20Made%20By%20Virora.mp3';   // event screen loop
+const AVD_INTRO_MUSIC={full:AVD_MUSIC_BASE+'Intro%20Cuts/Kneel%20Below%20(Intro%20Full).mp3', short:AVD_MUSIC_BASE+'Intro%20Cuts/Kneel%20Below%20(Intro%20Short).mp3'};   // Kneel Below, cut to the videos
+const AVD_INTRO_GAIN=0.8, AVD_BGM_GAIN=1;   // share of the player's Music volume
+let _avdBgm=null, _avdIntroOn=false, _avdIntroAu=null;
+function avdMusicOn(){ return !(typeof _gameSettings!=='undefined'&&_gameSettings.music===false); }
+function avdMusicVol(g){ const mv=(typeof _gameSettings!=='undefined'&&_gameSettings.musicVolume!=null)?_gameSettings.musicVolume:0.4; return Math.max(0,Math.min(1,mv*g)); }
+function avdOnScreen(){ const el=document.getElementById('avd-screen'); return !!(el&&el.classList.contains('active')); }
+function avdFade(a,to,ms,then){ if(!a) return; clearInterval(a._fadeT); const from=a.volume, t0=Date.now(); a._fading=true;
+  a._fadeT=setInterval(()=>{ const k=Math.min(1,(Date.now()-t0)/ms); try{ a.volume=Math.max(0,Math.min(1,from+(to-from)*k)); }catch(e){} if(k>=1){ clearInterval(a._fadeT); a._fading=false; if(then) then(); } },40); }
+function avdBgmWanted(){ return avdMusicOn()&&!(typeof _cutsceneActive!=='undefined'&&_cutsceneActive)&&!_avdIntroOn&&!!AVD_BGM_URL&&avdOnScreen(); }
+// the event song: only on the Doomsday screen; pauses in matches and on every other menu (picks up where it left off)
+function updateAvdMusic(){
+  if(_avdIntroAu&&!_avdIntroAu._pre){ const a=_avdIntroAu; a.muted=!avdMusicOn(); if(!a._fading) a.volume=avdMusicVol(AVD_INTRO_GAIN); }   // Music on/off + volume reach the intro song too
+  const want=avdBgmWanted(), unlocked=(typeof _musicUnlocked==='undefined')||_musicUnlocked;
+  if(!_avdBgm){ if(!want) return; _avdBgm=new Audio(AVD_BGM_URL); _avdBgm.loop=true; _avdBgm.preload='auto'; }
+  const vol=avdMusicVol(AVD_BGM_GAIN);
+  if(want&&unlocked){ if(_avdBgm.paused){ _avdBgm.volume=0; const pr=_avdBgm.play(); avdFade(_avdBgm,vol,1200); if(pr&&pr.catch) pr.catch(()=>{}); } else if(!_avdBgm._fading) _avdBgm.volume=vol; }
+  else if(!_avdBgm.paused){ clearInterval(_avdBgm._fadeT); _avdBgm._fading=false; _avdBgm.pause(); }
 }
+function avdPlayVideo(url,cb,opts){ opts=opts||{};
+  let L=document.getElementById('av-video'); if(!L){ L=document.createElement('div'); L.id='av-video'; document.body.appendChild(L); }
+  L.innerHTML=`<video playsinline muted preload="auto"${opts.poster?` poster="${opts.poster}"`:''}></video>${opts.poster?`<img class="av-vend" src="${opts.poster}" alt="">`:''}<button type="button" class="av-vskip">SKIP ›</button>`; L.className='on';
+  const v=L.querySelector('video'); v.muted=true; v.defaultMuted=true; let done=false, started=false; const cues=(opts.cues||[]).slice();
+  // the song for this cut: started (muted) inside the tap so phones allow it, then unmuted in step with the video
+  let au=null; if(_avdIntroAu){ try{ _avdIntroAu.pause(); }catch(e){} _avdIntroAu=null; }
+  if(opts.music&&avdMusicOn()){ au=new Audio(opts.music); au.preload='auto'; au.muted=true; au._pre=true; _avdIntroAu=au; _avdIntroOn=true; updateAvdMusic();
+    const p0=au.play(); if(p0&&p0.then) p0.then(()=>{ if(!started&&!done){ try{ au.pause(); au.currentTime=0; }catch(e){} } }).catch(()=>{}); }
+  const auStop=(ms)=>{ if(!au) return; const a=au; au=null; const end=()=>{ try{ a.pause(); }catch(e){} if(_avdIntroAu===a) _avdIntroAu=null; };
+    if(ms&&!a.paused&&!a.muted) avdFade(a,0,ms,end); else end(); };
+  const fin=ok=>{ if(done) return; done=true; try{ v.pause(); }catch(e){} auStop(ok?400:0); _avdIntroOn=false; if(typeof updateAvdMusic==='function') updateAvdMusic();
+    L.classList.add('out'); setTimeout(()=>{ L.className=''; L.innerHTML=''; },380); if(cb) cb(ok); };
+  const tick=()=>{ if(done) return; while(cues.length&&v.currentTime>=cues[0][0]){ const c=cues.shift(); if(typeof trSfx==='function') trSfx(c[1]); }
+    if(au&&started&&!au.paused&&Math.abs(au.currentTime-v.currentTime)>0.3){ try{ au.currentTime=v.currentTime; }catch(e){} }   // keep the song on the picture
+    if(!v.paused&&!v.ended) requestAnimationFrame(tick); };
+  v.onplaying=()=>{ if(au&&!done){ started=true; au._pre=false; try{ au.currentTime=v.currentTime; }catch(e){} au.muted=!avdMusicOn(); au.volume=avdMusicVol(AVD_INTRO_GAIN); const pr=au.play(); if(pr&&pr.catch) pr.catch(()=>{}); } requestAnimationFrame(tick); };
+  v.onwaiting=()=>{ if(au&&started&&!v.ended) try{ au.pause(); }catch(e){} };   // buffering → the song waits too
+  v.onended=()=>{ if(done) return; if(opts.poster){ L.classList.add('held'); setTimeout(()=>fin(true),opts.hold||900); } else fin(true); };   // hold on the logo (the song fades out on its own), then fade into the page
+  v.onerror=()=>fin(false); L.querySelector('.av-vskip').onclick=()=>fin(true);
+  const t=setTimeout(()=>{ if(v.readyState<2) fin(false); },6000);   // slow connection → don't hold the player up
+  v.oncanplay=()=>clearTimeout(t); v.src=url; const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>fin(false));
+}
+function avdIntroFull(){ avdPlayVideo(avdPortrait()?AVD_INTRO.mobile:AVD_INTRO.full, ok=>{ if(!ok) avdAnimIntro(true); }, {poster:AVD_INTRO.end, cues:AVD_INTRO.cues.full, hold:1000, music:AVD_INTRO_MUSIC.full}); }
 function avdOpenIntro(){
   if(_avd.after||(typeof trMotion==='function'&&!trMotion())) return;
   let full=true; const day=avdDayKey(); try{ full=localStorage.getItem('loc_avd_intro')!==day; localStorage.setItem('loc_avd_intro',day); }catch(e){}
-  if(full&&AVD_INTRO_VIDEO){ avdPlayVideo(AVD_INTRO_VIDEO,ok=>{ if(!ok) avdAnimIntro(true); }); return; }
-  avdAnimIntro(full);
+  if(full){ avdIntroFull(); return; }   // first open today: the full intro
+  avdPlayVideo(AVD_INTRO.short, ok=>{ if(!ok) avdAnimIntro(false); }, {poster:AVD_INTRO.end, cues:AVD_INTRO.cues.short, hold:600, music:AVD_INTRO_MUSIC.short});   // later opens: midnight → the logo
 }
 function avdAnimIntro(full){
   let L=document.getElementById('av-open'); if(!L){ L=document.createElement('div'); L.id='av-open'; document.body.appendChild(L); }
@@ -47065,7 +47182,7 @@ function avdCrestWire(){ const c=document.getElementById('av-crest'); if(!c||c._
   c.addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; const r=c.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
     c.style.setProperty('--ry',(x*14).toFixed(2)+'deg'); c.style.setProperty('--rx',(-y*10).toFixed(2)+'deg'); });
   c.addEventListener('pointerleave',()=>{ c.style.setProperty('--ry','0deg'); c.style.setProperty('--rx','0deg'); }); }
-function avdCrestTap(){ if(typeof avdPlayVideo==='function'&&AVD_INTRO_VIDEO) avdPlayVideo(AVD_INTRO_VIDEO,ok=>{ if(!ok) avdAnimIntro(true); }); else avdAnimIntro(true); }
+function avdCrestTap(){ if(typeof avdIntroFull==='function') avdIntroFull(); else avdAnimIntro(true); }   // build 10.82: replay the full video intro
 // build 10.78: the event's fan disclaimer + credits (the ⓘ button in the header, the footer line)
 const AVD_ABOUT={
   intro:'Lord of Courts is a free, fan-made card game by Virora. This event is an unofficial fan tribute to Avengers: Doomsday, made just for fun.',
