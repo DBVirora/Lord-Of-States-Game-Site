@@ -10498,7 +10498,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.79 · event copy</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.80 · K'Von · Primal Pulse</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11617,8 +11617,15 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 //   build, date, cards: [{id, set, number, rarity, scan, newAbilities:[labels]}],
 //   abilities: [labels whose rules changed], screens: [what UI changed], data: [other].
 // ═══════════════════════════════════════════════════════════════════════
-const GAME_BUILD='10.76'; // rules version — must match the opponent's client (web or PC) for online play
+const GAME_BUILD='10.80'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.80', date:'2026-12-02',
+    cards:[{id:'primal_pulse_bse', set:'base_set', number:'091/150', rarity:'uncommon', scan:'Sets/BASE SET/091-150 (Primal Pulse).png', newAbilities:['Primal Pulse'], note:"Primal Pulse · Instant · Yellow · Uncommon · cost 1."},
+      {id:'kvon_bse', set:'base_set', number:'124/150', rarity:'uncommon', scan:"Sets/BASE SET/124-150 (K'Von).png", newAbilities:['Cleansing Flame'], note:"K'Von · Character · White · Uncommon · cost 5 · 5/4 · subtypes ['Saiyan','Warrior'] · no forms. Main menu art: 'Main Menu Images/Kvon1.jpg'."}],
+    abilities:["PRIMAL PULSE (Instant, executeInstantEffect case 'primal_pulse_bse'): +2 White Energy (uncolored: pl.energy += 2, like Royal Favor); then if you control 3+ characters on your field (Heralds aren't field characters; tokens count) draw 1. Playable in the Burst Window like any Instant. CPU: plays it when it would draw, or when the net +1 Energy lets it afford a card in hand; otherwise holds it.",
+      "CLEANSING FLAME (K'Von, activated, 1⚡, limit every_other_turn, paid → no tap): choose one of your characters that is Burned, Frozen, Paralyzed or Confused → it loses all four of those (cureStatus each). Poison is not on the card's list and stays. No such character → refunded ('not used'); closing the chooser → refunded. CPU: scores it when one of its characters has one of those statuses (Freeze/Paralyze highest) and picks the most valuable afflicted character."],
+    rules:["GAME_BUILD '10.80' (new card: web ↔ PC online needs both on 10.80). WEB_BUILD '10.80'."],
+    data:["Scan: Sets/BASE SET/124-150 (K'Von).png (URL-encoded 124-150%20(K'Von).png)."] },
   { build:'10.79', date:'2026-12-02',
     cards:[],
     abilities:[],
@@ -13073,6 +13080,8 @@ const DEFAULTS={
   heartroot_talisman_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/099-150%20(Heartroot%20Talisman).png',
   velody_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/051-150%20(Velody).png',
   iyana_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/118-150%20(Iyana).png',
+  kvon_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/124-150%20(K%27Von).png',
+  primal_pulse_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/091-150%20(Primal%20Pulse).png',
   keith_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/044-150%20(Keith%20Base).png',
   keith_primal_chaotic_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/135-150%20(Keith%20Primal%20Chaotic).png',
   navi_bse: 'https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/refs/heads/main/Sets/BASE%20SET/055-150%20(Navi).png',
@@ -13698,6 +13707,13 @@ const DB={
   keith_primal_chaotic_bse:{id:'keith_primal_chaotic_bse',rarity:'uncommon',name:'Keith (Primal Chaotic)',color:'black',charName:'Keith',charLine:'keith',formTier:'primal_chaotic',transformOnly:true,transformsFrom:'keith_bse',subtypes:['Prime','Saiyan'],type:'char',race:'Prime Saiyan',cost:6,atk:7,hp:5,sym:'KEIPC',setId:'base_set',cardNumber:'135/150',keywords:[],nextForms:[],
     abilities:[{label:'Chaotic Hunger',type:'triggered',cost:0,text:'When Keith (Primal Chaotic) destroys a character in combat, gain 2 Energy.'},
       {label:'Primal Offering',type:'triggered',cost:0,text:'Whenever you sacrifice one of your characters, Keith (Primal Chaotic) gets +3 ATK until end of turn.'}],transforms:[]},
+  // ── PRIMAL PULSE (091/150) — build 10.80. Yellow Uncommon Instant: +2 White Energy; with 3+ characters (not Heralds) draw 1.
+  primal_pulse_bse:{id:'primal_pulse_bse',rarity:'uncommon',name:'Primal Pulse',color:'yellow',charName:'Primal Pulse',subtypes:['Instant'],type:'instant',race:'Instant',cost:1,atk:0,hp:0,sym:'⚡',setId:'base_set',cardNumber:'091/150',keywords:[],nextForms:[],
+    abilities:[{label:'Primal Pulse',type:'instant',cost:0,text:"Gain 2 White Energy. If you control 3 or more characters (Heralds don't count), draw 1 card."}],transforms:[]},
+  // ── K'VON (124/150) — build 10.80. White Uncommon. Cleansing Flame: 1⚡ every other turn, one of your characters loses Burn,
+  //    Freeze, Paralyze and Confusion (the card names those four; Poison stays).
+  kvon_bse:{id:'kvon_bse',rarity:'uncommon',name:"K'Von",color:'white',charName:"K'Von",subtypes:['Saiyan','Warrior'],type:'char',race:'Saiyan Warrior',cost:5,atk:5,hp:4,sym:'KVN',setId:'base_set',cardNumber:'124/150',keywords:[],nextForms:[],
+    abilities:[{label:'Cleansing Flame',type:'activated',cost:1,limit:'every_other_turn',text:'Pay 1 Energy: Remove all statuses (Burn, Freeze, Paralyze, Confusion) from one of your characters. (Every other turn)'}],transforms:[]},
   // ── IYANA (118/150) — build 10.70. Yellow Common. Violet Fist: her attack on a Paralyzed character is +3 (executeCombatDamage).
   iyana_bse:{id:'iyana_bse',rarity:'common',name:'Iyana',color:'yellow',charName:'Iyana',subtypes:['Martial Artist','Human'],type:'char',race:'Martial Artist Human',cost:4,atk:3,hp:4,sym:'IYA',setId:'base_set',cardNumber:'118/150',keywords:[],nextForms:[],
     quote:'Every fighter has a fault line. I find it.',
@@ -19946,6 +19962,12 @@ function executeInstantEffect(p, cardId){
       if(big){ drawCard(p); log(`🅰 Heroes United: ${pname(p)} draws 1 card.`,'gain'); }
       break;
     }
+    case 'primal_pulse_bse': {   // build 10.80: +2 White (uncolored) Energy; 3+ characters on your field (Heralds aren't on it) → draw 1
+      pl.energy=(pl.energy||0)+2; const n=pl.field.filter(f=>isChar(DB[f.cid])).length;
+      log(`⚡ Primal Pulse: ${pname(p)} gains 2 White Energy${n>=3?' and draws 1 card':''}.`,'gain');
+      if(n>=3) drawCard(p);
+      break;
+    }
     case 'rebuild_sadala_bse': {   // build 10.60: Raise the Banners
       let k=0, t=0;
       pl.field.filter(f=>isChar(DB[f.cid])).forEach(f=>{ const h=healFc(f,isSaiyanChar(DB[f.cid])?2:1); if(h>0){ k++; t+=h; } });
@@ -24033,6 +24055,28 @@ function runAbilityEffect(fc, abl, pl){
     }
     return;
   }
+  // ── K'VON BSE 124/150: Cleansing Flame — 1⚡, every other turn, paid → no tap. One of your characters loses Burn, Freeze, Paralyze
+  //    and Confusion (Poison isn't on the card's list, so it stays). Nobody has one of them, or the chooser is closed → refunded.
+  if(label==='Cleansing Flame'){
+    const ap=G.activePlayer, P=G.players[ap]; const _undo=_abilityUndo; const CF=['burn','freeze','paralyze','confuse'];
+    const stOf=(f)=>CF.filter(k=>statusActive(f,k));
+    const mine=P.field.filter(f=>isChar(DB[f.cid])&&stOf(f).length);
+    if(!mine.length){ if(_undo) _undo(); log("Cleansing Flame: none of your characters is Burned, Frozen, Paralyzed or Confused — not used.",'dmg'); renderAll(); return; }
+    const finish=(t)=>{ const sts=stOf(t); const _fx=(typeof fxPush==='function')?fxPush(fc.cid,'Cleansing Flame',fc.uid):null;
+      sts.forEach(k=>cureStatus(t,k)); if(typeof fxPop==='function') fxPop(_fx);
+      log(`🔥 Cleansing Flame: ${DB[t.cid].name} is cleansed of ${sts.map(k=>STATUS_META[k]?.label||k).join(', ')}.`,'gain');
+      if(typeof recalcPassives==='function') recalcPassives(); renderAll(); };
+    if(seqIsLocalHuman(ap)&&!G._aiAuto){
+      seqChoose('🔥 Cleansing Flame','Choose one of your characters: it loses Burn, Freeze, Paralyze and Confusion.',
+        mine.map(f=>({label:DB[f.cid].name, sub:stOf(f).map(k=>(STATUS_META[k]?.icon||'')+' '+(STATUS_META[k]?.label||k)).join(' · '), val:f.uid})),
+        (uid)=>{ const t=P.field.find(f=>f.uid===uid); if(!t){ if(_undo) _undo(); renderAll(); return; } finish(t); },
+        ()=>{ if(_undo) _undo(); log('Cleansing Flame: cancelled — Energy back.','info'); });
+    } else {
+      const val=(f)=>(statusActive(f,'freeze')||statusActive(f,'paralyze')?10:0)+(statusActive(f,'burn')?4:0)+(statusActive(f,'confuse')?4:0)+aiFcValue(f)*.2;
+      finish(mine.slice().sort((a,b)=>val(b)-val(a))[0]);
+    }
+    return;
+  }
   if(label==='Radiant Blessing'){
     const ap=G.activePlayer, P=G.players[ap]; const _undo=_abilityUndo;
     const stOf=(f)=>Object.keys(f.statuses||{}).filter(k=>f.statuses[k]>0);
@@ -26995,6 +27039,8 @@ function aiScoreAbility(p, fc, abl, src){
     if(abl.label==='Mach Speed') return (_e.length||((typeof _fusionOpps==='function')?_fusionOpps(p):[p===1?2:1]).some(q=>{ const h=G.players[q]?.herald; return h&&!isHeraldBroken(h); }))?26:-1;
     if(!_e.length) return -1;
     return _r.some(f=>_e.some(e=>(e.currentHP||0)<=(f.currentATK||0)+4&&(e.currentHP||0)>(f.currentATK||0)))?44:-1; }
+  if(abl.label==='Cleansing Flame'){ const _CF=['burn','freeze','paralyze','confuse']; const _m=pl.field.filter(f=>isChar(DB[f.cid])&&_CF.some(k=>statusActive(f,k))); if(!_m.length) return -1;   // build 10.80 · K'Von
+    return 4+Math.max(..._m.map(f=>(statusActive(f,'freeze')||statusActive(f,'paralyze')?8:0)+(statusActive(f,'burn')?4:0)+(statusActive(f,'confuse')?4:0)+Math.min(8,aiFcValue(f)*.3))); }
   if(abl.label==='Radiant Blessing'){ const _m=pl.field.filter(f=>isChar(DB[f.cid])); if(!_m.length) return -1;
     const sc=_m.map(f=>Math.min(3,aiMaxHP(f)-(f.currentHP||0))*2+(Object.keys(f.statuses||{}).some(k=>f.statuses[k]>0)?6:0)); const best=Math.max(...sc);
     return best>=4?3+best:-1; } // at least 2 missing Health or a status to clear
@@ -27132,6 +27178,7 @@ function aiEnumerateActions(p){
       else if(c.id==='virora_beer_bse'){ const _v=chars.filter(f=>isViroraChar(DB[f.cid])&&aiReady(f)&&canCharacterAttack(p,f)); if(_v.length&&enemies.length) s=30; }   // build 10.40
       else if(c.id==='saiyan_blood'){ if(chars.some(f=>DB[f.cid]?.subtypes?.some(x=>/saiyan/i.test(x)))) s=34; else if(chars.length) s=24; }
       else if(c.id==='courts_favor_hoc'){ if(pl._favorTurn!==G.turn){ const gain=harvestOn(p)?4:3; const next=pl.hand.some(h=>h.uid!==fc.uid&&DB[h.cid]&&DB[h.cid].type!=='energy_card'&&!DB[h.cid].transformOnly&&(DB[h.cid].cost||0)>pl.energy-1&&(DB[h.cid].cost||0)<=pl.energy-1+gain); s=next?48:20; } }
+      else if(c.id==='primal_pulse_bse'){ const _d=chars.length>=3; const _next=pl.hand.some(h=>h.uid!==fc.uid&&DB[h.cid]&&DB[h.cid].type!=='energy_card'&&!DB[h.cid].transformOnly&&(DB[h.cid].cost||0)>pl.energy-1&&(DB[h.cid].cost||0)<=pl.energy+1); s=_d?40:(_next?34:-1); }   // build 10.80: play it for the draw, or when +1 net Energy unlocks a card
       else if(c.id==='twin_tornadoes_bse'){ const _t=enemies.filter(e=>!hasDrunkenStance(e.fc)&&!spaceShielded(e.fc)); if(_t.length){ const _k=_t.filter(e=>(e.fc.currentHP||0)<=Math.max(0,2-(e.fc.nullify||0))).length; s=30+Math.min(2,_t.length)*5+Math.min(2,_k)*16; } }   // build 10.51
       else if(c.id==='winters_approach_hoc'){ if(enemies.length) s=30+Math.min(2,enemies.length)*4+(harvestOn(p)&&enemies.length>1?6:0); }
       else if(c.id==='harvest_pie_hoc'){ if(wounded.length) s=34+wounded.length*4+(harvestOn(p)?3:0); }
@@ -33619,7 +33666,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.79';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.80';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
