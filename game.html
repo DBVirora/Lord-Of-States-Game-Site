@@ -10500,7 +10500,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.82 · Veelden Sealing Technique · Royal Pardon · Doomsday intro + music</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.83 · Transformation Trees</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -10825,6 +10825,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
       <div id="bld-types" style="display:flex;gap:5px;flex-wrap:wrap"></div>
       <button type="button" class="dk-pill bld-craft" id="bld-craft" style="display:none" onclick="bldCraftToggle()" title="Also show cards you can craft with Court Shards"></button>
       <div style="flex:1"></div>
+      <select id="builder-char-filter" class="bld-sel" onchange="_bPage=0;renderBuilderCards()" title="Every card of one character: base cards, transformations and fusions"><option value="all">CHARACTER · ALL</option></select>
       <select id="builder-set-filter" class="bld-sel" onchange="_bPage=0;renderBuilderCards()"><option value="all">SET · ALL</option></select>
       <select id="builder-rarity-filter" class="bld-sel" onchange="_bPage=0;renderBuilderCards()">
         <option value="all">RARITY · ALL</option><option value="common">COMMON</option><option value="uncommon">UNCOMMON</option><option value="rare">RARE</option><option value="legend">LEGEND</option><option value="mythic">MYTHIC</option><option value="secret">SECRET RARE</option></select>
@@ -11448,6 +11449,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
   <div class="reg-top">
     <button class="reg-back" onclick="showScreen('menu-screen')">← BACK</button>
     <button class="reg-back reg-drawer-btn" onclick="document.getElementById('reg-list').classList.toggle('open')">☰ ENTRIES</button>
+    <button class="reg-back reg-tree-btn" onclick="tftPicker()" title="Every character's transformation tree">🌳 TREES</button>
     <h2 class="reg-title">COURT REGISTRY<small id="reg-sub">BASE SET · 0 / 0 REGISTERED</small></h2>
     <div class="reg-shards" id="reg-shards" style="display:none"></div>
     <div class="reg-filters">
@@ -11621,6 +11623,16 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 // ═══════════════════════════════════════════════════════════════════════
 const GAME_BUILD='10.82'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.83', date:'2026-12-03',
+    cards:[],
+    abilities:[],
+    screens:["DECK BUILDER deck list: transformation forms (transformOnly) get their own TRANSFORMATIONS column after CHARACTERS (DK_TYPE_ORDER + dkBucket). A form that nothing in the deck can transform into (closure of getTransformTargets from the deck's non-form cards) shows ⚠ with the bases to add; a Fusion card whose fusionMaterials names have no card in the deck shows ⚠.",
+      "DECK BUILDER filters: CHARACTER dropdown (builder-char-filter) next to SET: every card of one character (grouped by charName, else the name without its parentheses) plus the fusions it's a material of. Lists only characters you own a card of. The TRANSFORMS type chip already existed.",
+      "TRANSFORMATION TREE (tftOpen(cid) / tftPicker()): full-screen overlay, one tree per character name. Each LINE = a connected group of transform routes across every set (forms of one character in any set share its charLine, so a new set's base and forms join the same line; a line with cards from 2+ sets is titled CROSS-SET LINE, lists its sets and shows a set code on each card — the set's `code` if _cardSets has one, else BSE/PROMO/HOC/AVD/SHOP or the set name's initials): base card(s) on the left → a trunk → one lane per path (Saiyan / God / Legendary / Avatar / Chakra (open: dashed, 'shift freely') / the form's own name for custom forms like Primal Destroyer, Spirit of Raava, Nightmare; legacy cards with no tier get a lane per first branch). Forms sit at their rank (formRankOf; else route depth). Chain paths show 'not printed yet' slots for missing ranks below the highest printed one. 'skip +N' = tfSkipSteps from the line's base. ⛓ = transformsFrom. Roots from another line = SPECIAL ROUTE (Virora (Surface) → SSB). Fusion lines (Crystora, Nishvi) show on each material's tree with the materials and methods. The character's cards with no forms are listed under OTHER <NAME> CARDS. Node states follow the Registry (registryView): owned (×copies), sighted (grey), not discovered (card back, ???, 🔒); hidden exclusives stay ???; admins with every card see all. ALL FORMS / MY COLLECTION toggle. IN DECK ×N when opened from the deck builder. Click a known card → showFullCard.",
+      "CONSTELLATION LOOK: each line is a star map (tfmLayout/tfmSky/tfmLinks): base medallion(s) on top with turning rays + orbit rings (2+ bases meet at a star junction), one glowing star-trail per path in its colors (gradient + flowing light + a star bead mid-way, dashed for open paths), forms as medallions (gold ring, turning dashed orbit, card art in a circle), 'not printed yet' ranks as dashed stars, labels beside each star (left lanes on the left, right lanes on the right), a nebula behind each path, twinkling stars, 3D tilt toward the mouse with the sky further back (parallax). INSPECTOR (right panel; a bottom sheet under 900px): the selected/hovered card with a tilting card image, tier + path + rank, set/number, cost, ATK/HP, owned/sighted/not discovered, HOW TO REACH (printed cost from the line's base + skip price and which ranks it skips, 'only from'), BECOMES (its next forms in this line), up to 4 abilities, VIEW FULL CARD. Click a star = inspect (opens the sheet on phones), click it again = showFullCard.",
+      "Entry points: card view button (showFullCard; closes the card view and opens the tree), Registry dossier button, Registry top '🌳 TREES' (character picker with owned progress), deck builder preview button."],
+    rules:["WEB_BUILD '10.83'. GAME_BUILD stays '10.82'. No rule changes: the tree only reads the existing transform rules."],
+    data:[] },
   { build:'10.82', date:'2026-12-02',
     cards:[{id:'royal_pardon_bse', set:'base_set', number:'085/150', rarity:'common', scan:'Sets/BASE SET/085-150 (Royal Pardon).png', newAbilities:['Royal Pardon'], note:"Royal Pardon · Instant · White · Common · cost 2 · full art · quote 'Paradox... your past is not who you are. This kingdom needs you, even if you cannot see it yet. Rise. I free you from these chains.' · HAND_CHOICE_INSTANTS. Main menu art: 'Main Menu Images/Royal Pardon.jpg'."},
       {id:'veelden_sealing_technique_bse', set:'base_set', number:'089/150', rarity:'uncommon', scan:'Sets/BASE SET/089-150 (Veelden Sealing Technique).png', newAbilities:['Veelden Sealing Technique'], note:"Veelden Sealing Technique · Instant · Blue · Uncommon · cost 2 · full art (fullArt:true) · HAND_CHOICE_INSTANTS (charged when the target is picked). Main menu art: 'Main Menu Images/Veelden Sealing Technique.jpg'."}],
@@ -29739,6 +29751,7 @@ function registrySelect(cid,quiet){
     }
     if(c.abilities&&c.abilities.length){ h+='<div class="reg-sec">ABILITIES</div>'+c.abilities.map(a=>`<div class="reg-abl"><span class="kind">${(a.type||'').toUpperCase()}${a.cost?' '+a.cost+'⚡':''}</span><b>${escapeHtml(a.label||'')}</b><div>${escapeHtml(a.text||'')}</div></div>`).join(''); }
     if(c.keywords&&c.keywords.length) h+=`<div class="reg-tags">${c.keywords.map(k=>`<span class="reg-tag">${(KEYWORDS[k]&&KEYWORDS[k].label)||k}</span>`).join('')}</div>`;
+    if(typeof tftHas==='function'&&tftHas(cid)) h+=`<button type="button" class="tft-open-btn reg" onclick="tftOpen('${cid}')">🌳 TRANSFORMATION TREE</button>`;   // build 10.83
     const cnt=(typeof adminHasUnlimitedCards==='function'&&adminHasUnlimitedCards()&&!registryCopies(cid))?'∞':registryCopies(cid); const fins=VARIANT_ORDER.filter(v=>(_collectionFoil[cid]||{})[v]>0).length;
     const decks=Object.values(SAVED_DECKS||{}).filter(d=>d&&Array.isArray(d.cards)&&d.cards.includes(cid)).length;
     h+=`<div class="reg-sec">REGISTRY</div><div class="reg-status">
@@ -31851,6 +31864,7 @@ function showFullCard(cid,fc,holoOverride,nav){
     const t=document.createElement('div');t.style.cssText='font-size:10px;color:#6b7280;margin-top:6px;padding:5px;background:#0f0f1e;border-radius:5px';
     t.textContent='Transforms → '+c.transforms.map(id=>DB[id]?.name||id).join(' / ')+' (next form must be in hand)';wrap.appendChild(t);
   }
+  if(typeof tftHas==='function'&&tftHas(cid)){ const tb=document.createElement('button'); tb.type='button'; tb.className='tft-open-btn fc'; tb.innerHTML='🌳 TRANSFORMATION TREE <small>every form '+_fcEsc(tftModel(tftKey(c)).name)+' can take</small>'; tb.onclick=(e)=>{ e.stopPropagation(); tftOpen(cid); }; wrap.appendChild(tb); }   // build 10.83
   // Herald flip info
   if(c.heraldFlip){
     const hf=document.createElement('div');hf.style.cssText='font-size:10px;color:#c4b5fd;margin-top:6px;padding:5px;background:#1a0a3a;border-radius:5px;border:1px solid #7c3aed';
@@ -33751,7 +33765,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.82';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.83';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
@@ -42891,8 +42905,9 @@ window.addEventListener('load',async()=>{
 // per-copy finishes, collection counts, PRESET_DECKS) is unchanged. New per-deck fields:
 // cover (cid shown on the deck box; defaults to the Herald), fav (bool).
 // ═══════════════════════════════════════════════════════════════════════
-const DK_TYPE_ORDER=['herald','energy_card','base_char','char','team','location','equipment','instant'];
-const DK_TYPE_LABEL={herald:'HERALD',energy_card:'ENERGY',base_char:'BASE CHARS',char:'CHARACTERS',team:'TEAM',location:'LOCATIONS',equipment:'EQUIPMENT',instant:'INSTANTS'};
+const DK_TYPE_ORDER=['herald','energy_card','base_char','char','transform','team','location','equipment','instant'];   // build 10.83: forms get their own column
+const DK_TYPE_LABEL={herald:'HERALD',energy_card:'ENERGY',base_char:'BASE CHARS',char:'CHARACTERS',transform:'TRANSFORMATIONS',team:'TEAM',location:'LOCATIONS',equipment:'EQUIPMENT',instant:'INSTANTS'};
+function dkBucket(c){ return c?(c.transformOnly?'transform':c.type):null; }
 const DK_TYPE_CHIPS=[['all','ALL'],['herald','👑 HERALDS'],['base_char','BASE'],['char','CHARACTERS'],['transform','TRANSFORMS'],['team','TEAM'],['location','LOCATIONS'],['equipment','EQUIPMENT'],['instant','INSTANTS'],['energy_card','⚡ ENERGY']];
 function dkEsc(s){ return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 function dkHeraldCid(cards){ return (cards||[]).find(cid=>DB[cid]&&DB[cid].type==='herald')||null; }
@@ -43178,8 +43193,12 @@ function renderBuilderCards(){
   const setSel=document.getElementById('builder-set-filter'); const setFilter=setSel?setSel.value:'all';
   const sort=document.getElementById('builder-sort')?.value||'set';
   const search=(document.getElementById('builder-search')?.value||'').toLowerCase();
+  if(typeof tftFillCharFilter==='function') tftFillCharFilter();
+  const charSel=document.getElementById('builder-char-filter'); const charFilter=charSel?charSel.value:'all';   // build 10.83
+  const charSet=(charFilter!=='all'&&typeof tftModel==='function')?tftModel(charFilter).cids:null;
   let list=Object.values(DB).filter(c=>{
     if(c.isToken||c.type==='token'||c.type==='system') return false;
+    if(charSet&&!charSet.has(c.id)) return false;
     if(!isCardPlayable(c.id)) return false;
     if(filter==='transform'){ if(!c.transformOnly) return false; }
     else if(filter==='char'){ if(c.type!=='char'||c.transformOnly) return false; }
@@ -43272,6 +43291,7 @@ function bldPreview(cid,variant){
       <button class="dk-btn" style="flex:1;padding:9px 6px;text-align:center" onclick="removeCardFromBuilder('${cid}','${variant}');bldPreview('${cid}','${variant}')" ${inDeck?'':'disabled'}>− REMOVE</button>
       <button class="dk-btn gold" style="flex:1;padding:9px 6px;font-size:12px;text-align:center" onclick="bldAdd('${cid}')" ${inDeck>=cap?'disabled':''}>+ ADD</button>
     </div>
+    ${(typeof tftHas==='function'&&tftHas(cid))?`<button class="dk-btn tft-open-btn" style="padding:9px;text-align:center;font-size:11px" onclick="tftOpen('${cid}')">🌳 TRANSFORMATION TREE</button>`:''}
     <button class="dk-btn${isCover?' teal':''}" style="padding:9px;text-align:center;font-size:11px" onclick="bldSetCover('${cid}')">${isCover?'★ DECK COVER':'☆ SET AS DECK COVER'}</button>
     ${(typeof craftOn==='function'&&craftOn()&&!adminHasUnlimitedCards()&&(()=>{ const k=craftCheck(cid); return k.ok||k.short; })())?`<button class="dk-btn cr-pv" style="padding:9px;text-align:center;font-size:11px" onclick="craftOpenMake('${cid}')">🔨 CRAFT A COPY · ${csAmt(craftCheck(cid).cost,12)}</button>`:''}
     ${tf.length?`<div style="font-size:9px;letter-spacing:1px;color:#6b6b8a;text-align:center">TRANSFORMS → ${dkEsc(tf.join(' → '))}</div>`:''}`;
@@ -43303,8 +43323,9 @@ function renderBuilderDeck(){
   // stacks
   if(!builderDeck.length){ list.innerHTML='<div class="dk-empty" style="grid-column:1/-1">Your deck is empty. Click + on a card above to add it.<br><span style="font-size:10px">60 cards including your Herald · max 4 copies of a card</span></div>'; return; }
   let html='';
+  const _tfReach=(typeof tftDeckReach==='function')?tftDeckReach(builderDeck):null;   // build 10.83: what the deck can transform into
   DK_TYPE_ORDER.forEach(type=>{
-    const entries=builderDeck.filter(e=>DB[e.cid]?.type===type); if(!entries.length) return;
+    const entries=builderDeck.filter(e=>dkBucket(DB[e.cid])===type); if(!entries.length) return;
     entries.sort((a,b)=>(DB[a.cid].cost||0)-(DB[b.cid].cost||0)||DB[a.cid].name.localeCompare(DB[b.cid].name)||VARIANT_ORDER.indexOf(a.variant)-VARIANT_ORDER.indexOf(b.variant));
     const n=entries.reduce((s,e)=>s+e.count,0);
     html+=`<div class="bld-col"><div class="hd"><span>${DK_TYPE_LABEL[type]||type.toUpperCase()}</span><b>${n}</b></div>`;
@@ -43312,7 +43333,7 @@ function renderBuilderDeck(){
       const c=DB[e.cid]; const v=e.variant&&e.variant!=='none'?e.variant:'';
       html+=`<div class="bld-strip${v?' f-'+v:''}${_offS[e.cid]?' bld-off':''}" onclick="bldPreview('${e.cid}','${e.variant||'none'}')" oncontextmenu="event.preventDefault();showFullCard('${e.cid}',null,'${e.variant||'none'}')" title="${dkEsc(c.name)}${v?' · '+VARIANT_META[v].label:''}">
         ${dkImgOrSym(e.cid,'')}
-        <div class="bar"><span class="cost">${type==='herald'?'H':(c.cost||0)}</span><span class="n">${dkEsc(c.name)}${v?' ✦':''}${_offS[e.cid]?'<span style="color:#f87171" title="Switched off right now: this deck can\'t be played until it\'s swapped out"> ⛔</span>':''}${offColorForHerald(heraldCid,e.cid)?'<span style="color:#f87171" title="Off-color for your Herald: Unstable under Herald / Strict Color Rules"> ⚠</span>':''}</span></div>
+        <div class="bar"><span class="cost">${type==='herald'?'H':(c.cost||0)}</span><span class="n">${dkEsc(c.name)}${v?' ✦':''}${(typeof tftDeckWarn==='function')?tftDeckWarn(e.cid,_tfReach):''}${_offS[e.cid]?'<span style="color:#f87171" title="Switched off right now: this deck can\'t be played until it\'s swapped out"> ⛔</span>':''}${offColorForHerald(heraldCid,e.cid)?'<span style="color:#f87171" title="Off-color for your Herald: Unstable under Herald / Strict Color Rules"> ⚠</span>':''}</span></div>
         <div class="ctl"><button style="background:#374151" onclick="event.stopPropagation();removeCardFromBuilder('${e.cid}','${e.variant||'none'}')">−</button><button style="background:#7c3aed" onclick="event.stopPropagation();addCardToBuilder('${e.cid}','${e.variant||'none'}')">+</button></div>
         <div class="x">×${e.count}</div>
       </div>`;
@@ -50113,5 +50134,565 @@ function fgInfuseFx(cid,from,to,cost,before){
 
 </script>
 
+
+<style>
+/* build 10.83: TRANSFORMATION TREES */
+.tft{position:fixed;inset:0;z-index:10400;display:none;flex-direction:column;color:#e9e4ff;
+  background:radial-gradient(1200px 600px at 15% -10%,rgba(124,58,237,.28),transparent 60%),radial-gradient(900px 500px at 110% 110%,rgba(232,197,112,.14),transparent 60%),
+  radial-gradient(circle at 1px 1px,rgba(200,160,255,.07) 1px,transparent 1.5px) 0 0/26px 26px,#07050f;
+  --tft-thw:84px;--tft-thh:118px;--tft-ty:100px;--tft-rowh:204px;--tft-labw:138px;--tft-cellw:118px;--tft-gap:10px}
+.tft.on{display:flex}
+.tft-top{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid rgba(232,197,112,.22);background:linear-gradient(180deg,rgba(20,12,40,.95),rgba(10,7,22,.85))}
+.tft-x{font-family:'Cinzel',serif;font-weight:700;letter-spacing:2px;font-size:12px;color:#e9e4ff;background:#1a1236;border:1px solid #3a2a6a;border-radius:10px;padding:9px 14px;cursor:pointer}
+.tft-x:hover{border-color:#e8c570;color:#f0d58a}
+.tft-ttl{flex:1;min-width:0}
+.tft-ttl small{display:block;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:4px;color:rgba(232,197,112,.8)}
+.tft-ttl b{display:block;font-family:'Cinzel',serif;font-weight:900;font-size:28px;letter-spacing:3px;line-height:1.05;background:linear-gradient(90deg,#fff1b8,#e8c570 40%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tft-ttl span{display:block;font-family:'Share Tech Mono',monospace;font-size:11px;color:#9d93c4;margin-top:2px}
+.tft-tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tft-chip{font-family:'Cinzel',serif;font-weight:700;font-size:10px;letter-spacing:1.5px;padding:7px 11px;border-radius:999px;border:1px solid #3a2a6a;background:#120c26;color:#c4b5fd;cursor:pointer}
+.tft-chip.on{background:linear-gradient(90deg,#7c3aed,#a855f7);color:#fff;border-color:#c4b5fd}
+.tft-chip:hover{border-color:#e8c570}
+.tft-body{flex:1;overflow:auto;padding:16px 18px 40px}
+.tft-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:'Share Tech Mono',monospace;font-size:10px;color:#9d93c4;margin:0 0 14px}
+.tft-legend span{display:inline-flex;align-items:center;gap:6px}
+.tft-legend i{display:inline-block;width:12px;height:16px;border-radius:3px;border:2px solid #e8c570}
+.tft-legend i.sg{border-color:#7c7799;filter:grayscale(1)}.tft-legend i.lk{border:2px dashed #3f3a5a}
+.tft-legend i.gh{width:10px;height:10px;transform:rotate(45deg);border:2px dashed #a78bfa;border-radius:2px}
+.tft-legend b{color:#fbbf24;font-weight:400}
+.tft-line{position:relative;border:1px solid rgba(200,160,255,.18);border-radius:16px;padding:14px 14px 10px;margin:0 0 18px;
+  background:linear-gradient(180deg,rgba(32,20,66,.62),rgba(10,8,24,.72));box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 30px rgba(0,0,0,.35);animation:tftIn .4s ease both}
+.tft-line.fus{border-color:rgba(56,189,248,.28);background:linear-gradient(180deg,rgba(14,40,66,.55),rgba(8,10,24,.75))}
+.tft-line>header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.tft-line>header b{font-family:'Cinzel',serif;font-weight:900;font-size:14px;letter-spacing:3px;color:#f0d58a}
+.tft-line>header span{font-family:'Share Tech Mono',monospace;font-size:10px;color:#9d93c4;letter-spacing:1px}
+.tft-line>header em{font-style:normal;font-family:'Share Tech Mono',monospace;font-size:10px;padding:2px 8px;border-radius:999px;border:1px solid rgba(232,197,112,.35);color:#e8c570}
+.tft-note{font-family:'Share Tech Mono',monospace;font-size:10px;color:#8f86b8;margin:0 0 8px}
+.tft-fus{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 10px;font-family:'Cinzel',serif;font-size:11px;letter-spacing:1px}
+.tft-fus .mat{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;border:1px solid #2a3b5a;background:#0c1426;color:#cfe8ff}
+.tft-fus .mat.me{border-color:#e8c570;color:#fff1b8;box-shadow:0 0 12px rgba(232,197,112,.25)}
+.tft-fus .mat img{width:22px;height:22px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.tft-fus .plus{color:#7dd3fc;font-weight:900}
+.tft-fus .meth{font-family:'Share Tech Mono',monospace;font-size:10px;color:#7dd3fc;padding:3px 8px;border-radius:6px;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25)}
+.tft-scroll{overflow-x:auto;overflow-y:hidden;padding-bottom:6px;scrollbar-width:thin}
+.tft-grid{display:grid;grid-auto-rows:var(--tft-rowh);row-gap:var(--tft-gap);align-items:start;min-width:max-content}
+.tft-roots{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;align-self:stretch;padding-right:18px;position:relative}
+.tft-roots.row{flex-direction:row;flex-wrap:nowrap}
+.tft-roots::after{content:'';position:absolute;right:0;top:50%;width:18px;height:3px;margin-top:-1.5px;background:linear-gradient(90deg,#e8c570,#c4b5fd);box-shadow:0 0 10px rgba(232,197,112,.6)}
+.tft-trunk{position:relative;pointer-events:none;align-self:stretch}
+.tft-trunk::before{content:'';position:absolute;left:0;width:3px;top:calc(var(--tft-ty) - 1.5px);bottom:calc(var(--tft-rowh) - var(--tft-ty) - 1.5px);background:linear-gradient(180deg,#e8c570,#c4b5fd);box-shadow:0 0 10px rgba(232,197,112,.5);border-radius:2px}
+.tft-lab,.tft-cell{position:relative;height:var(--tft-rowh)}
+.tft-lab::before,.tft-cell.trk::before{content:'';position:absolute;left:0;right:0;top:calc(var(--tft-ty) - 1.5px);height:3px;background:linear-gradient(90deg,var(--lc),var(--lc2));box-shadow:0 0 12px var(--lc);z-index:0;border-radius:2px}
+.tft-cell.end::before{right:50%}
+.tft-cell.open.trk::before,.tft-lab.open::before{background:repeating-linear-gradient(90deg,var(--lc) 0 9px,transparent 9px 15px);box-shadow:none}
+.tft-cell.trk::after{content:'';position:absolute;left:0;right:0;top:calc(var(--tft-ty) - 1.5px);height:3px;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent) no-repeat;background-size:36% 100%;animation:tftGlint 2.6s linear infinite}
+.tft-cell.end::after{right:50%}
+.tft-lab>span{position:absolute;left:12px;right:6px;top:calc(var(--tft-ty) - 15px);z-index:1;display:flex;flex-direction:column;align-items:flex-start}
+.tft-lab>span b{display:inline-flex;align-items:center;gap:6px;font-family:'Cinzel',serif;font-weight:900;font-size:10px;letter-spacing:1.5px;color:#0b0818;padding:6px 10px;border-radius:999px;
+  background:linear-gradient(90deg,var(--lc),var(--lc2));box-shadow:0 0 14px color-mix(in srgb,var(--lc) 60%,transparent);white-space:nowrap}
+.tft-lab>span small{font-family:'Share Tech Mono',monospace;font-size:9px;color:#c4b5fd;letter-spacing:1px;margin-top:5px;background:#0b0818;padding:0 4px}
+.tft-cell{display:flex;justify-content:center;align-items:flex-start;gap:8px;padding:0 10px}
+.tft-node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:calc(var(--tft-thw) + 16px);padding:calc(var(--tft-ty) - var(--tft-thh) / 2) 0 0;background:none;border:0;color:inherit;cursor:pointer;font:inherit;transition:transform .15s}
+.tft-node:hover{transform:translateY(-3px)}
+.tft-node:hover .tft-th{box-shadow:0 0 0 1px #000,0 0 24px var(--nc)}
+.tft-th{position:relative;display:block;width:var(--tft-thw);height:var(--tft-thh);border-radius:8px;overflow:hidden;border:2px solid var(--nc);background:#0b0818;
+  box-shadow:0 0 0 1px #000,0 0 14px color-mix(in srgb,var(--nc) 55%,transparent);transition:box-shadow .15s}
+.tft-th img{width:100%;height:100%;object-fit:cover;display:block}
+.tft-th>b{display:grid;place-items:center;height:100%;font-family:'Cinzel',serif;font-size:12px;color:#c4b5fd}
+.tft-th em{position:absolute;font-style:normal;font-family:'Share Tech Mono',monospace;font-size:9px;line-height:1;padding:3px 5px;border-radius:5px}
+.tft-th em.set{top:4px;left:4px;background:rgba(10,7,22,.88);color:#e8c570;border:1px solid rgba(232,197,112,.5);letter-spacing:.5px}
+.tft-line>header em.st{border-color:rgba(196,181,253,.4);color:#c4b5fd}
+.tft-th em.own{top:4px;right:4px;background:linear-gradient(90deg,#e8c570,#fff1b8);color:#1a1236;font-weight:700}
+.tft-th em.dk{left:4px;right:4px;bottom:4px;text-align:center;background:rgba(13,148,136,.92);color:#fff}
+.tft-th em.sg{left:4px;right:4px;bottom:4px;text-align:center;background:rgba(15,10,30,.85);color:#c4b5fd;border:1px solid #4c4475}
+.tft-th em.lk{left:50%;top:50%;transform:translate(-50%,-50%);font-size:22px;background:none;padding:0}
+.st-sighted .tft-th img{filter:grayscale(.9) brightness(.75)}
+.st-sighted .tft-th{border-color:#7c7799;box-shadow:0 0 0 1px #000}
+.st-unregistered .tft-th,.st-hidden .tft-th{border:2px dashed #3f3a5a;box-shadow:none}
+.st-unregistered .tft-th img,.st-hidden .tft-th img{filter:brightness(.32) saturate(.2)}
+.tft-node.off{opacity:.16;filter:grayscale(1)}
+.tft-tier{margin-top:6px;font-family:'Cinzel',serif;font-weight:900;font-size:10px;letter-spacing:1.5px;color:var(--nc);text-shadow:0 0 8px color-mix(in srgb,var(--nc) 50%,transparent);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-unregistered .tft-tier,.st-hidden .tft-tier{color:#8f86b8;text-shadow:none}
+.tft-nm{font-size:10px;color:#e9e4ff;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.tft-mt{display:flex;gap:5px;align-items:center;font-family:'Share Tech Mono',monospace;font-size:10px;color:#f0d58a;margin-top:2px}
+.tft-skip{color:#fbbf24;border:1px solid rgba(251,191,36,.45);border-radius:5px;padding:0 4px;font-size:9px}
+.tft-mt i{font-style:normal;color:#7dd3fc}
+.tft-roots .tft-node .tft-tier{color:#f0d58a}
+.tft-route{font-family:'Share Tech Mono',monospace;font-size:9px;color:#7dd3fc;margin-top:2px;max-width:100%;text-align:center}
+.tft-ghost{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--tft-ty) - 10px);width:calc(var(--tft-thw) + 8px)}
+.tft-ghost i{width:20px;height:20px;transform:rotate(45deg);border:2px dashed var(--lc);border-radius:3px;background:#0b0818;box-shadow:0 0 10px color-mix(in srgb,var(--lc) 35%,transparent)}
+.tft-ghost b{margin-top:10px;font-family:'Cinzel',serif;font-size:10px;letter-spacing:1.5px;color:color-mix(in srgb,var(--lc) 70%,#9d93c4)}
+.tft-ghost em{font-style:normal;font-family:'Share Tech Mono',monospace;font-size:9px;color:#6b6290}
+.tft-others{display:flex;gap:10px;flex-wrap:wrap;padding:4px 2px}
+.tft-others .tft-node{padding-top:0}
+.tft-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:3;font-family:'Share Tech Mono',monospace;font-size:11px;color:#e9e4ff;background:rgba(15,10,30,.95);border:1px solid #4c4475;border-radius:10px;padding:9px 14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.tft-hint.on{opacity:1}
+.tft-pick-search{display:flex;gap:10px;align-items:center;margin:0 0 14px}
+.tft-pick-search input{flex:1;max-width:320px;background:#0d0a1e;border:1px solid #3a2a6a;border-radius:10px;color:#e9e4ff;padding:9px 12px;font-family:'Share Tech Mono',monospace;font-size:12px}
+.tft-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tft-tile{position:relative;display:flex;gap:10px;align-items:center;text-align:left;padding:10px;border-radius:14px;border:1px solid rgba(200,160,255,.2);background:linear-gradient(180deg,rgba(32,20,66,.7),rgba(12,9,28,.8));color:inherit;cursor:pointer;font:inherit;transition:transform .15s,border-color .15s;animation:tftIn .35s ease both}
+.tft-tile:hover{transform:translateY(-3px);border-color:#e8c570}
+.tft-tile .pic{flex:0 0 auto;width:48px;height:67px;border-radius:7px;overflow:hidden;border:2px solid var(--nc);box-shadow:0 0 12px color-mix(in srgb,var(--nc) 45%,transparent);background:#0b0818}
+.tft-tile .pic img{width:100%;height:100%;object-fit:cover}
+.tft-tile .pic.unk{border-style:dashed;border-color:#3f3a5a;box-shadow:none}.tft-tile .pic.unk img{filter:brightness(.32) saturate(.2)}
+.tft-tile b{display:block;font-family:'Cinzel',serif;font-weight:900;font-size:13px;letter-spacing:1.5px;color:#f0d58a}
+.tft-tile span{display:block;font-family:'Share Tech Mono',monospace;font-size:10px;color:#9d93c4;margin-top:2px}
+.tft-tile .bar{height:4px;border-radius:2px;background:#1e1736;margin-top:6px;overflow:hidden}
+.tft-tile .bar i{display:block;height:100%;background:linear-gradient(90deg,#e8c570,#a855f7)}
+.tft-open-btn{font-family:'Cinzel',serif;font-weight:700;letter-spacing:1.5px}
+.tft-open-btn.fc,.tft-open-btn.reg{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;margin-top:10px;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:12px;color:#fff1b8;
+  border:1px solid rgba(232,197,112,.55);background:linear-gradient(90deg,rgba(124,58,237,.35),rgba(232,197,112,.18));box-shadow:0 0 16px rgba(232,197,112,.15)}
+.tft-open-btn.fc small{font-family:'Share Tech Mono',monospace;font-weight:400;letter-spacing:.5px;font-size:10px;color:#c4b5fd}
+.tft-open-btn.fc:hover,.tft-open-btn.reg:hover{border-color:#e8c570;box-shadow:0 0 22px rgba(232,197,112,.3)}
+@keyframes tftIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes tftGlint{from{background-position:-40% 0}to{background-position:140% 0}}
+@media (prefers-reduced-motion:reduce){.tft-line,.tft-tile{animation:none}.tft-cell.trk::after{display:none}}
+@media (max-width:640px){
+  .tft{--tft-thw:60px;--tft-thh:84px;--tft-ty:72px;--tft-rowh:158px;--tft-labw:92px;--tft-cellw:82px}
+  .tft-top{flex-wrap:wrap;gap:8px;padding:10px 12px}
+  .tft-ttl b{font-size:20px}
+  .tft-tools{width:100%;justify-content:flex-start}
+  .tft-body{padding:12px 12px 36px}
+  .tft-line{padding:12px 10px 8px}
+  .tft-lab>span{left:8px}
+  .tft-lab>span b{font-size:9px;padding:5px 8px;letter-spacing:1px}
+  .tft-lab .pw{display:none}
+  .tft-pick{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+</style>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// build 10.83: TRANSFORMATION TREES — every character's lines as a skill tree, built from the same rules the game uses
+// (getTransformTargets, formPathOf/formRankOf, tfSkipSteps, transformsFrom). One tree per character NAME, so every base card
+// and every line of that character shows (Virora: the Base Set line, the original line, the Crystora fusion, her other cards).
+// ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════
+const TFT_LANES={saiyan:{label:'SAIYAN PATH',icon:'⚡',c1:'#f5c84b',c2:'#fff1b8'},god:{label:'GOD PATH',icon:'✦',c1:'#f43f5e',c2:'#60a5fa'},legendary:{label:'LEGENDARY PATH',icon:'☄',c1:'#22c55e',c2:'#bbf7d0'},
+  avatar:{label:'AVATAR PATH',icon:'🌀',c1:'#38bdf8',c2:'#e0f2fe'},chakra:{label:'CHAKRA PATH',icon:'✺',c1:'#f472b6',c2:'#a78bfa'}};
+const TFT_LANE_ORDER=['p:saiyan','p:god','p:legendary','p:avatar','p:chakra'];
+const TFT_METHODS={bond:'🔗 BOND',dance:'💫 DANCE',relic:'💍 RELIC'};
+let _tftAdj=null, _tftAdjN=0, _tftModels={}, _tftChars=null, _tft={key:null,view:'tree',mode:'all',q:'',sel:null};
+function tftEsc(x){ return String(x==null?'':x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function tftIsChar(c){ return !!(c&&['base_char','char','team'].includes(c.type)&&!c.isToken); }
+function tftKey(c){ if(!c) return ''; return String(c.charName||String(c.name||'').replace(/\s*\([^)]*\)/g,'')).trim().toLowerCase(); }
+function tftHex(c){ if(c&&c.color==='black') return '#a1a1aa'; return (c&&COLOR_DEFS[c.color]&&COLOR_DEFS[c.color].hex)||'#a78bfa'; }
+// who can transform into whom (cached; rebuilt if the card list changes)
+function tftAdj(){
+  const n=Object.keys(DB).length; if(_tftAdj&&_tftAdjN===n) return _tftAdj;
+  _tftAdj={}; _tftModels={}; _tftChars=null; _tftAdjN=n;
+  Object.values(DB).forEach(c=>{ if(!tftIsChar(c)) return; let t=[]; try{ t=getTransformTargets(c.id).filter(id=>tftIsChar(DB[id])); }catch(e){} _tftAdj[c.id]=t; });
+  return _tftAdj;
+}
+function tftRankLabel(path,r){ const F=FORM_PATHS[path]; if(!F||!F.ranks) return 'RANK '+r; const k=Object.keys(F.ranks).find(t=>F.ranks[t]===r); return k?tfTierLabel(k):'RANK '+r; }
+function tftState(id){ if(typeof registryEligible==='function'&&!registryEligible(id)) return 'hidden'; return (typeof registryView==='function')?registryView(id):'registered'; }
+function tftOwned(id){ if(typeof adminHasUnlimitedCards==='function'&&adminHasUnlimitedCards()) return '∞'; return (typeof registryCopies==='function')?registryCopies(id):0; }
+function tftInDeck(id){ const bs=document.getElementById('builder-screen'); if(!bs||!bs.classList.contains('active')||typeof builderDeck==='undefined') return 0; return builderDeck.filter(e=>e.cid===id).reduce((n,e)=>n+e.count,0); }
+function tftSetCode(id){ const sid=(typeof getCardSet==='function')?getCardSet(id):(DB[id]&&DB[id].setId); if(!sid) return ''; const S=(typeof _cardSets!=='undefined'?_cardSets:[]).find(x=>x.id===sid);
+  if(S&&S.code) return String(S.code).toUpperCase(); const K={base_set:'BSE',promo:'PROMO',hoc:'HOC',avd:'AVD',shop:'SHOP'}; if(K[sid]) return K[sid];
+  const nm=S&&S.name?S.name:sid; return String(nm).split(/[\s_]+/).filter(Boolean).map(w=>w[0]).join('').toUpperCase(); }
+function tftSetName(id){ const sid=(typeof getCardSet==='function')?getCardSet(id):(DB[id]&&DB[id].setId); const nm=sid&&typeof setLabel==='function'?setLabel(sid):''; return nm?String(nm).toUpperCase():''; }
+// One line = everything joined by transform routes (bases, forms, special routes, a fusion card and its forms).
+function tftBuildLine(comp,adj,inc,key){
+  const set=new Set(comp);
+  let roots=comp.filter(id=>!(inc[id]||[]).some(x=>set.has(x)));
+  if(!roots.length) roots=comp.filter(id=>!DB[id].transformOnly).slice(0,1);
+  const rootSet=new Set(roots);
+  const depth={}, branch={}, q=[]; roots.forEach(r=>{ depth[r]=0; q.push(r); });
+  while(q.length){ const x=q.shift(); (adj[x]||[]).forEach(y=>{ if(!set.has(y)||depth[y]!=null) return; depth[y]=depth[x]+1; branch[y]=rootSet.has(x)?y:branch[x]; q.push(y); }); }
+  const forms=comp.filter(id=>!rootSet.has(id));
+  const lc={}; forms.forEach(id=>{ const l=DB[id].charLine; if(l) lc[l]=(lc[l]||0)+1; }); const mainLine=Object.keys(lc).sort((a,b)=>lc[b]-lc[a])[0]||null;
+  const lanes={}, order=[];
+  forms.forEach(id=>{
+    const c=DB[id]; const p=formPathOf(c); let lk, rank, label;
+    if(p&&p!=='base'){ lk='p:'+p; rank=formRankOf(c); if(rank==null) rank=depth[id]||1; label=TFT_LANES[p]?TFT_LANES[p].label:(String((FORM_PATHS[p]&&FORM_PATHS[p].label)||p).toUpperCase()+' PATH'); }
+    else if(c.formTier&&String(c.formTier).toLowerCase()!=='base'){ lk='t:'+String(c.formTier).toLowerCase(); rank=depth[id]||1; label=tfTierLabel(c.formTier); }
+    else { const b=DB[branch[id]||id]; lk='b:'+(branch[id]||id); rank=depth[id]||1; const mm=String((b&&b.name)||'').match(/\(([^)]*)\)/); label=(mm?mm[1]:((b&&b.name)||'FORM')).toUpperCase(); }
+    if(!lanes[lk]){ const L=p&&p!=='base'?TFT_LANES[p]:null; const known=!!(p&&p!=='base'&&FORM_PATHS[p]);
+      lanes[lk]={key:lk,path:(p&&p!=='base')?p:null,label,icon:L?L.icon:'◆',c1:L?L.c1:tftHex(c),c2:L?L.c2:'#e9d5ff',mode:known?tfPathMode(p):'chain',known,cells:{},ghost:{},max:0}; order.push(lk); }
+    const ln=lanes[lk]; (ln.cells[rank]=ln.cells[rank]||[]).push(id); ln.max=Math.max(ln.max,rank);
+  });
+  order.sort((a,b)=>{ const ia=TFT_LANE_ORDER.indexOf(a), ib=TFT_LANE_ORDER.indexOf(b); if(ia>=0||ib>=0) return (ia<0?99:ia)-(ib<0?99:ib); return lanes[a].label.localeCompare(lanes[b].label); });
+  let cols=0;
+  order.forEach(k=>{ const ln=lanes[k];
+    Object.values(ln.cells).forEach(a=>a.sort((x,y)=>(DB[x].rarity==='secret')-(DB[y].rarity==='secret')||((typeof bldSetOrder==='function')?bldSetOrder(x)-bldSetOrder(y):0)||String(DB[x].cardNumber||'').localeCompare(String(DB[y].cardNumber||''))));
+    if(ln.known&&ln.mode!=='open') for(let r=1;r<ln.max;r++) if(!ln.cells[r]) ln.ghost[r]=tftRankLabel(ln.path,r);
+    cols=Math.max(cols,ln.max); });
+  // roots: this line's own bases first (by set), then special routes from other cards
+  const special=id=>!!(mainLine&&DB[id].charLine!==mainLine&&!DB[id].fusionMaterials);
+  roots.sort((a,b)=>special(a)-special(b)||((typeof bldSetOrder==='function')?bldSetOrder(a)-bldSetOrder(b):0)||String(DB[a].cardNumber||'').localeCompare(String(DB[b].cardNumber||'')));
+  const base=roots.find(id=>!special(id))||roots[0];
+  const skip={}, only={};
+  forms.forEach(id=>{ let st=[]; try{ st=(typeof tfSkipSteps==='function')?tfSkipSteps(base,id):[]; }catch(e){}
+    if(st.length){ const toll=st.reduce((a,x)=>a+x.price,0); skip[id]={toll,steps:st,title:'From '+DB[base].name+': skips '+st.map(x=>x.tier+' (+'+x.price+')').join(', ')}; }
+    const tf=DB[id].transformsFrom; if(tf&&DB[tf]&&!rootSet.has(tf)) only[id]='Only from '+DB[tf].name; });
+  const routes={}; roots.forEach(r=>{ if(special(r)) routes[r]=(adj[r]||[]).filter(t=>set.has(t)).map(t=>tfTierLabel(DB[t].formTier||'')||DB[t].name); });
+  const fusRoot=roots.find(id=>DB[id].fusionMaterials);
+  // sets in this line: forms from every set join one line (any base of the character can take any of its forms)
+  const sets=[]; comp.forEach(id=>{ const n=tftSetName(id); if(n&&!sets.includes(n)) sets.push(n); });
+  const hasBase=comp.some(id=>((typeof getCardSet==='function')?getCardSet(id):DB[id].setId)==='base_set');
+  let title, kind='line';
+  if(fusRoot){ kind='fusion'; title='FUSION · '+String(DB[fusRoot].name).toUpperCase(); }
+  else title=sets.length>1?'CROSS-SET LINE':(sets.length?sets[0]+' LINE':'ORIGINAL LINE');
+  const notes=[]; if(sets.length>1) notes.push('Forms from every set join one line: any base here can take any form here. Two printings of the same form are the same step.');
+  if(order.length>1) notes.push('A base can start any of these paths. Once a card is on a path it stays on it.');
+  return {kind,title,roots,forms,all:comp,lanes:order.map(k=>lanes[k]),cols,skip,only,routes,base,fusRoot,special:roots.filter(special),sets,multi:sets.length>1,hasBase,note:notes.join(' ')};
+}
+function tftModel(key){
+  key=String(key||'').toLowerCase(); const adj=tftAdj(); if(_tftModels[key]) return _tftModels[key];
+  const inc={}; Object.keys(adj).forEach(a=>adj[a].forEach(b=>{ (inc[b]=inc[b]||[]).push(a); }));
+  const mine=Object.keys(adj).filter(id=>tftKey(DB[id])===key);
+  const fus=Object.keys(adj).filter(id=>Array.isArray(DB[id].fusionMaterials)&&DB[id].fusionMaterials.some(m=>String((m&&m.name)||'').trim().toLowerCase()===key));
+  const seen={}, comps=[];
+  mine.concat(fus).forEach(s0=>{ if(seen[s0]) return; const comp=[], q=[s0]; seen[s0]=1;
+    while(q.length){ const x=q.shift(); comp.push(x); (adj[x]||[]).concat(inc[x]||[]).forEach(y=>{ if(!seen[y]){ seen[y]=1; q.push(y); } }); }
+    comps.push(comp); });
+  const lines=[], others=[];
+  comps.forEach(comp=>{ const isFus=comp.some(id=>DB[id].fusionMaterials); if(comp.length===1&&!isFus){ others.push(comp[0]); return; } lines.push(tftBuildLine(comp,adj,inc,key)); });
+  const rank=L=>L.kind==='fusion'?3:(L.hasBase?0:(L.title==='ORIGINAL LINE'?2:1));
+  lines.sort((a,b)=>rank(a)-rank(b)||a.title.localeCompare(b.title));
+  const tc={}; lines.forEach(L=>{ tc[L.title]=(tc[L.title]||0)+1; }); lines.forEach(L=>{ if(tc[L.title]>1&&L.kind!=='fusion') L.title+=' · '+String(DB[L.base].name).toUpperCase(); });
+  const nm0=mine.map(id=>DB[id]).find(c=>c.charName)||DB[mine[0]]||DB[fus[0]]; const name=nm0?(nm0.charName||String(nm0.name).replace(/\s*\([^)]*\)/g,'').trim()):key;
+  const vis=id=>!(typeof registryEligible==='function')||registryEligible(id);
+  const m={key,name,lines,others:others.filter(vis),cids:new Set()};
+  lines.forEach(L=>L.all.forEach(id=>m.cids.add(id))); m.others.forEach(id=>m.cids.add(id));
+  m.has=lines.length>0;
+  return _tftModels[key]=m;
+}
+function tftHas(cid){ const c=DB[cid]; if(!tftIsChar(c)) return false; try{ return tftModel(tftKey(c)).has; }catch(e){ return false; } }
+function tftStats(m){ let tot=0, own=0, known=0; m.lines.forEach(L=>L.forms.forEach(id=>{ const st=tftState(id); if(st==='hidden') return; tot++; if(st==='registered') own++; if(st!=='unregistered') known++; })); return {tot,own,known}; }
+function tftChars(){ tftAdj(); if(_tftChars) return _tftChars; const keys={}; Object.keys(_tftAdj).forEach(id=>{ keys[tftKey(DB[id])]=1; });
+  _tftChars=Object.keys(keys).filter(k=>k&&tftModel(k).has).map(k=>tftModel(k)).sort((a,b)=>a.name.localeCompare(b.name)); return _tftChars; }
+// ── deck builder helpers ──
+function tftDeckReach(deck){ const adj=tftAdj(); const seen=new Set(), q=[]; (deck||[]).forEach(e=>{ const c=DB[e.cid]; if(c&&!c.transformOnly&&!seen.has(e.cid)){ seen.add(e.cid); q.push(e.cid); } });
+  while(q.length){ const x=q.shift(); (adj[x]||[]).forEach(y=>{ if(!seen.has(y)){ seen.add(y); q.push(y); } }); } seen._keys=new Set((deck||[]).map(e=>tftKey(DB[e.cid]))); return seen; }
+function tftDeckWarn(cid,reach){ const c=DB[cid]; if(!c||!reach) return '';
+  if(c.transformOnly&&!reach.has(cid)){ const bases=Object.keys(tftAdj()).filter(id=>!DB[id].transformOnly&&(_tftAdj[id]||[]).includes(cid)).map(id=>DB[id].name); return ` <span style="color:#fbbf24" title="Nothing in this deck can transform into this card${bases.length?'. Add '+tftEsc(bases.slice(0,3).join(' or ')):''}">⚠</span>`; }
+  if(Array.isArray(c.fusionMaterials)){ const miss=c.fusionMaterials.map(m=>String((m&&m.name)||'')).filter(n=>n&&!reach._keys.has(n.toLowerCase())); if(miss.length) return ` <span style="color:#fbbf24" title="Fusion: this deck has no ${tftEsc(miss.join(' or '))}">⚠</span>`; }
+  return ''; }
+function tftFillCharFilter(){ const sel=document.getElementById('builder-char-filter'); if(!sel) return;
+  const cur=sel.value||'all'; const anyOwned=m=>[...m.cids].some(id=>(typeof bldVariantsFor==='function')?bldVariantsFor(id,'all').length>0:true);
+  const html='<option value="all">CHARACTER · ALL</option>'+tftChars().filter(anyOwned).map(m=>`<option value="${tftEsc(m.key)}">${tftEsc(m.name.toUpperCase())}</option>`).join('');
+  if(sel._tftHtml===html) return; sel.innerHTML=html; sel._tftHtml=html; sel.value=[...sel.options].some(o=>o.value===cur)?cur:'all'; }
+// ── the overlay ──
+function tftEnsure(){ let el=document.getElementById('tft'); if(el) return el;
+  el=document.createElement('div'); el.id='tft'; el.className='tft'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','Transformation tree');
+  el.innerHTML='<div class="tft-top" id="tft-top"></div><div class="tft-main"><div class="tft-body" id="tft-body"></div><aside class="tfm-panel" id="tfm-panel" aria-live="polite"></aside></div><div class="tft-hint" id="tft-hint"></div>';
+  document.body.appendChild(el);
+  // 3D: the star map tilts toward the mouse; the inspector card tilts and catches the light
+  el.addEventListener('pointermove',ev=>{ if(ev.pointerType==='touch'||!tfmMotion()) return; const t=ev.target;
+    const st=t&&t.closest&&t.closest('.tfm-stage'); if(st&&st.firstElementChild){ const r=st.getBoundingClientRect(); const px=(ev.clientX-r.left)/r.width-.5, py=(ev.clientY-r.top)/r.height-.5;
+      st.firstElementChild.style.transform=`rotateX(${(-py*5).toFixed(2)}deg) rotateY(${(px*8).toFixed(2)}deg)`; }
+    const pc=t&&t.closest&&t.closest('.tfm-pcard'); if(pc&&pc.firstElementChild){ const r=pc.getBoundingClientRect(); const px=(ev.clientX-r.left)/r.width, py=(ev.clientY-r.top)/r.height; const k=pc.firstElementChild;
+      k.style.transform=`rotateX(${((.5-py)*18).toFixed(1)}deg) rotateY(${((px-.5)*22).toFixed(1)}deg)`; k.style.setProperty('--mx',(px*100).toFixed(0)+'%'); k.style.setProperty('--my',(py*100).toFixed(0)+'%'); } });
+  el.addEventListener('pointerout',ev=>{ const t=ev.target; const st=t&&t.closest&&t.closest('.tfm-stage'); if(st&&!st.contains(ev.relatedTarget)){ if(st.firstElementChild) st.firstElementChild.style.transform=''; tfmUnhover(); }
+    const pc=t&&t.closest&&t.closest('.tfm-pcard'); if(pc&&!pc.contains(ev.relatedTarget)&&pc.firstElementChild) pc.firstElementChild.style.transform=''; });
+  let _rz=null; window.addEventListener('resize',()=>{ clearTimeout(_rz); _rz=setTimeout(()=>{ const t=document.getElementById('tft'); if(t&&t.classList.contains('on')&&_tft.view==='tree') tftRender(true); },160); });
+  document.addEventListener('keydown',ev=>{ if(ev.key!=='Escape') return; const t=document.getElementById('tft'); const fm=document.getElementById('fullcard-modal'); if(t&&t.classList.contains('on')&&!(fm&&fm.classList.contains('open'))) tftClose(); });
+  return el; }
+function tftClose(){ const el=document.getElementById('tft'); if(el) el.classList.remove('on'); }
+function tftHintMsg(t){ const h=document.getElementById('tft-hint'); if(!h) return; h.textContent=t; h.classList.add('on'); clearTimeout(h._t); h._t=setTimeout(()=>h.classList.remove('on'),2600); }
+function tftOpen(x){ const c=DB[x]; const key=c?tftKey(c):String(x||'').toLowerCase(); if(!key) return; const m=tftModel(key); if(!m.has) return;
+  try{ const fm=document.getElementById('fullcard-modal'); if(fm&&fm.classList.contains('open')&&typeof closeFullCard==='function') closeFullCard(); }catch(e){}
+  if(_tft.key!==key) _tft.sel=null; _tft.key=key; _tft.view='tree'; tftEnsure().classList.add('on'); tftRender(); if(typeof SFX!=='undefined'&&SFX.click) try{ SFX.click(); }catch(e){} }
+function tftPicker(){ _tft.view='pick'; tftEnsure().classList.add('on'); tftRender(); }
+function tftSetMode(m){ _tft.mode=m; tftRender(); }
+function tftCard(id){ const st=tftState(id); if(st==='unregistered'||st==='hidden'){ tftHintMsg('Not discovered yet. Pull it, or face it in a match, to see this card.'); return; } showFullCard(id); }
+function tftNodeHtml(id,o){ o=o||{}; const c=DB[id]; const st=tftState(id); const known=st==='registered'||st==='sighted';
+  const img=known?getImg(id):(getImg('cardback')||''); const own=st==='registered'?tftOwned(id):0, inD=tftInDeck(id);
+  const tier=o.tier||(c.fusionMaterials?'FUSION':(c.transformOnly?(tfTierLabel(c.formTier||'')||((String(c.name).match(/\(([^)]*)\)/)||[])[1]||'FORM').toUpperCase()):'BASE'));
+  const tierX=tier+(c.rarity==='secret'&&c.transformOnly?' · SR':''); const num=c.cardNumber?String(c.cardNumber):''; const sk=o.skip&&known?`<span class="tft-skip">skip +${o.skip.toll}</span>`:'';
+  const tip=known?`${c.name}${num?' · No. '+num:''} · cost ${c.cost||0}${o.skip?' · '+o.skip.title:''}${o.only?' · '+o.only:''}${st==='sighted'?' · seen, not owned':''}`:`Not discovered yet${num?' · No. '+num:''}`;
+  const off=o.mine&&st!=='registered';
+  return `<button type="button" class="tft-node st-${st}${off?' off':''}" style="--nc:${tftHex(c)}" onclick="tftCard('${id}')" title="${tftEsc(tip)}">`
+    +`<span class="tft-th">${img?`<img src="${img}" alt="" loading="lazy">`:`<b>${tftEsc(c.sym||'?')}</b>`}${o.set?`<em class="set">${tftEsc(tftSetCode(id))}</em>`:''}${st==='registered'?`<em class="own">×${own}</em>`:''}${inD?`<em class="dk">IN DECK ×${inD}</em>`:(st==='sighted'?'<em class="sg">SIGHTED</em>':'')}${st==='unregistered'||st==='hidden'?'<em class="lk">🔒</em>':''}</span>`
+    +`<span class="tft-tier">${tftEsc(tierX)}</span><span class="tft-nm">${tftEsc(known?c.name:'???')}</span><span class="tft-mt">⚡${known?(c.cost||0):'?'}${sk}${o.only&&known?`<i title="${tftEsc(o.only)}">⛓</i>`:''}</span>${o.route?`<span class="tft-route">${tftEsc(o.route)}</span>`:''}</button>`; }
+function tftMatChip(name,me){ const k=String(name||'').toLowerCase(); const ids=Object.keys(tftAdj()).filter(id=>tftKey(DB[id])===k&&!DB[id].transformOnly);
+  const pick=ids.find(id=>DB[id].type==='base_char'&&DB[id].setId)||ids[0]; const st=pick?tftState(pick):'unregistered'; const img=pick&&(st==='registered'||st==='sighted')?getImg(pick):(getImg('cardback')||'');
+  return `<span class="mat${me?' me':''}">${img?`<img src="${img}" alt="">`:''}${tftEsc(String(name).toUpperCase())}</span>`; }
+// ── the CONSTELLATION renderer ──
+const TFM_GOLD='#e8c570';
+let _tfmLines=[];
+function tfmMotion(){ try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return false; }catch(e){} return !(typeof _gameSettings!=='undefined'&&_gameSettings.animations===false); }
+function tfmMob(){ return (window.innerWidth||1200)<700; }
+function tfmRng(seed){ let x=(seed>>>0)||7; return ()=>{ x^=x<<13; x>>>=0; x^=x>>>17; x^=x<<5; x>>>=0; return (x%100000)/100000; }; }
+function tfmHash(t){ let h=2166136261; t=String(t); for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+function tfmStar(x,y,s){ const k=s*.26; return `M${x},${y-s} L${x+k},${y-k} L${x+s},${y} L${x+k},${y+k} L${x},${y+s} L${x-k},${y+k} L${x-s},${y} L${x-k},${y-k}Z`; }
+function tfmLayout(L,W){
+  const mob=tfmMob(), R=mob?29:40, RR=mob?37:52, rowH=mob?128:154, laneW=mob?168:250, n=L.lanes.length;
+  W=Math.max(W, n*laneW+(mob?16:60), mob?300:440);
+  const nodes=[], links=[], ghosts=[], lanes=[]; const nR=L.roots.length, gap=mob?100:156, y0=mob?52:68;
+  L.roots.forEach((id,i)=>nodes.push({id,x:W/2+(i-(nR-1)/2)*gap,y:y0,r:RR,root:true,side:'b'}));
+  const lab=mob?44:52;   // the root's label sits under its medallion; trails start below it
+  let src={x:W/2,y:y0+RR+lab};
+  if(nR>1){ const jy=y0+RR+lab+(mob?40:48); nodes.forEach(nd=>links.push({a:[nd.x,nd.y+RR+lab],b:[W/2,jy],c1:TFM_GOLD,c2:'#fff1b8',root:1})); src={x:W/2,y:jy,j:1}; }
+  const firstY=src.y+(nR>1?(mob?86:104):(mob?92:112)); let maxY=firstY;
+  L.lanes.forEach((ln,i)=>{ const lx=n===1?W/2:(mob&&n===2?W*(i?.65:.35):W*(i+1)/(n+1)), side=(n===1||lx>=W/2)?'r':'l';   // phones: two paths sit closer so their labels fit
+    lanes.push({ln,x:lx,y:firstY-R-(mob?30:36)});
+    let prev=null;
+    for(let r=1;r<=ln.max;r++){ const y=firstY+(r-1)*rowH; const ids=ln.cells[r]||null; let top,bot;
+      if(ids){ const k=ids.length, rr=k>1?R*.82:R, off=k>1?rr*1.15:0;
+        ids.forEach((id,j)=>nodes.push({id,x:lx+(j-(k-1)/2)*2*off,y,r:rr,side,slot:ln.key+':'+r,hideLab:k>1&&!(side==='r'?j===k-1:j===0),extra:k>1?k-1:0,lane:ln,rank:r}));
+        top=y-rr; bot=y+rr; maxY=Math.max(maxY,y); }
+      else if(ln.ghost[r]){ ghosts.push({x:lx,y,label:ln.ghost[r],ln,side}); top=y-12; bot=y+12; maxY=Math.max(maxY,y); }
+      else continue;
+      if(prev==null) links.push({a:[src.x,src.y],b:[lx,top],c1:ln.c1,c2:ln.c2,curve:1,open:ln.mode==='open'});
+      else links.push({a:[lx,prev],b:[lx,top],c1:ln.c1,c2:ln.c2,sway:(r%2?1:-1)*(mob?8:12),open:ln.mode==='open'});
+      prev=bot; } });
+  return {W,H:maxY+R+(mob?46:58),nodes,links,ghosts,lanes,R,RR,src,y0};
+}
+// a curve and its midpoint (for the star bead)
+function tfmPath(l){ const [x1,y1]=l.a,[x2,y2]=l.b; let c1,c2;
+  if(l.curve){ const h=Math.max(28,(y2-y1)*.55); c1=[x1,y1+h]; c2=[x2,y2-h]; }
+  else if(l.sway){ c1=[x1+l.sway,y1+(y2-y1)*.3]; c2=[x2-l.sway,y2-(y2-y1)*.3]; }
+  else { const my=(y1+y2)/2; c1=[x1,my]; c2=[x2,my]; }
+  const mx=(x1+3*c1[0]+3*c2[0]+x2)/8, my=(y1+3*c1[1]+3*c2[1]+y2)/8;
+  return {d:`M${x1.toFixed(1)},${y1.toFixed(1)} C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`,mx,my}; }
+function tfmSky(lay,L,li){ const {W,H}=lay; const rnd=tfmRng(tfmHash(L.title+'|'+li+'|'+L.base)); let defs='', g='';
+  defs+=`<radialGradient id="tfmc${li}"><stop offset="0" stop-color="${TFM_GOLD}" stop-opacity=".34"/><stop offset=".5" stop-color="#a855f7" stop-opacity=".10"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>`;
+  g+=`<ellipse cx="${W/2}" cy="${lay.y0}" rx="${Math.min(W*.42,300).toFixed(0)}" ry="${lay.RR*2.6}" fill="url(#tfmc${li})"/>`;
+  lay.lanes.forEach((o,i)=>{ const id=`tfmn${li}_${i}`; defs+=`<radialGradient id="${id}"><stop offset="0" stop-color="${o.ln.c1}" stop-opacity=".30"/><stop offset=".55" stop-color="${o.ln.c2}" stop-opacity=".07"/><stop offset="1" stop-color="${o.ln.c1}" stop-opacity="0"/></radialGradient>`;
+    const top=o.y, bot=H-20, k=Math.max(2,Math.round((bot-top)/170));
+    for(let j=0;j<k;j++){ const cy=top+(bot-top)*(j+.5)/k+(rnd()-.5)*40, cx=o.x+(rnd()-.5)*70; g+=`<ellipse cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" rx="${(80+rnd()*80).toFixed(0)}" ry="${(70+rnd()*60).toFixed(0)}" fill="url(#${id})"/>`; } });
+  [1.85,2.7,3.8].forEach((m,k)=>{ g+=`<circle cx="${W/2}" cy="${lay.y0}" r="${(lay.RR*m).toFixed(0)}" fill="none" stroke="${TFM_GOLD}" stroke-opacity="${(.2-k*.05).toFixed(2)}" stroke-width="1" stroke-dasharray="${k?'2 8':'1 5'}"/>`; });
+  let cs=''; for(let i=0;i<Math.max(3,Math.round(W*H/90000));i++){ let x=rnd()*W, y=rnd()*H, d=`M${x.toFixed(0)},${y.toFixed(0)}`; for(let k=0;k<3;k++){ x+=(rnd()-.5)*130; y+=(rnd()-.5)*90; d+=` L${x.toFixed(0)},${y.toFixed(0)}`; } cs+=`<path d="${d}" fill="none" stroke="#c4b5fd" stroke-opacity=".09" stroke-width=".8"/>`; }
+  let st=''; const N=Math.round(W*H/3600);
+  for(let i=0;i<N;i++){ const r=.3+rnd()*rnd()*1.7, tw=rnd()<.15; st+=`<circle cx="${(rnd()*W).toFixed(1)}" cy="${(rnd()*H).toFixed(1)}" r="${r.toFixed(2)}" fill="${rnd()<.12?'#fde68a':'#fff'}" opacity="${(.22+rnd()*.7).toFixed(2)}"${tw?` class="tw" style="animation-delay:${(rnd()*4).toFixed(2)}s"`:''}/>`; }
+  return `<svg class="tfm-sky" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>${defs}</defs>${g}${cs}${st}</svg>`; }
+function tfmLinks(lay,li){ let defs='', p='';
+  lay.links.forEach((l,i)=>{ const gid=`tfml${li}_${i}`, P=tfmPath(l);
+    defs+=`<linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${l.a[0].toFixed(1)}" y1="${l.a[1].toFixed(1)}" x2="${l.b[0].toFixed(1)}" y2="${(l.b[1]+.1).toFixed(1)}"><stop offset="0" stop-color="${l.c1}"/><stop offset="1" stop-color="${l.c2}"/></linearGradient>`;
+    p+=`<path d="${P.d}" class="tfm-glow" stroke="url(#${gid})"/><path d="${P.d}" class="tfm-line${l.open?' open':''}" stroke="url(#${gid})"/><path d="${P.d}" class="tfm-flow" stroke="${l.root?'#fff8dc':l.c2}"/>`;
+    if(!l.root&&Math.abs(l.b[1]-l.a[1])>50) p+=`<path class="tfm-bead" d="${tfmStar(P.mx,P.my,6)}" fill="${l.c2}"/>`; });
+  if(lay.src.j) p+=`<circle cx="${lay.src.x}" cy="${lay.src.y}" r="9" fill="none" stroke="${TFM_GOLD}" stroke-opacity=".6"/><path class="tfm-bead big" d="${tfmStar(lay.src.x,lay.src.y,11)}" fill="#fff1b8"/>`;
+  return `<svg class="tfm-links" width="${lay.W}" height="${lay.H}" viewBox="0 0 ${lay.W} ${lay.H}" aria-hidden="true"><defs>${defs}</defs>${p}</svg>`; }
+function tfmTierOf(id,L,opt){ const c=DB[id]; if(L&&L.roots.includes(id)) return L.special.includes(id)?'SPECIAL':(c.fusionMaterials?'FUSION':'BASE');
+  if(c.transformOnly) return (tfTierLabel(c.formTier||'')||((String(c.name).match(/\(([^)]*)\)/)||[])[1]||'FORM')).toUpperCase(); return (opt&&opt.tier)||(c.type==='team'?'TEAM':'CHARACTER'); }
+function tfmNodeHtml(nd,L,li,opt){ opt=opt||{}; const id=nd.id, c=DB[id]; const st=tftState(id), known=st==='registered'||st==='sighted';
+  const img=known?getImg(id):(getImg('cardback')||''); const own=st==='registered'?tftOwned(id):0, inD=tftInDeck(id);
+  const tier=tfmTierOf(id,L,opt), tierX=tier+(c.rarity==='secret'&&c.transformOnly?' · SR':'');
+  const skip=L&&L.skip[id], only=L&&L.only[id], route=L&&L.routes[id]&&L.routes[id].length?'→ '+L.routes[id].join(', ')+' only':'';
+  const off=_tft.mode==='mine'&&st!=='registered', sel=_tft.sel&&_tft.sel.id===id&&_tft.sel.li===li;
+  const pos=opt.static?'':`left:${nd.x.toFixed(1)}px;top:${nd.y.toFixed(1)}px;`;
+  return `<div class="tft-node tfm-node st-${st}${off?' off':''}${nd.root?' root':''}${opt.static?' static':''}${sel?' sel':''}" data-id="${id}" data-li="${li}"${nd.slot?` data-slot="${tftEsc(nd.slot)}"`:''} style="${pos}--r:${nd.r}px;--nc:${tftHex(c)}" tabindex="0" role="button" aria-label="${tftEsc(known?c.name:'Not discovered yet')}" onclick="tfmSelect('${id}',${li})" onmouseenter="tfmHover('${id}',${li})" onkeydown="if(event.key==='Enter')tfmSelect('${id}',${li})">`
+    +`<span class="tfm-med">${nd.root?'<i class="tfm-rays"></i>':''}<i class="tfm-orbit"></i><span class="tfm-art">${img?`<img src="${img}" alt="" loading="lazy">`:`<b>${tftEsc(c.sym||'?')}</b>`}</span>${L&&L.multi?`<em class="set">${tftEsc(tftSetCode(id))}</em>`:''}${st==='registered'?`<em class="own">×${own}</em>`:''}${st==='unregistered'||st==='hidden'?'<em class="lk">🔒</em>':''}</span>`
+    +`<span class="tfm-lab ${opt.static?'b':(nd.side||'b')}${nd.hideLab?' hid':''}"><span class="tft-tier">${tftEsc(tierX)}</span><span class="tft-nm">${tftEsc(known?c.name:'???')}${nd.extra?` <i>+${nd.extra} printing${nd.extra>1?'s':''}</i>`:''}</span>`
+    +`<span class="tft-mt">⚡${known?(c.cost||0):'?'}${skip&&known?`<span class="tft-skip">skip +${skip.toll}</span>`:''}${only&&known?`<i title="${tftEsc(only)}">⛓</i>`:''}${inD?`<span class="dk">DECK ×${inD}</span>`:(st==='sighted'?'<span class="sg">SIGHTED</span>':'')}</span>${route?`<span class="tft-route">${tftEsc(route)}</span>`:''}</span></div>`; }
+function tfmLineHead(L,m){ let own=0, tot=0; L.forms.forEach(id=>{ const st=tftState(id); if(st==='hidden') return; tot++; if(st==='registered') own++; });
+  let h=`<header><b>${tftEsc(L.title)}</b><span>${own} / ${tot} FORM${tot===1?'':'S'} OWNED</span>${L.multi?L.sets.map(x=>`<em class="st">${tftEsc(x)}</em>`).join(''):''}${L.special.length?'<em>+ SPECIAL ROUTE</em>':''}</header>`;
+  if(L.kind==='fusion'){ const F=DB[L.fusRoot]; const mats=(F.fusionMaterials||[]).map(x=>x&&x.name).filter(Boolean);
+    h+=`<div class="tft-fus">${mats.map((x,i)=>(i?'<span class="plus">+</span>':'')+tftMatChip(x,String(x).toLowerCase()===m.key)).join('')}<span class="plus">→</span>${(F.fusionMethods||[]).map(k=>`<span class="meth">${TFT_METHODS[k]||String(k).toUpperCase()}</span>`).join('')}</div>`; }
+  if(L.note) h+=`<div class="tft-note">${tftEsc(L.note)}</div>`; return h; }
+function tfmLineHtml(L,m,li,W){ _tfmLines[li]=L; let h=`<section class="tft-line tfm${L.kind==='fusion'?' fus':''}">`+tfmLineHead(L,m);
+  if(!L.lanes.length){ return h+`<div class="tfm-row tft-roots">${L.roots.map(id=>tfmNodeHtml({id,r:tfmMob()?32:40,root:true},L,li,{static:1})).join('')}</div><div class="tft-note">No forms printed yet.</div></section>`; }
+  const lay=tfmLayout(L,W);
+  h+=`<div class="tft-scroll"><div class="tfm-stage"><div class="tfm-map" style="width:${lay.W}px;height:${lay.H}px">${tfmSky(lay,L,li)}${tfmLinks(lay,li)}`;
+  h+=`<div class="tft-roots">${lay.nodes.filter(n=>n.root).map(n=>tfmNodeHtml(n,L,li)).join('')}</div>`;
+  lay.lanes.forEach(o=>{ h+=`<div class="tft-lab tfm-lane${o.ln.mode==='open'?' open':''}" style="left:${o.x.toFixed(1)}px;top:${o.y.toFixed(1)}px;--lc:${o.ln.c1};--lc2:${o.ln.c2}"><b>${o.ln.icon} ${tftEsc(o.ln.label).replace(/ PATH$/,'<span class="pw"> PATH</span>')}</b>${o.ln.mode==='open'?'<small>OPEN · SHIFT FREELY</small>':''}</div>`; });
+  lay.ghosts.forEach(g=>{ h+=`<div class="tft-ghost tfm-ghost" style="left:${g.x.toFixed(1)}px;top:${g.y.toFixed(1)}px;--lc:${g.ln.c1};--lc2:${g.ln.c2}"><i></i><span class="tfm-lab ${g.side}"><b>${tftEsc(g.label)}</b><em>not printed yet</em></span></div>`; });
+  lay.nodes.filter(n=>!n.root).forEach(n=>{ h+=tfmNodeHtml(n,L,li); });
+  return h+'</div></div></div></section>'; }
+// ── the inspector ──
+function tfmPanelHtml(id,li){ const L=_tfmLines[li]; const c=DB[id]; if(!c) return ''; const st=tftState(id), known=st==='registered'||st==='sighted';
+  const img=known?getImg(id):(getImg('cardback')||''); const tier=tfmTierOf(id,L); let lane=null, rank=null;
+  if(L) L.lanes.forEach(ln=>Object.keys(ln.cells).forEach(r=>{ if(ln.cells[r].includes(id)){ lane=ln; rank=+r; } }));
+  const adj=tftAdj(), inLine=x=>L&&L.all.includes(x), lbl=x=>tfmTierOf(x,L)+(DB[x].rarity==='secret'&&DB[x].transformOnly?' SR':'');
+  const nexts=[...new Set((adj[id]||[]).filter(inLine).map(lbl))];
+  let reach='';
+  if(L&&L.roots.includes(id)){
+    if(c.fusionMaterials) reach=`Made by fusing ${tftEsc((c.fusionMaterials||[]).map(x=>x&&x.name).filter(Boolean).join(' + '))} (${tftEsc((c.fusionMethods||[]).map(k=>(TFT_METHODS[k]||k).replace(/^\S+\s/,'')).join(', ').toLowerCase())}).`;
+    else if(L.special.includes(id)) reach='A special route into this line.';
+    else reach='Starts this line. Any base here can take any form here.';
+  } else if(lane&&L){ const sk=L.skip[id]; const pn=lane.known&&FORM_PATHS[lane.path]&&FORM_PATHS[lane.path].label?FORM_PATHS[lane.path].label+' path':lane.label.charAt(0)+lane.label.slice(1).toLowerCase(); reach=`${tftEsc(pn)}${lane.known&&rank?' · rank '+rank:''}. From ${tftEsc(DB[L.base].name)}: ⚡${known?(c.cost||0):'?'} printed`+(sk?` + ⚡${sk.toll} to skip ${tftEsc((sk.steps||[]).map(x=>x.tier).join(', '))}`:'')+'.'; }
+  if(L&&L.only[id]) reach+=` ${tftEsc(L.only[id])}.`;
+  const own=st==='registered'?`You own ×${tftOwned(id)}`:(st==='sighted'?'Seen in a match · not owned':(st==='hidden'?'Hidden until you own it':'Not discovered yet')), inD=tftInDeck(id);
+  const _sc=tftSetCode(id), _cn=String(c.cardNumber||''); const meta=[_sc&&_cn&&_cn.toUpperCase()!==_sc?_sc+' · '+_cn:(_cn||_sc), known?'⚡'+(c.cost||0):'', known&&(c.atk||c.hp)?`⚔${c.atk||0} ♥${c.hp||0}`:''].filter(Boolean);
+  const abl=known?(c.abilities||[]).slice(0,4).map(a=>`<div class="ab"><b>${tftEsc(a.label||'')}</b><span>${tftEsc(a.text||'')}</span></div>`).join(''):'';
+  return `<button type="button" class="tfm-pclose" onclick="tfmPanelClose()" aria-label="Close">✕</button>
+    <div class="tfm-pcard"><div class="tfm-pcard-in st-${st}" style="--nc:${tftHex(c)}">${img?`<img src="${img}" alt="">`:''}<i class="shine"></i></div></div>
+    <div class="tfm-pinfo"><div class="tfm-pt">${tftEsc(tier+(lane&&lane.known&&rank?' · '+lane.label.replace(/ PATH$/,''):''))}</div>
+    <h3>${tftEsc(known?c.name:'???')}</h3><div class="tfm-pm">${meta.map(x=>`<span>${tftEsc(x)}</span>`).join('')}</div>
+    <div class="tfm-po st-${st}">${own}${inD?` · in this deck ×${inD}`:''}</div>
+    ${reach?`<div class="tfm-pr"><b>HOW TO REACH</b>${reach}</div>`:''}${nexts.length?`<div class="tfm-pr"><b>BECOMES</b>${tftEsc(nexts.join(' · '))}</div>`:''}
+    ${abl?`<div class="tfm-pa">${abl}</div>`:(known?'':'<div class="tfm-pr">Pull it, or face it in a match, to see this card.</div>')}
+    <button type="button" class="tfm-pbtn" onclick="tftCard('${id}')"${known?'':' disabled'}>VIEW FULL CARD</button></div>`; }
+function tfmShow(id,li){ const p=document.getElementById('tfm-panel'); if(!p||!DB[id]) return; p.innerHTML=tfmPanelHtml(id,li); }
+function tfmSelect(id,li){ const again=_tft.sel&&_tft.sel.id===id&&_tft.sel.li===li; _tft.sel={id,li};
+  document.querySelectorAll('#tft-body .tfm-node.sel').forEach(e=>e.classList.remove('sel'));
+  document.querySelectorAll(`#tft-body .tfm-node[data-id="${id}"][data-li="${li}"]`).forEach(e=>e.classList.add('sel'));
+  tfmShow(id,li); const p=document.getElementById('tfm-panel'); const wasOpen=p&&p.classList.contains('open'); if(p) p.classList.add('open');
+  if(again&&(wasOpen||!tfmMob())) tftCard(id); }
+function tfmHover(id,li){ try{ if(!matchMedia('(hover:hover)').matches) return; }catch(e){ return; } tfmShow(id,li); }
+function tfmUnhover(){ if(_tft.sel) tfmShow(_tft.sel.id,_tft.sel.li); }
+function tfmPanelClose(){ const p=document.getElementById('tfm-panel'); if(p) p.classList.remove('open'); }
+function tftRender(keep){ const el=tftEnsure(); el.classList.toggle('pick',_tft.view==='pick'); const top=document.getElementById('tft-top'), body=document.getElementById('tft-body'); if(!top||!body) return;
+  if(_tft.view==='pick'){
+    const list=tftChars(); const q=(_tft.q||'').toLowerCase();
+    top.innerHTML=`<button class="tft-x" onclick="tftClose()">✕ CLOSE</button><div class="tft-ttl"><small>COURT REGISTRY</small><b>TRANSFORMATION TREES</b><span>${list.length} characters with transformations</span></div>`;
+    body.innerHTML=`<div class="tft-pick-search"><input id="tft-q" type="search" placeholder="Find a character…" value="${tftEsc(_tft.q||'')}" oninput="_tft.q=this.value;tftRenderPick()"></div><div class="tft-pick" id="tft-pick"></div>`;
+    tftRenderPick(); return; }
+  const m=tftModel(_tft.key); const S=tftStats(m); const keepY=keep?body.scrollTop:0;
+  top.innerHTML=`<button class="tft-x" onclick="tftClose()">✕ CLOSE</button>
+    <div class="tft-ttl"><small>✦ TRANSFORMATION TREE ✦</small><b>${tftEsc(m.name.toUpperCase())}</b><span>${m.lines.length} LINE${m.lines.length===1?'':'S'} · ${S.tot} FORM${S.tot===1?'':'S'} · ${S.own} OWNED</span></div>
+    <div class="tft-tools"><button class="tft-chip${_tft.mode==='all'?' on':''}" onclick="tftSetMode('all')">ALL FORMS</button><button class="tft-chip${_tft.mode==='mine'?' on':''}" onclick="tftSetMode('mine')">MY COLLECTION</button><button class="tft-chip" onclick="tftPicker()">🌳 ALL CHARACTERS</button></div>`;
+  let h=`<div class="tft-legend"><span><i class="ow"></i>OWNED</span><span><i class="sg"></i>SIGHTED, NOT OWNED</span><span><i class="lk"></i>NOT DISCOVERED</span><span><i class="gh"></i>NOT PRINTED YET</span><span><b>skip +N</b> EXTRA ENERGY TO SKIP PRINTED FORMS FROM THE BASE</span><span>⛓ ONLY FROM ONE FORM</span><span class="tip">CLICK A STAR TO INSPECT IT · CLICK AGAIN FOR THE FULL CARD</span></div>`;
+  const W=Math.max(280,body.clientWidth-((window.innerWidth||1200)<=640?40:68)); _tfmLines=[];   // the line's inner width (body + line padding)
+  m.lines.forEach((L,li)=>{ h+=tfmLineHtml(L,m,li,W); });
+  if(m.others.length){ const li=m.lines.length; _tfmLines[li]=null; h+=`<section class="tft-line tfm"><header><b>OTHER ${tftEsc(m.name.toUpperCase())} CARDS</b><span>NO TRANSFORMATIONS</span></header><div class="tfm-row tft-others">${m.others.map(id=>tfmNodeHtml({id,r:tfmMob()?28:36},null,li,{static:1,tier:DB[id].type==='team'?'TEAM':'CHARACTER'})).join('')}</div></section>`; }
+  body.innerHTML=h; body.scrollTop=keepY;
+  if(!_tft.sel||!DB[_tft.sel.id]){ const L0=m.lines[0]; if(L0) _tft.sel={id:L0.base,li:0}; }
+  if(_tft.sel){ document.querySelectorAll(`#tft-body .tfm-node[data-id="${_tft.sel.id}"][data-li="${_tft.sel.li}"]`).forEach(e=>e.classList.add('sel')); tfmShow(_tft.sel.id,_tft.sel.li); } }
+function tftRenderPick(){ const box=document.getElementById('tft-pick'); if(!box) return; const q=(_tft.q||'').toLowerCase();
+  box.innerHTML=tftChars().filter(m=>!q||m.name.toLowerCase().includes(q)).map(m=>{ const S=tftStats(m); const L0=m.lines.find(L=>L.kind!=='fusion')||m.lines[0]; const pid=L0&&L0.base; const st=pid?tftState(pid):'unregistered'; const kn=st==='registered'||st==='sighted';
+    const img=kn?getImg(pid):(getImg('cardback')||''); const pct=S.tot?Math.round(S.own/S.tot*100):0;
+    return `<button type="button" class="tft-tile tfm-tile" style="--nc:${tftHex(DB[pid])}" data-k="${tftEsc(m.key)}" onclick="tftOpen(this.dataset.k)"><span class="pic${kn?'':' unk'}">${img?`<img src="${img}" alt="" loading="lazy">`:''}</span><span style="min-width:0;flex:1"><b>${tftEsc(m.name.toUpperCase())}</b><span>${m.lines.length} line${m.lines.length===1?'':'s'} · ${S.tot} form${S.tot===1?'':'s'}</span><span>${S.own} owned</span><span class="bar"><i style="width:${pct}%"></i></span></span></button>`; }).join('')||'<div class="tft-note">No character matches.</div>'; }
+</script>
+
+<style>
+/* build 10.83: TRANSFORMATION TREES — constellation look */
+.tft{background:radial-gradient(900px 520px at 12% 0%,rgba(124,58,237,.30),transparent 60%),radial-gradient(800px 520px at 100% 100%,rgba(56,189,248,.12),transparent 60%),radial-gradient(700px 400px at 60% 40%,rgba(232,197,112,.07),transparent 65%),#05040c}
+.tft-top{background:linear-gradient(180deg,rgba(16,10,32,.97),rgba(8,6,18,.9));border-bottom:1px solid rgba(232,197,112,.3);box-shadow:0 1px 0 rgba(232,197,112,.08),0 10px 30px rgba(0,0,0,.45)}
+.tft-ttl small{letter-spacing:5px}
+.tft-main{flex:1;display:flex;min-height:0;position:relative}
+.tft-body{flex:1;min-width:0}
+.tft.pick .tfm-panel{display:none}
+.tft-legend i.ow{border-radius:50%;width:14px;height:14px;border:2px solid #e8c570;box-shadow:0 0 8px rgba(232,197,112,.5)}
+.tft-legend i.sg{border-radius:50%;width:14px;height:14px;border:2px solid #a8a3c4;filter:none}
+.tft-legend i.lk{border-radius:50%;width:14px;height:14px;border:2px dashed #4c4475}
+.tft-legend i.gh{border-radius:50%;transform:none;width:10px;height:10px}
+.tft-legend .tip{color:#e8c570;letter-spacing:1px}
+.tft-line.tfm{padding:16px 14px 10px;margin:8px 0 22px;border:1px solid rgba(232,197,112,.22);border-radius:18px;
+  background:radial-gradient(120% 70% at 50% 0%,rgba(42,26,84,.55),rgba(8,6,20,.82) 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.03),inset 0 0 40px rgba(124,58,237,.10),0 14px 40px rgba(0,0,0,.45)}
+.tft-line.tfm::before{content:'✦';position:absolute;top:-11px;left:50%;transform:translateX(-50%);color:#e8c570;font-size:15px;line-height:1;padding:2px 10px;background:#05040c;text-shadow:0 0 12px #e8c570}
+.tft-line.tfm::after{content:'';position:absolute;inset:6px;border-radius:13px;border:1px solid rgba(232,197,112,.08);pointer-events:none}
+.tft-line.tfm.fus{border-color:rgba(56,189,248,.3);background:radial-gradient(120% 70% at 50% 0%,rgba(14,48,80,.5),rgba(6,8,22,.84) 70%)}
+.tft-line.tfm>header{justify-content:center;text-align:center}
+.tft-line.tfm>header b{font-size:15px;letter-spacing:4px;background:linear-gradient(90deg,#fff1b8,#e8c570);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tft-line.tfm .tft-note{text-align:center}
+.tft-line.tfm .tft-fus{justify-content:center}
+.tfm .tft-scroll{overflow-x:auto;overflow-y:visible}
+.tfm-stage{perspective:1600px;perspective-origin:50% 30%;padding:4px 0}
+.tfm-map{position:relative;margin:0 auto;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.tfm-sky,.tfm-links{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.tfm-sky{transform:translateZ(-70px)}
+.tfm-sky .tw{animation:tfmTw 3.4s ease-in-out infinite}
+.tfm-links{transform:translateZ(6px)}
+.tfm-links .tfm-glow{fill:none;stroke-width:8;opacity:.32;filter:blur(3.5px)}
+.tfm-links .tfm-line{fill:none;stroke-width:2.2;opacity:.95}
+.tfm-links .tfm-line.open{stroke-dasharray:8 6}
+.tfm-links .tfm-flow{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1.5 14;opacity:.95;animation:tfmFlow 1.9s linear infinite}
+.tfm-links .tfm-bead{opacity:.95;filter:drop-shadow(0 0 4px #fff)}
+.tfm-links .tfm-bead.big{animation:tfmPulse 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.tfm-node{position:absolute;width:0;height:0;transform:translateZ(38px);transform-style:preserve-3d;cursor:pointer;outline:none;z-index:2}
+.tfm-med{position:absolute;left:calc(-1*var(--r));top:calc(-1*var(--r));width:calc(2*var(--r));height:calc(2*var(--r));border-radius:50%;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.tfm-med::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #e8c570;box-shadow:0 0 0 1px #000,0 0 16px rgba(232,197,112,.45),inset 0 0 12px rgba(232,197,112,.25);z-index:1;pointer-events:none}
+.tfm-med::after{content:'';position:absolute;left:50%;top:-5px;width:8px;height:8px;margin-left:-4px;transform:rotate(45deg);background:#fff1b8;box-shadow:0 0 8px #e8c570;z-index:2}
+.tfm-orbit{position:absolute;inset:calc(-1*var(--r)*.2);border-radius:50%;border:1px dashed color-mix(in srgb,var(--nc) 65%,#e8c570);opacity:.6;animation:tfmSpin 32s linear infinite}
+.tfm-orbit::after{content:'';position:absolute;left:50%;bottom:-3px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--nc);box-shadow:0 0 8px var(--nc)}
+.tfm-art{position:absolute;inset:5px;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#1a1236,#07050f);box-shadow:0 0 0 2px color-mix(in srgb,var(--nc) 80%,#000),0 0 22px color-mix(in srgb,var(--nc) 55%,transparent)}
+.tfm-art img{width:100%;height:100%;object-fit:cover;object-position:50% 0%;transform:scale(1.87);transform-origin:50% 24%;display:block}
+.tfm-art>b{display:grid;place-items:center;height:100%;font-family:'Cinzel',serif;font-size:10px;color:#c4b5fd;letter-spacing:1px}
+.tfm-node.root .tfm-rays{position:absolute;inset:calc(-1*var(--r)*.95);border-radius:50%;background:repeating-conic-gradient(rgba(255,241,184,.55) 0 1.6deg,transparent 1.6deg 22.5deg);
+  -webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:tfmSpin 70s linear infinite}
+.tfm-node.root .tfm-med::before{border-width:3px;box-shadow:0 0 0 1px #000,0 0 0 6px rgba(232,197,112,.12),0 0 28px rgba(232,197,112,.6),inset 0 0 14px rgba(232,197,112,.3)}
+.tfm-node:hover .tfm-med,.tfm-node:focus-visible .tfm-med{transform:translateZ(28px) scale(1.12)}
+.tfm-node.sel .tfm-med::before{border-color:#fff8dc;animation:tfmSel 1.8s ease-in-out infinite}
+.tfm-node.sel .tfm-orbit{opacity:1;border-style:solid;border-color:#fff1b8}
+.tfm-node.st-sighted .tfm-art img{filter:grayscale(1) brightness(.75)}
+.tfm-node.st-sighted .tfm-med::before{border-color:#a8a3c4;box-shadow:0 0 0 1px #000}
+.tfm-node.st-unregistered .tfm-art img,.tfm-node.st-hidden .tfm-art img{filter:brightness(.28) saturate(.2)}
+.tfm-node.st-unregistered .tfm-med::before,.tfm-node.st-hidden .tfm-med::before{border:2px dashed #4c4475;box-shadow:none}
+.tfm-node.st-unregistered .tfm-art,.tfm-node.st-hidden .tfm-art{box-shadow:none}
+.tfm-node.st-unregistered .tfm-med::after,.tfm-node.st-hidden .tfm-med::after{background:#4c4475;box-shadow:none}
+.tfm-node.off{opacity:.16;filter:grayscale(1)}
+.tfm-med em{position:absolute;z-index:3;font-style:normal;font-family:'Share Tech Mono',monospace;font-size:9px;line-height:1;padding:3px 5px;border-radius:999px;white-space:nowrap}
+.tfm-med em.own{right:-8px;top:0;background:linear-gradient(90deg,#e8c570,#fff1b8);color:#1a1236;font-weight:700;box-shadow:0 0 8px rgba(232,197,112,.6)}
+.tfm-med em.set{left:-10px;top:0;background:rgba(8,6,18,.94);color:#e8c570;border:1px solid rgba(232,197,112,.6)}
+.tfm-med em.lk{left:50%;top:50%;transform:translate(-50%,-50%);font-size:16px;background:none;padding:0}
+.tfm-lab{position:absolute;display:flex;flex-direction:column;gap:1px;width:max-content;max-width:160px;pointer-events:none;z-index:3}
+.tfm-lab.r{left:calc(var(--r) + 13px);top:-25px;align-items:flex-start;text-align:left}
+.tfm-lab.l{right:calc(var(--r) + 13px);top:-25px;align-items:flex-end;text-align:right}
+.tfm-lab.b{top:calc(var(--r) + 11px);left:0;transform:translateX(-50%);align-items:center;text-align:center}
+.tfm-lab.hid{display:none}
+.tfm-lab .tft-tier{margin:0;font-family:'Cinzel',serif;font-weight:900;font-size:12px;letter-spacing:2px;color:#fff1b8;text-shadow:0 0 10px color-mix(in srgb,var(--nc) 75%,transparent),0 1px 2px #000;max-width:none}
+.tfm-node.root .tfm-lab .tft-tier{color:#e8c570;letter-spacing:3px}
+.tfm-lab .tft-nm{margin:0;font-family:'Cinzel',serif;font-size:11px;color:#e9e4ff;text-shadow:0 1px 3px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.tfm-lab .tft-nm i{font-style:normal;color:#c4b5fd;font-size:9px;font-family:'Share Tech Mono',monospace}
+.tfm-lab .tft-mt{margin:1px 0 0;font-family:'Share Tech Mono',monospace;font-size:10px;color:#f0d58a;display:flex;gap:5px;align-items:center;text-shadow:0 1px 2px #000}
+.tfm-lab .tft-skip{white-space:nowrap}
+.tfm-lab .tft-mt{flex-wrap:wrap;row-gap:1px}
+.tfm-lab.l .tft-mt{justify-content:flex-end}
+.tfm-lab .dk{color:#5eead4}.tfm-lab .sg{color:#a8a3c4}
+.tfm-node.st-unregistered .tft-tier,.tfm-node.st-hidden .tft-tier{color:#9d93c4;text-shadow:none}
+.tfm-ghost{position:absolute;width:0;height:0;transform:translateZ(18px);z-index:1;--r:11px}
+.tfm-ghost i{position:absolute;left:-11px;top:-11px;width:22px;height:22px;border-radius:50%;border:2px dashed var(--lc);background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%);box-shadow:0 0 14px color-mix(in srgb,var(--lc) 45%,transparent);animation:tfmSpin 24s linear infinite}
+.tfm-ghost .tfm-lab{top:-14px}
+.tfm-ghost b{font-family:'Cinzel',serif;font-size:11px;letter-spacing:1.5px;color:color-mix(in srgb,var(--lc) 70%,#c4b5fd)}
+.tfm-ghost em{font-style:normal;font-family:'Share Tech Mono',monospace;font-size:9px;color:#7a70a6}
+.tfm-lane{position:absolute;height:auto;transform:translate(-50%,-50%) translateZ(30px);z-index:3;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.tfm-lane::before,.tfm-map .tft-roots::after,.tfm-row.tft-roots::after{display:none!important}
+.tfm-map .tft-roots{position:static;display:block;padding:0}
+.tfm-row.tft-roots{position:static;padding:10px 4px 4px;align-self:auto}
+.tfm-lane b{display:inline-flex;align-items:center;gap:6px;font-family:'Cinzel',serif;font-weight:900;font-size:10px;letter-spacing:2px;color:#0b0818;padding:6px 12px;border-radius:999px;white-space:nowrap;
+  background:linear-gradient(90deg,var(--lc),var(--lc2));box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 18px color-mix(in srgb,var(--lc) 65%,transparent)}
+.tfm-lane small{font-family:'Share Tech Mono',monospace;font-size:9px;color:#c4b5fd;letter-spacing:1px;margin-top:4px;background:rgba(5,4,12,.85);padding:1px 6px;border-radius:4px}
+.tfm-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;padding:10px 4px 4px}
+.tfm-node.static{position:relative;width:calc(2*var(--r) + 70px);height:calc(2*var(--r) + 74px);transform:none}
+.tfm-node.static .tfm-med{left:calc(50% - var(--r));top:10px}
+.tfm-node.static .tfm-lab.b{top:calc(2*var(--r) + 20px);left:50%}
+.tfm-node.static:hover .tfm-med{transform:scale(1.1)}
+/* inspector */
+.tfm-panel{flex:0 0 330px;width:330px;overflow:auto;padding:18px 18px 24px;position:relative;border-left:1px solid rgba(232,197,112,.25);
+  background:radial-gradient(120% 50% at 50% 0%,rgba(52,30,100,.55),transparent 70%),linear-gradient(180deg,rgba(16,10,32,.97),rgba(6,5,14,.98))}
+.tfm-pclose{display:none;position:absolute;right:12px;top:10px;background:#1a1236;border:1px solid #3a2a6a;color:#e9e4ff;border-radius:50%;width:30px;height:30px;cursor:pointer;z-index:2}
+.tfm-pcard{perspective:900px;display:flex;justify-content:center;margin:4px 0 14px}
+.tfm-pcard-in{position:relative;width:190px;aspect-ratio:5/7;border-radius:12px;overflow:hidden;border:2px solid var(--nc);transform-style:preserve-3d;transition:transform .18s ease-out;
+  box-shadow:0 0 0 1px #000,0 18px 40px rgba(0,0,0,.6),0 0 30px color-mix(in srgb,var(--nc) 45%,transparent);--mx:50%;--my:30%}
+.tfm-pcard-in img{width:100%;height:100%;object-fit:cover;display:block}
+.tfm-pcard-in .shine{position:absolute;inset:0;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.28),transparent 45%);mix-blend-mode:screen;pointer-events:none}
+.tfm-pcard-in.st-sighted img{filter:grayscale(1) brightness(.8)}
+.tfm-pcard-in.st-unregistered,.tfm-pcard-in.st-hidden{border-style:dashed;border-color:#4c4475;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+.tfm-pcard-in.st-unregistered img,.tfm-pcard-in.st-hidden img{filter:brightness(.4) saturate(.3)}
+.tfm-pt{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:3px;color:#e8c570;text-align:center}
+.tfm-panel h3{margin:4px 0 6px;text-align:center;font-family:'Cinzel',serif;font-weight:900;font-size:19px;letter-spacing:1.5px;color:#fff1b8}
+.tfm-pm{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-family:'Share Tech Mono',monospace;font-size:11px;color:#c4b5fd;margin-bottom:8px}
+.tfm-po{text-align:center;font-family:'Share Tech Mono',monospace;font-size:11px;color:#86efac;margin-bottom:10px}
+.tfm-po.st-sighted{color:#a8a3c4}.tfm-po.st-unregistered,.tfm-po.st-hidden{color:#8f86b8}
+.tfm-pr{font-size:12px;line-height:1.45;color:#d9d3f5;padding:9px 11px;border-radius:10px;background:rgba(124,58,237,.10);border:1px solid rgba(196,181,253,.16);margin:0 0 8px}
+.tfm-pr b{display:block;font-family:'Cinzel',serif;font-size:10px;letter-spacing:2.5px;color:#e8c570;margin-bottom:3px}
+.tfm-pa .ab{font-size:11.5px;line-height:1.4;color:#cfc8ee;padding:7px 0;border-top:1px solid rgba(196,181,253,.12)}
+.tfm-pa .ab b{display:block;font-family:'Cinzel',serif;font-size:11px;letter-spacing:1px;color:#fff1b8;margin-bottom:2px}
+.tfm-pbtn{display:block;width:100%;margin-top:12px;padding:11px;border-radius:10px;cursor:pointer;font-family:'Cinzel',serif;font-weight:700;letter-spacing:2px;font-size:12px;color:#1a1236;border:0;background:linear-gradient(90deg,#e8c570,#fff1b8);box-shadow:0 0 18px rgba(232,197,112,.35)}
+.tfm-pbtn:disabled{opacity:.35;cursor:default}
+.tfm-tile .pic{width:58px;height:58px;border-radius:50%;border:2px solid #e8c570;box-shadow:0 0 0 1px #000,0 0 14px rgba(232,197,112,.35)}
+.tfm-tile .pic img{object-position:50% 0%;transform:scale(1.87);transform-origin:50% 24%}
+@keyframes tfmSpin{to{transform:rotate(360deg)}}
+@keyframes tfmTw{0%,100%{opacity:.15}50%{opacity:1}}
+@keyframes tfmFlow{to{stroke-dashoffset:-31}}
+@keyframes tfmPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.35);opacity:1}}
+@keyframes tfmSel{0%,100%{box-shadow:0 0 0 1px #000,0 0 16px rgba(255,241,184,.55)}50%{box-shadow:0 0 0 1px #000,0 0 34px rgba(255,241,184,.95),0 0 0 7px rgba(255,241,184,.12)}}
+@media (prefers-reduced-motion:reduce){.tfm-orbit,.tfm-rays,.tfm-ghost i,.tfm-sky .tw,.tfm-links .tfm-flow,.tfm-links .tfm-bead.big,.tfm-node.sel .tfm-med::before{animation:none!important}.tfm-map{transition:none}}
+@media (max-width:900px){
+  .tfm-panel{position:fixed;left:0;right:0;bottom:0;width:auto;max-height:64vh;z-index:6;border-left:0;border-top:1px solid rgba(232,197,112,.35);border-radius:18px 18px 0 0;
+    transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 -14px 40px rgba(0,0,0,.65);padding:14px 14px 20px}
+  .tfm-panel.open{transform:none}
+  .tfm-pclose{display:block}
+  .tfm-panel{display:grid;grid-template-columns:118px 1fr;gap:0 14px;align-content:start}
+  .tfm-pcard{margin:6px 0 0;align-self:start}
+  .tfm-pcard-in{width:118px}
+  .tfm-pt,.tfm-panel h3,.tfm-pm,.tfm-po{text-align:left;justify-content:flex-start}
+  .tfm-panel h3{font-size:16px;margin-top:2px}
+}
+@media (max-width:640px){
+  .tft-line.tfm{padding:14px 6px 8px}
+  .tfm-lab .tft-tier{font-size:10.5px;letter-spacing:1.5px}
+  .tfm-lab .tft-nm{font-size:10px;max-width:104px}
+  .tfm-lab{max-width:110px}
+  .tfm-lab.r{left:calc(var(--r) + 9px)}.tfm-lab.l{right:calc(var(--r) + 9px)}
+  .tfm-lane b{font-size:9px;padding:5px 9px;letter-spacing:1.2px}
+  .tfm-lane .pw{display:none}
+  .tft-legend .tip{display:none}
+}
+</style>
 </body>
 </html>
