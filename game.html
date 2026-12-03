@@ -10176,6 +10176,7 @@ body.use-glow #game-screen .hand-card.playable,body.use-glow #game-screen-2v2 .h
 .hv-ca.back img{height:100%;aspect-ratio:5/7;object-fit:cover;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.6)}
 .hv-ca.mat{background-size:cover;background-position:center;border-radius:8px;border:1px solid rgba(240,197,106,.3)}
 .hv-ca.frame .av{position:absolute;width:76px;height:76px;border-radius:50%;background-size:cover;background-position:center 20%}
+.hv-ca.frame .av.none{display:grid;place-items:center;background:radial-gradient(circle,#2a2440,#0e0c1c);font-size:30px;opacity:.85}
 .hv-ca.frame img{position:relative;width:104px;height:104px}
 .hv-ca.plate span{width:100%;aspect-ratio:15/4;background-size:100% 100%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
 .hv-ca.plate b{font-family:'Cinzel',serif;font-size:13px;color:#fff;text-shadow:0 1px 2px #000}
@@ -10498,7 +10499,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.80 · K'Von · Primal Pulse</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.81 · cosmetic previews</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11619,6 +11620,13 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 // ═══════════════════════════════════════════════════════════════════════
 const GAME_BUILD='10.80'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  { build:'10.81', date:'2026-12-02',
+    cards:[],
+    abilities:[],
+    screens:["EVENT COSMETIC PREVIEWS (evCosArt — the Harvest and Avengers: Doomsday event pages, their reward reveals): a ring frame now shows the player's own profile picture (window._playerAvatarUrl; '👤' on a dark disc when there's none) inside the frame, like the Locker viewer — it used to show the Harvest hero art. A name plate shows its matching title (cosItem('title_'+id without 'plate_')) or nothing — it used to always say HERALD OF THE FALLING LEAF.",
+      "Scans repo: 'Card BACKS/God Emperor Doom Card Back.jpg' is now 1000×1400 (5:7, like other backs) so card-back views (5:7, object-fit cover) no longer crop its frame. The 2:3 original is kept as 'God Emperor Doom Card Back (original).jpg'."],
+    rules:["WEB_BUILD '10.81'. GAME_BUILD stays '10.80'."],
+    data:[] },
   { build:'10.80', date:'2026-12-02',
     cards:[{id:'primal_pulse_bse', set:'base_set', number:'091/150', rarity:'uncommon', scan:'Sets/BASE SET/091-150 (Primal Pulse).png', newAbilities:['Primal Pulse'], note:"Primal Pulse · Instant · Yellow · Uncommon · cost 1."},
       {id:'kvon_bse', set:'base_set', number:'124/150', rarity:'uncommon', scan:"Sets/BASE SET/124-150 (K'Von).png", newAbilities:['Cleansing Flame'], note:"K'Von · Character · White · Uncommon · cost 5 · 5/4 · subtypes ['Saiyan','Warrior'] · no forms. Main menu art: 'Main Menu Images/Kvon1.jpg'."}],
@@ -33666,7 +33674,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.80';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.81';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
@@ -46095,8 +46103,10 @@ function evCosArt(it){ if(!it) return '<div class="hv-ca"></div>';
   const z=`data-zcos="${it.id}" role="button" tabindex="0" title="${evEsc(it.name)} — tap to view"`;
   if(it.type==='back') return `<div class="hv-ca back" ${z}><img src="${it.img}" alt="" loading="lazy"></div>`;
   if(it.type==='mat') return `<div class="hv-ca mat" ${z} style="background-image:url('${it.img}')"></div>`;
-  if(it.type==='frame') return `<div class="hv-ca frame" ${z}><span class="av" style="background-image:url('${EV_ART_HERO}')"></span><img src="${it.img}" alt="" loading="lazy"></div>`;
-  if(it.type==='plate') return `<div class="hv-ca plate" ${z}><span style="background-image:url('${it.img}')"><b>${evEsc(((window._playerName||'PLAYER')+'').toUpperCase().slice(0,14))}</b><i>HERALD OF THE FALLING LEAF</i></span></div>`;
+  if(it.type==='frame'){ const _av=window._playerAvatarUrl, _ok=typeof _av==='string'&&/^(https?:|data:image)/.test(_av);   // build 10.81: your own profile picture
+    return `<div class="hv-ca frame" ${z}><span class="av${_ok?'':' none'}" style="${_ok?`background-image:url('${String(_av).replace(/'/g,'%27')}')`:''}">${_ok?'':'👤'}</span><img src="${it.img}" alt="" loading="lazy"></div>`; }
+  if(it.type==='plate'){ const _t=typeof cosItem==='function'?cosItem('title_'+String(it.id).replace(/^plate_/,'')):null;   // build 10.81: the plate's own title, if it has one
+    return `<div class="hv-ca plate" ${z}><span style="background-image:url('${it.img}')"><b>${evEsc(((window._playerName||'PLAYER')+'').toUpperCase().slice(0,14))}</b>${_t?`<i>${evEsc(String(_t.text||_t.name).toUpperCase())}</i>`:''}</span></div>`; }
   return `<div class="hv-ca" ${z}></div>`; }
 function evCosMini(id){ const it=typeof cosItem==='function'?cosItem(id):null; if(!it) return ''; const ic=(COS_TYPES[it.type]||{}).icon||'✨';
   return `<span class="hv-cmini" data-zcos="${it.id}" role="button" tabindex="0" title="${evEsc(it.name)} — tap to view">${it.img?`<img src="${it.img}" alt="" loading="lazy">`:`<i>${ic}</i>`}</span>`; }
