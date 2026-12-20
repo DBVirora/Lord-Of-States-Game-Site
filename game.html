@@ -8972,6 +8972,22 @@ body.po2-open #fullcard-modal{z-index:400}
 #fb-ov.peek .fb-rc{display:none}
 #fb-ov.peek .fb-back{display:block;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);pointer-events:auto;padding:11px 18px;border-radius:24px;border:1px solid rgba(248,113,113,.6);background:#1a0d16;color:#fecaca;font-size:12px;letter-spacing:1px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 @media (max-width:560px){ .fb-rc-b{flex-direction:column;align-items:center} .fb-rc-art{width:120px} .fb-art{width:64px} .fb-ban{gap:12px;padding:12px 14px 12px 12px} .fb-n{font-size:15px} }
+
+/* 🃏 Hand limit chooser (web build 10.94) */
+.hl-body .tc-desc{margin-bottom:10px;line-height:1.5}
+.hl-row{flex-wrap:wrap;justify-content:center;gap:10px;max-height:min(60vh,520px);overflow:auto;padding:6px 2px}
+.hl-row .tc-tile.hl-tile{width:calc(25% - 8px);min-width:76px;max-width:118px;cursor:pointer;transition:transform .12s,box-shadow .12s,opacity .12s;position:relative}
+.hl-row .tc-tile.hl-tile .tc-nm{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-row .tc-tile.hl-tile.hl-on{transform:translateY(-6px);box-shadow:0 0 0 3px #f87171,0 10px 24px rgba(248,113,113,.35);opacity:.92}
+.hl-row .tc-tile.hl-tile.hl-on::after{content:'🗑';position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:#7f1d1d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.hl-foot{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.hl-n{font-family:'Share Tech Mono',monospace;font-size:12px;color:#fca5a5;letter-spacing:1px}
+.hl-n.ok{color:#86efac}
+.hl-sp{flex:1}
+.hl-foot .hl-back{padding:10px 14px}
+.hl-foot .hl-go{padding:10px 16px}
+.hl-foot .hl-go[disabled]{opacity:.45;cursor:not-allowed}
+@media (max-width:560px){ .hl-row .tc-tile.hl-tile{width:calc(33.3% - 8px)} .hl-foot .hl-back,.hl-foot .hl-go{flex:1 1 100%} .hl-sp{display:none} }
 </style>
 <style>
 /* ═══════════════════ DECKS REWORK (build 8.0) — My Decks · Deck Builder · Choose Deck ═══════════════════ */
@@ -10853,7 +10869,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.93 · Frostfall</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.94 · Frostfall</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -11993,6 +12009,7 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 // ═══════════════════════════════════════════════════════════════════════
 const GAME_BUILD='10.91'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  {"build": "10.94", "date": "2026-12-19", "web": true, "cards": [], "abilities": [], "screens": ["HAND LIMIT CHOOSER (handLimitChoose, called in execEnd right after the 'claim your Prize first' check): in Prize Mode, when a person on this device ends their turn holding more than MAX_HAND (12) cards, a modal '🃏 TOO MANY CARDS' opens: 'You're holding N cards and the limit is 12. Choose X card(s) to discard, then end your turn. Tap a card to pick it · right-click or long-press to read it.', the whole hand as card tiles (tap toggles; picking more than X swaps out the first pick; picked tiles lift with a red outline + 🗑), 'n / X chosen', '↩ BACK TO MY TURN' (closes it, takes 'end' back out of phasesDone, logs that you can keep playing) and '🗑 DISCARD X & END TURN' (enabled at exactly X; the picks go to the discard pile with a log line each, then the turn ends normally). Escape/backdrop = BACK.", "The hand-over-limit log line now says what will happen ('… At the end of the turn, choose N cards to discard.' / '… 1 Life each at the end of the turn.'). The old help line 'Hand Limit: 12 cards max — exceed it and you lose!' now reads 'Hand Limit: 12 cards, checked when your turn ends. Prize Mode: you choose which extra cards to discard. Life Force / Combined: 1 Life per extra card.'"], "rules": ["Unchanged where no person chooses: Life Force / Combined (1 Life per extra card), 2v2, the CPU and anything else that ends a turn without a person still use applyEndOfTurnHandPenalty (the newest cards go). Online, each player's own device asks them. Web-only: GAME_BUILD stays 10.91; WEB_BUILD 10.94."], "data": []},
   {"build": "10.93", "date": "2026-12-19", "web": true, "cards": [], "abilities": [], "screens": ["FINAL BLOW now waits for the final attack / play to finish on the board before it appears: fbBusy() is true while holdBeat time is left (_beatUntil: strikes, hits, destroys, the Prize take), dice/coins roll (_rollBusy), a transformation or fusion animates, the effect queue (seqBusy) or status-effect queue (stFxBusy) runs, or the Prize reveal / Instant reveal / card-play zoom / Herald entrance / trigger overlay is open. When it's all done the finished board stays in view for 1 s (FB_SETTLE_MS), then the banner. Never waits longer than ~7 s. Everything after the banner is unchanged from 10.92."], "rules": ["Web-only: GAME_BUILD stays 10.91; WEB_BUILD 10.93."], "data": []},
   {"build": "10.92", "date": "2026-12-19", "web": true, "cards": [], "abilities": [], "screens": ["HOW THE MATCH ENDED (fbNote / fbRun): fbNote(p,cid,uid,kind,{tcid,tp,label}) records the last attack (resolveAttack, resolveLifeAttack with a blocker), Herald attack (resolveCharVsHerald), Life attack (resolveLifeAttack), activated ability (runAbilityEffect) or Instant (executeInstantEffect); startTurnFx stores G._turnLogAt / G._turnOf. triggerWin in an offline match (not online, 2v2, tutorial or forfeit) runs fbRun instead of showing the result at once: after ~0.45 s (and after the Prize flip closes) a FINAL BLOW banner (card art, 'FINAL BLOW', card name, one sentence such as 'Krampus attacked Pinky (Christmas) and took your last Prize.', 'tap to continue') with the finishing card glowing on the board; it ends after 2.6 s for the winner (2.4 s for the loser) or on a tap. The winner then gets the result screen. The loser gets the HOW YOU LOST panel: the card (tap = zoom), FINAL BLOW + the sentence, PRIZES LEFT / LIFE FORCE score lines, THE LAST PLAYS (the final turn's log lines, last 8, newest bold) with whose turn it was, and SEE THE BOARD (hides the panel; '↩ BACK TO THE RECAP' brings it back) / CONTINUE. The result screen's line is that sentence. onMatchEnd (rewards) runs when the result screen opens, or right away if the page is hidden or the game screen is left during the recap. The sentence only uses the recorded action when it happened on the final turn; otherwise it says how the match ended ('Your last Prize was taken.' style).", "MY DECKS: starter decks (PRESET_DECKS) are no longer listed — only the player's own decks. dkAllDecks() returns SAVED_DECKS only. A remembered starter selection is dropped.", "STARTER DECKS MENU (openStarterMenu(onPick,cur), #starter-menu, z-index 9800): title '🎴 STARTER DECKS', line 'Ready-made 60-card decks anyone can play. You don't need to own the cards. Tap one to use it.', a grid of the 5 starter deck boxes (dkBoxHtml) each with name, '👑 Herald' and colors. Tap = pick + close; ✕ or the backdrop = close, nothing changes.", "Every place a match's deck is chosen shows ONE starter slot instead of the five starters: VS AI / Local PvP shelf (Random · STARTER DECKS · your decks; with a starter chosen the slot shows that deck's box with a '🎴 CHANGE' tag), the ⊕ Pick deck modal (one 'Starter Decks' row), Harvest / Frostfall / Doomsday mission panels, Arcade floors and Trial of Courts setup (a 'Starter Decks' button after your decks; with one chosen it shows its Herald art + name + 'STARTER · CHANGE ▾'), 2v2 setup (a 'Starter Decks' row after Random; the seat shows the starter's name + ' · STARTER'), online lobby / matchmaking / group-room deck selects and the campaign's own-deck select (an option '🎴 Starter Decks… (choose one)' that opens the menu; the chosen starter appears as '🎴 Starter · Name').", "Tips text: LOCKER tour step, 'decks-screen' and 'deck-select-screen' tips updated (no more 'Starter Decks are in My Decks').", "DECK BUILDER AUTOSAVE: every change (card added/removed, finish, cover, name) is written to SAVED_DECKS immediately + a backup in localStorage 'loc_bld_draft' {uid,id,deck}; the profile save (saveDecksToStorage) runs 1 s after the last change, and at once when leaving the builder (showScreen), loading/clearing a deck in the builder, or when the page is hidden. A new deck is kept once it has a card; with no name it gets 'Untitled Deck' (then 'Untitled Deck 2', …; the name box is filled unless you're typing in it). Status line: 'Autosave…' → 'Autosaving…' → '✓ Autosaved to your profile' (or '✓ Autosaved on this device'). The SAVE button is unchanged. loadDecksFromStorage first waits for a pending autosave, then puts back a backup newer than the saved deck (same account, < 14 days) and saves it. Deleting a deck drops its backup; if it was open in the builder, the builder empties."], "rules": ["Starter decks can now be played online (onlineDeckError accepts them; with no deck of your own and random decks off, the default online deck is the first starter). The guest still sends guest_deck_cards, so a 10.91 PC host is unaffected. GAME_BUILD stays 10.91 (web-only build); WEB_BUILD 10.92."], "data": ["campaign 'Use My Own Deck' also accepts a starter (its cards). 2v2 seats can hold a starter id (getDeckList already supports PRESET_DECKS)."]},
   {"build": "10.91", "date": "2026-12-15", "cards": [{"id": "pinky_christmas_frf", "set": "frostfall", "number": "35/28", "rarity": "secret", "scan": "Sets/FROSTFALL/35-28 (Pinky (Christmas)).png", "newAbilities": ["Fetch!", "Loyal Guard", "True North"], "note": "Character · Green · Secret Rare · cost 3 · 5 ATK / 7 HP · Dog · charLine pinky_christmas_frf (no forms). Quote: \"All the way from Canada, and he knows he's the goodest boy.\" Event art: Special Events/Frostfall/art/pinky_christmas_frf.webp. Pack-only (the Secret roll of a Frostfall pack's slot 4), not on the Road or in challenges."}], "abilities": ["FETCH! (Pinky, entry, mandatory): return a character card (isChar, not a token or Herald) with printed cost 4 or less from your discard pile to your hand. Person: openDiscardSearch; CPU: the best one (aiCardValue + cost×0.6). None → a log line.", "LOYAL GUARD (Pinky, triggered, once per turn per Pinky via fc._lgKey = _braceTurnKey()): in resolveAttack, after the 'when attacked' triggers and before frfPreCombat / the Burst window, when an opposing character attacks one of your OTHER characters (character vs character only — not a Herald, Location or Life), Pinky may become the defender instead. frfLoyalGuard(ap,afc,dp,dfc,go): a local person gets a seqChoose (G._combatHold on while it's open; closing it = no change); the CPU, or a remote player online, decides by aiLoyalGuard: swap when the target would die and Pinky survives, when both die and Pinky is worth < 80% of the target, or when both live and only Pinky's counter-hit destroys the attacker. After the swap, everything after it (Thrown Out, Present Rampage, Icing Uppercut, Crack the Shell, the Burst window, combat damage, Rusted Chains, Paradox Counter) uses Pinky as the defender; Frostbitten Grit is re-checked against Pinky. resolveAttack's tgt is now `let`. Effect chip: Loyal Guard ready / used this turn.", "TRUE NORTH (Pinky, passive): can't be Frozen (frfNoFreeze → applyStatus refuses Freeze, log '🧭 True North'); while it has an Equipment attached (hasEquipmentAttached) it gets +2/+2 (recalcPassives, source 'True North')."], "screens": ["Frostfall event: the collection shelf now shows 35 cards (it counts every Frostfall card), Pinky included."], "rules": ["GAME_BUILD '10.91' (new card): web ↔ PC online needs both on 10.91. WEB_BUILD '10.91'."], "data": ["Scans repo: Sets/FROSTFALL/35-28 (Pinky (Christmas)).png, Main Menu Images/Frostfall/35-28 (Pinky (Christmas)).jpg, Special Events/Frostfall/art/pinky_christmas_frf.webp.", "Frostfall packs: the Secret Rare roll now picks from 7 Secret Rares. The server picks Pinky up after an admin signs in on 10.91 (the catalog republishes); no SQL to run."]},
@@ -17603,7 +17620,7 @@ function checkHandLimit(p){
   const pl=G.players[p];
   if(pl.hand.length>MAX_HAND){
     const excess=pl.hand.length-MAX_HAND;
-    log(`P${p} holding ${pl.hand.length}/${MAX_HAND} cards — ${excess} excess (penalty at end of turn).`,'dmg');
+    log((G.gameMode==='lifeforce'||G.gameMode==='combined'||G.is2v2)?`${pname(p)} is holding ${pl.hand.length}/${MAX_HAND} cards — ${excess} over the limit (1 Life each at the end of the turn).`:`${pname(p)} is holding ${pl.hand.length}/${MAX_HAND} cards — ${excess} over the limit. At the end of the turn, choose ${excess>1?excess+' cards':'1 card'} to discard.`,'dmg');
   }
   return false;
 }
@@ -27189,6 +27206,7 @@ function execEnd(){
   if(_endingTurn)return;
   // MANDATORY PRIZE CLAIM: you knocked out an enemy — you must take a Prize before ending your turn.
   if(prizeOwed()){ prizeNag(); if(G.phasesDone) G.phasesDone=G.phasesDone.filter(x=>x!=='end'); return; }
+  if(typeof handLimitChoose==='function'&&handLimitChoose(G.activePlayer,()=>execEnd())) return;   // 🃏 choose what to discard (web build 10.94)
   _endingTurn=true;
   const p=G.activePlayer;
   try {
@@ -27253,6 +27271,45 @@ function execEnd(){
   }
 }
 
+// ═══ 🃏 HAND LIMIT: YOU CHOOSE WHAT TO DISCARD (web build 10.94) ═══
+// Prize Mode: ending your turn with more than MAX_HAND cards opens a chooser — pick exactly the excess, then
+// "DISCARD & END TURN" (instead of losing the newest cards). "BACK TO MY TURN" keeps playing (play or use cards, then end
+// the turn again). Shown to a person on this device only. Life Force / Combined (Life damage per extra card), the CPU,
+// a remote player online (their own device asks them) and 2v2 keep the old rule in applyEndOfTurnHandPenalty.
+function handLimitChoose(p,next){
+  if(!G||G.gameOver||G.is2v2||!G.players[p]) return false;
+  if(G.gameMode==='lifeforce'||G.gameMode==='combined') return false;
+  const pl=G.players[p], excess=pl.hand.length-MAX_HAND; if(excess<=0) return false;
+  const human=(typeof seqIsLocalHuman==='function')?seqIsLocalHuman(p):(p===1);
+  if(!human||G._aiAuto) return false;
+  const sel=new Set(); let done=false;
+  const body=document.createElement('div'); body.className='hl-body';
+  const fin=(go)=>{ if(done) return; done=true; if(typeof takeModalCancel==='function') takeModalCancel(); closeAllModals();
+    if(!go){ if(Array.isArray(G.phasesDone)) G.phasesDone=G.phasesDone.filter(x=>x!=='end');
+      log(`🃏 Back to your turn — you still hold ${pl.hand.length}/${MAX_HAND}. Play or use cards, or end your turn again to choose what to discard.`,'info'); renderAll(); return; }
+    const out=pl.hand.filter(h=>sel.has(String(h.uid))); pl.hand=pl.hand.filter(h=>!sel.has(String(h.uid))); if(!pl.discard) pl.discard=[];
+    out.forEach(h=>{ pl.discard.push(h.cid); log(`🗑 Hand limit: ${pname(p)} discards ${DB[h.cid]?.name||h.cid}.`,'dmg'); });
+    renderAll(); next(); };
+  const draw=()=>{
+    body.innerHTML=`<div class="tc-desc">You're holding <b>${pl.hand.length}</b> cards and the limit is <b>${MAX_HAND}</b>. Choose <b>${excess}</b> card${excess>1?'s':''} to discard, then end your turn. Tap a card to pick it · right-click or long-press to read it.</div>
+      <div class="tc-row hl-row">${pl.hand.map(h=>tcCardTile(h.cid,'').replace('class="tc-tile',`data-u="${h.uid}" class="tc-tile hl-tile${sel.has(String(h.uid))?' hl-on':''}`)).join('')}</div>
+      <div class="hl-foot"><span class="hl-n${sel.size===excess?' ok':''}">${sel.size} / ${excess} chosen</span><span class="hl-sp"></span>
+        <button type="button" class="btn-gray hl-back">↩ BACK TO MY TURN</button>
+        <button type="button" class="btn-primary hl-go" ${sel.size===excess?'':'disabled'}>🗑 DISCARD ${sel.size===excess?excess:''} & END TURN</button></div>`;
+    body.querySelectorAll('.hl-tile').forEach(t=>{ const u=String(t.dataset.u);
+      t.onclick=()=>{ if(sel.has(u)) sel.delete(u); else { if(sel.size>=excess){ const first=sel.values().next().value; sel.delete(first); } sel.add(u); } draw(); };
+      let lp=null; t.addEventListener('touchstart',()=>{ lp=setTimeout(()=>{ lp='x'; try{ showFullCard(t.dataset.cid,null); }catch(e){} },550); },{passive:true});
+      t.addEventListener('touchend',e=>{ if(lp==='x'){ e.preventDefault(); } else clearTimeout(lp); lp=null; });
+      t.oncontextmenu=e=>{ e.preventDefault(); try{ showFullCard(t.dataset.cid,null); }catch(er){} }; });
+    body.querySelector('.hl-back').onclick=()=>fin(false);
+    body.querySelector('.hl-go').onclick=()=>{ if(sel.size===excess) fin(true); };
+  };
+  draw();
+  showModalEl('🃏 TOO MANY CARDS',body,{forceHuman:true});
+  if(typeof armModalCancel==='function') armModalCancel(()=>fin(false));
+  return true;
+}
+
 // Hand overflow penalty at end of turn (Life Force / Combined modes deal LF damage)
 function applyEndOfTurnHandPenalty(p){
   if(!G||!G.players[p])return;
@@ -27265,7 +27322,7 @@ function applyEndOfTurnHandPenalty(p){
       damageLifeForce(p,excess,'hand overflow');
     }
   } else {
-    // Prize Mode: auto-discard excess cards
+    // Prize Mode: auto-discard excess cards (only when no person chose — the CPU, a remote player's view, or a forced end; 10.94)
     while(pl.hand.length>MAX_HAND){
       const d=pl.hand.pop();
       if(!pl.discard)pl.discard=[];
@@ -34918,7 +34975,7 @@ function showRulesScreen(){
   el.innerHTML=`<div style="color:#9ca3af;font-size:12px;line-height:1.9;margin-bottom:10px">
     <b style="color:#c8a0ff">Turn:</b> Draw → Main → Attack → End<br>
     <b style="color:#c8a0ff">Field Limits:</b> Max 8 characters · Max 4 locations (separate zone on left)<br>
-    <b style="color:#c8a0ff">Hand Limit:</b> 12 cards max — exceed it and you lose!<br>
+    <b style="color:#c8a0ff">Hand Limit:</b> 12 cards, checked when your turn ends. Prize Mode: you choose which extra cards to discard. Life Force / Combined: 1 Life per extra card.<br>
     <b style="color:#c8a0ff">Combat:</b> Green char → red char or yellow location. Characters may hit the enemy Herald only when their field is empty (it retaliates for ½ ATK).<br>
     <b style="color:#c8a0ff">Heralds:</b> 👑 Never attack characters. From round 4 your Herald may duel the enemy Herald once per turn (it retaliates). The defender retaliates for ½ its ATK. A Herald at 0 HP is <b>Broken</b>: face-down, all passives & abilities off — the breaker takes <b>2 Prizes</b> (15 Life in Life modes). Herald damage never heals.<br>
     <b style="color:#c8a0ff">Transform:</b> Base on field + next form in hand. Pay cost. 🔒 = TF Only. Paths never cross (an SSJ form only climbs SSJ forms, an SSG form only God forms) — and every character's line is its own: some stop early, some have one path or a different kind of path, many never transform.<br>
@@ -35534,7 +35591,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.93';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.94';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
