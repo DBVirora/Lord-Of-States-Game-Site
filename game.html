@@ -8980,6 +8980,48 @@ body.po2-open #fullcard-modal{z-index:400}
 #fb-ov.peek .fb-back{display:block;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);pointer-events:auto;padding:11px 18px;border-radius:24px;border:1px solid rgba(248,113,113,.6);background:#1a0d16;color:#fecaca;font-size:12px;letter-spacing:1px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.6)}
 @media (max-width:560px){ .fb-rc-b{flex-direction:column;align-items:center} .fb-rc-art{width:120px} .fb-art{width:68px} .fb-ban{gap:14px;padding:14px 16px 18px 14px} .fb-n{font-size:15px} .fb-l{font-size:13px} }
 
+/* ⚔ Combat Breakdown (web build 10.96): the ability pop-up and the marks on the cards */
+#cb-ov{position:fixed;inset:0;z-index:10400;pointer-events:none;display:none}
+#cb-ov.on{display:block}
+.cb-pop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(600px,94vw);box-sizing:border-box;pointer-events:auto;background:#110c1d;border:1px solid var(--c,#e8c570);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.72);overflow:hidden;animation:cbIn .3s cubic-bezier(.2,1.25,.4,1) both;transition:opacity .2s}
+.cb-pop.out{opacity:0}
+.cb-pop::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--c,#e8c570),transparent)}
+.cb-k{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 18px 0;font-size:11px;letter-spacing:2.5px;font-weight:700}
+.cb-k b{color:var(--c,#e8c570)} .cb-k span{color:#9ca3af;letter-spacing:1.5px;font-size:10px;text-align:right}
+.cb-body{display:flex;gap:16px;padding:12px 18px 4px;align-items:flex-start}
+.cb-art{width:118px;aspect-ratio:5/7;object-fit:cover;border-radius:8px;flex:none;border:1px solid rgba(255,255,255,.14)}
+.cb-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:6px}
+.cb-cn{font-size:12px;color:#c4b5fd;letter-spacing:.5px}
+.cb-ab{font-family:'Cinzel',serif;font-size:22px;font-weight:700;color:#fff;line-height:1.15}
+.cb-ab i{font-style:normal;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:1.5px;color:var(--c,#e8c570);border:1px solid var(--c,#e8c570);border-radius:4px;padding:1px 5px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.cb-tx{font-size:13px;color:#cbd5e1;line-height:1.45}
+.cb-out{margin-top:4px;padding:8px 10px;border-left:3px solid var(--c,#e8c570);background:rgba(255,255,255,.045);border-radius:0 6px 6px 0;font-size:14.5px;font-weight:600;color:#fff;line-height:1.4}
+.cb-f{display:flex;align-items:center;gap:12px;padding:12px 18px 14px}
+.cb-timer{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.cb-timer i{display:block;height:100%;width:100%;background:var(--c,#e8c570);transform-origin:left;animation:cbBar var(--d,5000ms) linear both}
+.cb-skip{background:none;border:none;color:#8b8fa3;font-size:11px;letter-spacing:1px;cursor:pointer;padding:8px 6px}
+.cb-skip:hover{color:#e5e7eb}
+.cb-go{padding:10px 20px;border-radius:9px;border:1px solid var(--c,#e8c570);background:rgba(255,255,255,.06);color:#fff;font-family:'Cinzel',serif;font-weight:700;letter-spacing:2px;font-size:13px;cursor:pointer}
+.cb-go:hover,.cb-go:focus-visible{background:rgba(255,255,255,.13);outline:none}
+@keyframes cbIn{from{opacity:0;transform:translate(-50%,-50%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes cbBar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.cb-ring{position:fixed;pointer-events:none;box-sizing:border-box;border:3px solid var(--c);box-shadow:0 0 10px var(--c);animation:cbRing .8s ease-in-out infinite alternate;transition:opacity .2s;z-index:2}
+@keyframes cbRing{from{opacity:.6}to{opacity:1}}
+.cb-stamp{position:fixed;pointer-events:none;transform:translate(-50%,-50%) rotate(-8deg);padding:5px 10px;border:2px solid var(--c);border-radius:6px;background:rgba(10,8,18,.86);color:var(--c);font-family:'Cinzel',serif;font-weight:800;font-size:15px;letter-spacing:2px;white-space:nowrap;animation:cbStamp .3s cubic-bezier(.2,1.4,.4,1) both;transition:opacity .2s;z-index:3}
+@keyframes cbStamp{from{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1.8)}to{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}}
+.cb-ring.out,.cb-stamp.out{opacity:0}
+.cb-beam{position:fixed;pointer-events:none;height:4px;margin-top:-2px;transform-origin:0 50%;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c) 30%,#fff 88%,var(--c));box-shadow:0 0 8px var(--c);animation:cbBeam 1.1s ease-out both;z-index:2}
+@keyframes cbBeam{0%{transform:rotate(var(--a)) scaleX(0);opacity:1}35%{transform:rotate(var(--a)) scaleX(1);opacity:1}100%{transform:rotate(var(--a)) scaleX(1);opacity:0}}
+@keyframes cbSave{0%{filter:none}20%{filter:brightness(2.2) grayscale(1)}45%{filter:brightness(.45) grayscale(1)}100%{filter:none}}
+@keyframes cbPulse{0%{filter:none}40%{filter:brightness(1.45)}100%{filter:none}}
+.cb-tick{display:inline-block;animation:cbTick .45s ease-out}
+@keyframes cbTick{0%{transform:scale(1)}40%{transform:scale(1.55)}100%{transform:scale(1)}}
+body.cb-play .modal-overlay.open:not(#fullcard-modal),body.cb-play .prize-claim-pop{visibility:hidden}
+@media (max-width:560px){ .cb-art{width:78px} .cb-ab{font-size:18px} .cb-out{font-size:13px} .cb-tx{font-size:12px} .cb-body{gap:12px;padding:10px 14px 2px} .cb-k{padding:11px 14px 0} .cb-f{padding:10px 14px 12px} .cb-go{padding:9px 14px} }
+@media (max-height:520px) and (orientation:landscape){ .cb-pop{width:min(360px,44vw);max-height:calc(100vh - 16px);overflow:auto} .cb-body{gap:10px;padding:8px 12px 2px} .cb-art{width:56px} .cb-ab{font-size:16px} .cb-ab i{font-size:9px;margin-left:5px} .cb-cn{font-size:10.5px} .cb-tx{font-size:11px;line-height:1.35} .cb-out{font-size:12px;padding:6px 8px} .cb-k{padding:9px 12px 0;font-size:9.5px;letter-spacing:1.5px} .cb-f{padding:8px 12px 10px;gap:8px} .cb-go{padding:7px 12px;font-size:11px;letter-spacing:1px} .cb-skip{font-size:10px;padding:6px 4px} }
+.cb-pop{max-height:calc(100vh - 16px);overflow-y:auto}
+@media (prefers-reduced-motion:reduce){ .cb-pop,.cb-ring,.cb-stamp,.cb-beam,.cb-tick{animation:none} }
+
 /* 🃏 Hand limit chooser (web build 10.94) */
 .hl-body .tc-desc{margin-bottom:10px;line-height:1.5}
 .hl-row{flex-wrap:wrap;justify-content:center;gap:10px;max-height:min(60vh,520px);overflow:auto;padding:6px 2px}
@@ -10876,7 +10918,7 @@ window.hideBootVeil=function(){ var v=document.getElementById('boot-veil'); if(!
 
 <!-- AUTH HUD -->
 <script>try{var _gs0=JSON.parse(localStorage.getItem('loc_game_settings')||'{}'),_ts=_gs0.textScale;if(_ts)document.documentElement.style.setProperty('--ui-scale',String(Math.min(1.3,Math.max(.9,+_ts||1))));if(_gs0.popPrompts!=='center')document.body.classList.add('pop-pr-side');if(_gs0.popCombat!=='center')document.body.classList.add('pop-cb-side');}catch(e){document.body.classList.add('pop-pr-side','pop-cb-side');}</script>
-<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.95 · Frostfall</div>
+<div id="build-tag" style="position:fixed;left:6px;bottom:4px;z-index:99999;font-size:9px;color:rgba(200,164,74,.55);font-family:monospace;pointer-events:none">build 10.96 · Frostfall</div>
 <div id="auth-bar">
   <div class="hud-logo">LORD OF <span>COURTS</span></div>
   <div class="hud-identity">
@@ -12016,6 +12058,7 @@ const GH2='https://raw.githubusercontent.com/DBVirora/VCU-Lord-Of-States-Scans/5
 // ═══════════════════════════════════════════════════════════════════════
 const GAME_BUILD='10.91'; // rules version — must match the opponent's client (web or PC) for online play
 const GODOT_SYNC=[
+  {"build": "10.96", "date": "2026-12-20", "web": true, "cards": [], "abilities": [], "screens": ["COMBAT BREAKDOWN: when an ability takes part in a fight, the fight replays on the board step by step instead of jumping to the result. The rules are unchanged (the fight still resolves in one go); only what you see is paced.", "WHAT COUNTS: any log line written during the fight as 'Label: …' whose label is an ability of a card (on the field, its Equipment, a Herald, or a card that just left play) or the keywords Resolve / Pursuit. Found automatically, so new cards need nothing extra. Abilities that already show their own banner, coin flip, dice or reveal during that fight (seqAbility / trigShow / coinShow / coinFlipShow / showAbilityReveal, the Instant or activated ability being resolved) don't get a second pop-up. A fight with none of these plays exactly as before (everything at once). Also covers abilities / Instants whose effect sets off a save or counter.", "THE REPLAY, in the order things happened: the hit and its damage number (the card's ♥ number and Health bar step down, can show 0); each ability: a pop-up + a mark on the card; a retaliation is its own strike (the defender lunges at the attacker) before its number; status effects; the destroy (the card shatters and stays gone); the Prize reveal. The battle log fills in line by line with the replay. Steps: hit ~0.7 s, destroy ~1.35 s, strike ~0.5 s (faster at Fast / Instant speed). Coin flips, dice and card reveals from the fight finish first.", "THE POP-UP ('decent size', 600 px wide, 94% on phones; above the board, placed in the upper part of the screen when the card is in the lower half and vice versa so it doesn't cover it): a thin colored line across the top; kicker by kind — SAVED FROM DESTRUCTION (green), DAMAGE PREVENTED (blue), STRIKES BACK (red), ABILITY BONUS (gold), ON DESTROY (violet), ABILITY TRIGGERED (the card's color) — and whose card it is (YOUR CARD / <NAME>'S CARD); card art 118 px; the card name; the ability name (22 px) with its type tag (TRIGGERED / PASSIVE / ACTIVATED / KEYWORD…); the ability's printed text; what happened in a boxed line (the log line without the label, e.g. 'Frosty The Snowman melts... and comes back with 1 Health.'); a timer bar and CONTINUE ▸ (Enter / Space / Esc too). The timer follows the game speed: Normal 5 s, Fast 4 s, Instant 3 s, then it continues by itself. SKIP ALL shows when more pop-ups follow in the same fight (the rest of that fight then plays quickly without pop-ups).", "THE MARK ON THE CARD (while its pop-up is open): a ring in the kind's color hugging the card (3 px, 5 px outside, soft pulse), a stamp over the art (SURVIVED! / BLOCKED / COUNTER! / POWER UP / TRIGGERED), a burst of rings and sparks; a save also flashes the card white-grey then back with a green ring and its ♥ ticks up; when the ability hits another card (Receipt hitting the attacker), a beam runs from the card to it, that card flashes and shows the number (-2) if no damage number follows.", "WHILE IT REPLAYS: the board doesn't re-render (it shows each step), clicks on the board are blocked (only the pop-up's buttons work), the CPU waits, queued ability banners / prompts wait, a prompt or Prize pick the fight opened stays hidden until the replay ends, and the match result (FINAL BLOW banner / result screen) comes after it. Leaving the match or starting a new one drops it.", "EXAMPLE: Ivan (WCA) 10 → Frosty The Snowman 8: −10 on Frosty (♥0) → pop-up ⛄ Back Again Someday (SAVED FROM DESTRUCTION; Frosty flashes, SURVIVED!, ♥1) → Frosty strikes Ivan → −4 on Ivan → pop-up Receipt (STRIKES BACK; ring + COUNTER! on Ivan, beam to Frosty, −2, ♥0) → Frosty shatters → Prize.", "ONLINE (1v1) AND SPECTATORS: the player whose client resolves the fight sends its steps as they replay (fx 'attack', 'dmg', 'death', … and the new fx 'cbpop' {cid, uid, tu, td, label, type, text, out, kind, p (seat, sender's view), ms}); the other player and spectators get the same pop-up (their own timer and CONTINUE) and marks, and the board updates when the replay ends. 2v2 online: no pop-ups on the other screens yet. vs CPU and local 2-player: on this screen."]},
   {"build": "10.95", "date": "2026-12-20", "web": true, "cards": [], "abilities": [], "screens": ["FINAL BLOW banner cleanup: (1) while the finished board settles (FB_SETTLE_MS, 1 s) the card that dealt the final blow gets a tight gold ring that hugs the card (3 px gold border 5 px outside the card, soft 10 px glow, gentle opacity pulse) drawn in the fx layer — the old wide blurred glow (30 px blur, 10 px spread, card lifted above its neighbours) spilled over the cards beside it and showed around and through the banner; the ring is removed the moment the banner opens. (2) The backdrop is an even dim (rgba(4,3,10,.68) + 2 px blur) instead of a radial one. (3) The banner is solid (#120a16, no see-through), 620 px wide, a thin gold (red when you lost) line across the top, card art 104 px, 'FINAL BLOW' with a rule under it, the card name 18 px, the line 14 px, 'tap to continue', and a 3 px countdown bar along the bottom that empties over the banner's time. (4) It stays up 2 s longer: 4.6 s when you won (was 2.6), 4.4 s when you lost (was 2.4) — FB_SHOW_MS. Tap still skips. HOW YOU LOST is unchanged."], "data": ["CPU DECKS NEVER HOLD A SWITCHED-OFF CARD: a card in app_settings 'disabled_cards' is never in a CPU-controlled deck, even in a match an admin starts (admins can still play switched-off cards in their own decks). Every CPU deck is cleaned when the match starts — vs CPU (random, starter or saved deck picked for the CPU), events (Harvest / Frostfall road and challenges), Trials, campaign, and every CPU seat in 2v2 (local and online). aiDeckClean(cards): each switched-off card is replaced by a card of the same kind (Herald / character / Location / Equipment / Instant / basic Energy / special Energy) that is on, not exclusive, not noRandom, not a token, fusion or Transformation-only card, sharing a color with the deck (the Herald's colors, else the deck's two most common colors), closest in cost, at most 4 copies (1 Herald). A Transformation-only card whose character was swapped out and that nothing left in the deck can turn into is replaced the same way (by a character). The deck keeps its size. Local 2-player and online opponents (people) are untouched; their own deck checks are unchanged. The PC build should do the same for every CPU deck."]},
   {"build": "10.94", "date": "2026-12-19", "web": true, "cards": [], "abilities": [], "screens": ["HAND LIMIT CHOOSER (handLimitChoose, called in execEnd right after the 'claim your Prize first' check): in Prize Mode, when a person on this device ends their turn holding more than MAX_HAND (12) cards, a modal '🃏 TOO MANY CARDS' opens: 'You're holding N cards and the limit is 12. Choose X card(s) to discard, then end your turn. Tap a card to pick it · right-click or long-press to read it.', the whole hand as card tiles (tap toggles; picking more than X swaps out the first pick; picked tiles lift with a red outline + 🗑), 'n / X chosen', '↩ BACK TO MY TURN' (closes it, takes 'end' back out of phasesDone, logs that you can keep playing) and '🗑 DISCARD X & END TURN' (enabled at exactly X; the picks go to the discard pile with a log line each, then the turn ends normally). Escape/backdrop = BACK.", "The hand-over-limit log line now says what will happen ('… At the end of the turn, choose N cards to discard.' / '… 1 Life each at the end of the turn.'). The old help line 'Hand Limit: 12 cards max — exceed it and you lose!' now reads 'Hand Limit: 12 cards, checked when your turn ends. Prize Mode: you choose which extra cards to discard. Life Force / Combined: 1 Life per extra card.'"], "rules": ["Unchanged where no person chooses: Life Force / Combined (1 Life per extra card), 2v2, the CPU and anything else that ends a turn without a person still use applyEndOfTurnHandPenalty (the newest cards go). Online, each player's own device asks them. Web-only: GAME_BUILD stays 10.91; WEB_BUILD 10.94."], "data": []},
   {"build": "10.93", "date": "2026-12-19", "web": true, "cards": [], "abilities": [], "screens": ["FINAL BLOW now waits for the final attack / play to finish on the board before it appears: fbBusy() is true while holdBeat time is left (_beatUntil: strikes, hits, destroys, the Prize take), dice/coins roll (_rollBusy), a transformation or fusion animates, the effect queue (seqBusy) or status-effect queue (stFxBusy) runs, or the Prize reveal / Instant reveal / card-play zoom / Herald entrance / trigger overlay is open. When it's all done the finished board stays in view for 1 s (FB_SETTLE_MS), then the banner. Never waits longer than ~7 s. Everything after the banner is unchanged from 10.92."], "rules": ["Web-only: GAME_BUILD stays 10.91; WEB_BUILD 10.93."], "data": []},
@@ -17384,6 +17427,7 @@ function triggerWin2v2(winningTeam, reason){
 // Build a 4-player game. decks = [dA1, dB1, dA2, dB2] (turn-order order).
 function startGame2v2(mode, decks, seatNames, teamLife, humanSeats){
   if(typeof loadGameSettings==="function")loadGameSettings();
+  try{ if(typeof cbAbort==='function') cbAbort(); }catch(e){}   // ⚔ (10.96)
   try{ clearHoverPreview(true); }catch(e){}
   gameMode=mode; us=0;
   const startLife=(teamLife&&teamLife>0)?Math.round(teamLife):TEAM_START_LIFE;
@@ -18020,6 +18064,7 @@ function fxrPlay(d,M,spec){
       case 'banner': fxrBanner(d,M,spec); break;
       case 'prize': fxrPrize(d,M,spec); break;
       case 'sfx': if(typeof SFX!=='undefined'&&FXR_SFX.has(d.n)&&typeof SFX[d.n]==='function') SFX[d.n](); break;
+      case 'cbpop': if(typeof cbRemote==='function') cbRemote(d,M,spec); break;   // ⚔ Combat Breakdown pop-up (10.96)
     }
   }catch(e){ console.warn('[FXR]',d.k,e); } finally{ _fxrPlaying--; }
 }
@@ -19340,6 +19385,8 @@ function triggerWin(p,r){
   G.gameOver=true;
   G.winner=p;        // local winner (1 or 2)
   G.winReason=r;
+  // ⚔ web build 10.96: a fight still replaying finishes first (the destroy and the Prize show before the result)
+  if(typeof cbBusy==='function'&&cbBusy()&&!G._cbWinWait&&typeof cbAfter==='function'){ G._cbWinWait=true; const _g=G; cbAfter(()=>{ if(G!==_g) return; G.gameOver=false; triggerWin(p,r); }); return; }
   if(G.tutorialMode){ if(typeof SFX!=='undefined')SFX.win(); onTutorialFinished(p); return; }
   // In online mode, broadcast game over so the other side(s) update too
   if(G.onlineMode){
@@ -19352,6 +19399,299 @@ function triggerWin(p,r){
   // Award Celestium (p===1 means local player won) — skipped for 2v2 inside onMatchEnd
   setTimeout(()=>onMatchEnd(p===1),600);
 }
+
+// ═══ ⚔ COMBAT BREAKDOWN (web build 10.96) ═══
+// A fight still resolves in one go (the rules engine is unchanged). When an ability takes part in it (a save from destruction:
+// Back Again Someday, Resolve, Hold the Line… · damage prevented · a counter: Receipt, Inferno Reflex… · an on-hit or on-destroy
+// trigger · a bonus), the board REPLAYS the fight step by step instead of jumping to the end:
+//   the hit + its number → the ability: a pop-up (card art, the ability and its text, what happened; a 3–5 s timer that follows
+//   the game speed + CONTINUE) with a mark on the card (ring + stamp, and a beam to the card it hits) → a retaliation as its own
+//   strike → … → the destroy, the Prize. The battle log fills in line by line with it.
+// How: while the fight resolves the board doesn't re-render, and the visual calls (damage numbers, destroys, status bursts,
+// strikes, the Prize reveal) are recorded in order, with every log line and a Health snapshot; then they play one by one. A fight
+// with no ability in it plays exactly as before. Any ability that writes "Label: …" to the battle log is found by itself — new
+// cards need nothing extra. Online, the other player and spectators get the same pop-ups (fx 'cbpop').
+const CB={depth:0,rec:null,q:[],play:null,hold:false,dirty:false,rel:false,after:[],hide:[],logCap:null,inst:false,gen:0,pop:null,popQ:[]};
+const CB_KW=['resolve','pursuit'];   // keywords that get a pop-up when they change a fight
+const CB_SKIP=/^(Power Struggle|Combat|Hand limit|Turn \d+)$/i;
+const CB_KINDS={
+  save:   {kick:'SAVED FROM DESTRUCTION', stamp:'SURVIVED!', color:'#4ade80'},
+  guard:  {kick:'DAMAGE PREVENTED',       stamp:'BLOCKED',   color:'#60a5fa'},
+  counter:{kick:'STRIKES BACK',           stamp:'COUNTER!',  color:'#f87171'},
+  boost:  {kick:'ABILITY BONUS',          stamp:'POWER UP',  color:'#fbbf24'},
+  finish: {kick:'ON DESTROY',             stamp:'TRIGGERED', color:'#c084fc'},
+  trig:   {kick:'ABILITY TRIGGERED',      stamp:'TRIGGERED', color:null}
+};
+function cbOn(){ try{ if(typeof G==='undefined'||!G||!G.players||G.spectating) return false; if(typeof _inMatch==='function'&&!_inMatch()) return false;
+  if(navigator.webdriver&&!window.__cbTest) return false; return true; }catch(e){ return false; } }
+function cbBusy(){ return CB.depth>0||!!CB.play||CB.q.length>0; }
+function cbAfter(fn){ if(!cbBusy()){ fn(); return; } CB.after.push(fn); }
+function cbMs(ms){ const k={normal:1,fast:.8,instant:.65}[typeof gameSpeed==='function'?gameSpeed():'normal']||1; return Math.round(ms*k); }
+function cbPopMs(){ return {normal:5000,fast:4000,instant:3000}[typeof gameSpeed==='function'?gameSpeed():'normal']||5000; }
+function cbSleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+function cbNorm(L){ return String(L||'').split(' — ')[0].toLowerCase().replace(/[^a-z0-9]+/g,''); }
+function cbClean(m){ return String(m==null?'':m).replace(/<[^>]+>/g,'').replace(/^[^A-Za-z0-9'"(]+/,'').trim(); }
+function cbOutcome(m,L){ let t=cbClean(m); if(L&&t.toLowerCase().startsWith(L.toLowerCase()+':')) t=t.slice(L.length+1).trim(); t=t.replace(/^[—–-]\s*/,''); return t?t.charAt(0).toUpperCase()+t.slice(1):cbClean(m); }
+function cbSnap(){ const o={}; if(!G||!G.players) return o;
+  Object.keys(G.players).forEach(k=>{ const P=G.players[k]; if(!P) return;
+    (P.field||[]).forEach(f=>{ if(f&&f.uid!=null) o[f.uid]={hp:f.currentHP||0,mx:(f.baseHP||0)+(f.hpBonus||0)+(f.passiveHp||0),p:+k,cid:f.cid}; });
+    const h=P.herald; if(h&&h.uid!=null) o[h.uid]={hp:h.currentHP||0,mx:(h.baseHP||0)+(h.hpBonus||0),p:+k,cid:h.cid,h:1}; });
+  return o; }
+function cbDiff(a,b,ex){ const out=[]; if(!a||!b) return out; Object.keys(b).forEach(u=>{ if(ex!=null&&String(u)===String(ex)) return; if(a[u]&&a[u].hp!==b[u].hp) out.push({uid:u,d:b[u].hp-a[u].hp}); }); return out; }
+// Which card's ability is "Label"? (resolved the moment it's logged — the card may leave play right after)
+function cbSrc(L){
+  if(!L||CB_SKIP.test(L)) return null;
+  const ln=L.toLowerCase();
+  const KW=(typeof KEYWORDS!=='undefined')?KEYWORDS:{};
+  const kw=Object.keys(KW).find(k=>KW[k].label.toLowerCase()===ln);
+  if(kw){ if(!CB_KW.includes(kw)) return null;
+    const cand=[G._curDef,G._curAtk].map(u=>u!=null?fxFindFc(u):null).filter(Boolean).concat(_fxBoard().map(x=>x.fc));
+    const fc=cand.find(f=>{ try{ return hasKW(f,kw); }catch(e){ return false; } }); if(!fc) return null;
+    return {cid:fc.cid,uid:fc.uid,p:fxOwnerOf(fc),label:KW[kw].label,type:'KEYWORD',text:KW[kw].desc}; }
+  const res=(typeof _fxResolve==='function')?_fxResolve(L,null):null; if(!res||!res.cid||!DB[res.cid]) return null;
+  const c=DB[res.cid], own=res.uid!=null?fxFindFc(res.uid):null;
+  const all=(c.abilities||[]).concat(own&&Array.isArray(own.gainedAbilities)?own.gainedAbilities:[]);
+  let ab=all.find(a=>a&&a.label&&a.label.toLowerCase()===ln);
+  if(!ab&&c.name&&c.name.toLowerCase()===ln){ const a0=(c.abilities||[]).find(a=>a&&a.type==='triggered')||(c.abilities||[])[0]||{}; ab={label:c.name,type:(c.type==='instant'||c.type==='equipment'||c.type==='location')?c.type:'card effect',text:a0.text||c.text||''}; }
+  if(!ab) return null;
+  const uid=res.host!=null?res.host:(res.uid!=null?res.uid:null), on=uid!=null?fxFindFc(uid):null;
+  return {cid:res.cid,uid,p:on?fxOwnerOf(on):null,label:ab.label,type:String(ab.type||'ability').toUpperCase(),text:ab.text||''};
+}
+function cbRec(b){ const r=CB.rec; if(!r) return; b.snap=cbSnap(); b.cap=G.log.length;
+  if(b.t==='log'){ b.cap=b.i+1; b.ca=G._curAtk; b.cd=G._curDef; const L=_fxLabelOf(b.m); if(L){ b.L=L; try{ b.src=cbSrc(L); }catch(e){ b.src=null; } } }
+  r.b.push(b); }
+function cbShown(label){ if(CB.rec&&label) CB.rec.shown[cbNorm(label)]=1; }
+function cbBegin(){
+  if(!cbOn()) return false;
+  if(CB.depth++===0){ CB.rec={b:[],s0:cbSnap(),shown:{},g:G}; CB.hold=true; if(CB.logCap==null) CB.logCap=G.log.length; }
+  return true;
+}
+function cbEnd(tk){
+  if(!tk) return; if(--CB.depth>0) return;
+  const r=CB.rec; CB.rec=null; if(!r){ cbRelease(); return; }
+  let plan=[]; try{ plan=cbPlan(r); }catch(e){ console.warn('[combat breakdown] plan',e); plan=r.b.filter(b=>b.t==='fx').map(b=>({t:'fx',n:b.n,a:b.a,o:b.o})); }
+  const slow=plan.some(x=>x.t==='ab')&&!(G&&G._combatHold);   // a Burst / Power Struggle prompt is open → no replay now
+  if(!slow&&!CB.play&&!CB.q.length){ cbFlush(plan); cbRelease(); return; }
+  CB.q.push({plan,slow,g:G}); cbPump();
+}
+// recorded steps → the replay: fx calls, silent log lines, retaliation strikes, ability moments
+function cbPlan(r){
+  const out=[]; let prev=r.s0;
+  for(let i=0;i<r.b.length;i++){ const b=r.b[i];
+    if(b.t==='fx'){ out.push({t:'fx',n:b.n,a:b.a,o:b.o,snap:b.snap,cap:b.cap}); prev=b.snap; continue; }
+    const it={t:'log',snap:b.snap,cap:b.cap}, m=cbClean(b.m);
+    const rm=/^(.+?) retaliates (\d+)/.exec(m);
+    if(rm&&b.cd!=null&&b.ca!=null&&b.snap[b.cd]&&b.snap[b.ca]&&DB[b.snap[b.cd].cid]&&m.indexOf(DB[b.snap[b.cd].cid].name)===0){ it.t='ret'; it.from=b.cd; it.to=b.ca; it.cid=b.snap[b.cd].cid; }
+    else if(b.src&&!r.shown[cbNorm(b.src.label)]&&!r.shown[cbNorm(b.L)]){
+      it.t='ab'; it.src=b.src; it.m=cbOutcome(b.m,b.L);
+      const saved=Object.keys(b.snap).find(u=>prev[u]&&prev[u].hp<=0&&b.snap[u].hp>0);
+      let ch=cbDiff(prev,b.snap,b.src.uid), j0=i;
+      for(let j=i+1;!ch.length&&j<Math.min(r.b.length,i+4);j++){ const nb=r.b[j]; if(nb.t==='log'&&nb.src) break; ch=cbDiff(b.snap,nb.snap,b.src.uid); j0=j; }
+      if(saved!=null){ it.kind='save'; if(String(saved)!==String(b.src.uid)) it.tu=saved; }
+      else { it.kind=cbKind(m); if(ch.length){ it.tu=ch[0].uid; it.td=ch[0].d; } }
+      if(it.tu!=null&&it.td){ for(let j=i+1;j<=Math.min(r.b.length-1,j0+2);j++){ const nb=r.b[j]; if(nb.t==='fx'&&/^show(Dmg|Heal)Popup$/.test(nb.n)&&String(nb.a[2])===String(it.tu)) { it.td=0; break; } } }
+    }
+    out.push(it); prev=b.snap;
+  }
+  return out;
+}
+function cbKind(m){
+  if(/surviv|comes? back|can.?t be destroyed|stays at 1|instead of being destroyed|back with 1|shuffled into|returns? .*hand|saved|prevents? .*destr/i.test(m)) return 'save';
+  if(/prevent|reduc|deflect|block|absorb|no damage|misses|dodge|less damage|takes \d+ less|ignores|can.?t damage/i.test(m)) return 'guard';
+  if(/counter|-\d+ ?(HP|Health)|loses \d+|hits back|reflect|damage back|frozen until|is frozen/i.test(m)) return 'counter';
+  if(/destroyed|Rift|steals?/i.test(m)) return 'finish';
+  if(/\+\d+/.test(m)) return 'boost';
+  return 'trig';
+}
+// run the recorded visuals at once (no replay), in order — the old behaviour; quiet = only what changes the game (a Prize reveal's hand-off)
+function cbFlush(plan,quiet){
+  (plan||[]).forEach(x=>{ if(x.t!=='fx') return;
+    try{ if(quiet){ if(x.n==='showPrizeReveal'&&typeof x.a[2]==='function') x.a[2](); return; }
+      x.o.apply(null,x.a); if(x.n==='showDmgPopup'&&typeof SFX!=='undefined'&&SFX.damage) SFX.damage(); }catch(e){ console.warn('[combat breakdown] fx',x.n,e); } });
+}
+function cbRelease(){
+  if(CB.depth>0||CB.play||CB.q.length) return;
+  const was=CB.hold; CB.hold=false; CB.logCap=null;
+  CB.hide.forEach(st=>{ try{ st.remove(); }catch(e){} }); CB.hide=[];
+  document.body.classList.remove('cb-play');
+  if(was&&typeof G!=='undefined'&&G&&G.players&&CB.dirty){ CB.rel=true; try{ renderAll(); }catch(e){ console.error('[combat breakdown] render',e); } finally{ CB.rel=false; } }
+  CB.dirty=false;
+  try{ if(typeof G!=='undefined'&&G&&G.log) renderLog(); }catch(e){}
+  const af=CB.after.splice(0); af.forEach(f=>{ try{ f(); }catch(e){ console.warn('[combat breakdown] after',e); } });
+  if(typeof _beatTick==='function') _beatTick();
+  if(typeof _seqPump==='function') setTimeout(_seqPump,40);
+}
+function cbAbort(){
+  CB.gen++; CB.q=[]; CB.play=null; CB.depth=0; CB.rec=null; CB.after=[];
+  if(CB.pop) CB.pop.close(false,true); CB.popQ=[];
+  CB.hold=false; CB.logCap=null; CB.dirty=false; CB.hide.forEach(st=>{ try{ st.remove(); }catch(e){} }); CB.hide=[];
+  document.body.classList.remove('cb-play');
+}
+function cbPump(){
+  if(CB.play||!CB.q.length) return;
+  const job=CB.q.shift();
+  if(job.g!==G||!G||!G.players){ if(CB.q.length) cbPump(); else cbRelease(); return; }
+  if(!job.slow){ cbFlush(job.plan); if(CB.q.length) cbPump(); else cbRelease(); return; }
+  CB.play=job; document.body.classList.add('cb-play'); if(typeof _beatTick==='function') _beatTick();
+  cbRun(job).catch(e=>console.warn('[combat breakdown]',e)).finally(()=>{ if(CB.play===job){ CB.play=null; if(CB.q.length) cbPump(); else cbRelease(); } });
+}
+function cbIdle(){ return !((typeof _rollBusy==='function'&&_rollBusy())||(typeof _tfAnimating!=='undefined'&&_tfAnimating)||(typeof _fuAnimating!=='undefined'&&_fuAnimating)
+  ||document.querySelector('#roll-ov.open,#coin-toss.open,#instant-reveal-overlay.open,#card-play-zoom.playing,#trig-ov.open,#transform-overlay.active,#fusion-overlay.active,#herald-entrance.open')); }
+async function cbRun(job){
+  const gen=CB.gen, alive=()=>CB.gen===gen&&job.g===G&&!!(G&&G.players);
+  const t0=Date.now(); while(!cbIdle()&&Date.now()-t0<8000){ await cbSleep(80); if(!alive()) return; }   // coins, dice, card reveals first
+  const items=job.plan;
+  for(let i=0;i<items.length;i++){ const x=items[i]; if(!alive()) return;
+    if(x.cap!=null){ CB.logCap=Math.max(CB.logCap||0,x.cap); try{ renderLog(); }catch(e){} }
+    if(x.snap) cbApplySnap(x.snap);
+    const left=items.slice(i+1).filter(y=>y.t==='ab').length;
+    await cbStep(x,job,left);
+  }
+  await cbSleep(cbMs(250));
+}
+async function cbStep(x,job,left){
+  const q=job.skip?.45:1, W=ms=>cbSleep(Math.round(cbMs(ms)*q));
+  if(x.t==='fx'&&x.n==='showPrizeReveal'){   // wait for the reveal to hand the card over
+    await new Promise(res=>{ let fin=false; const f=()=>{ if(!fin){ fin=true; res(); } }; const a=x.a.slice(), od=a[2];
+      a[2]=function(){ try{ if(typeof od==='function') od.apply(this,arguments); } finally{ f(); } };
+      try{ x.o.apply(null,a); }catch(e){ console.warn('[combat breakdown] prize',e); f(); } setTimeout(f,9000); });
+    return;
+  }
+  if(x.t==='fx'){
+    try{ x.o.apply(null,x.a); }catch(e){ console.warn('[combat breakdown] fx',x.n,e); }
+    switch(x.n){
+      case 'showDmgPopup': try{ if(typeof SFX!=='undefined'&&SFX.damage) SFX.damage(); }catch(e){} await W(700); break;
+      case 'showHealPopup': await W(650); break;
+      case 'fxDeath': if(x.a[0]!=null) CB.hide.push(fxRule(`[data-uid="${x.a[0]}"]{visibility:hidden !important}`,600000)); await W(1350); break;
+      case 'fxRift': { const u=x.a[0]&&x.a[0].getAttribute?x.a[0].getAttribute('data-uid'):null; if(u) CB.hide.push(fxRule(`[data-uid="${u}"]{visibility:hidden !important}`,600000)); await W(1700); break; }
+      case 'showStatusFx': { await W(250); const t=Date.now(); while(typeof stFxBusy==='function'&&stFxBusy()&&Date.now()-t<2200) await cbSleep(80); break; }
+      case 'fxStrikeAt': await W(700); break;
+      case 'fxPrizeTaken': await W(950); break;
+      case 'fxHeal': await W(700); break;
+      case 'fxSlash': await W(550); break;
+      default: await W(400);
+    }
+    return;
+  }
+  if(x.t==='ret'){ try{ fxStrikeAt(x.from,x.to,x.cid); }catch(e){} await W(470); return; }
+  if(x.t==='ab'){ if(job.skip){ await W(300); return; } await cbAbility(x,job,left); await cbSleep(cbMs(180)); return; }
+}
+// the frozen board shows each step's Health
+function cbApplySnap(s){ if(!s) return; Object.keys(s).forEach(uid=>{ const v=s[uid], el=fxElUid(uid); if(!el) return;
+  const hp=Math.max(0,v.hp), pct=Math.max(0,Math.min(100,v.hp/Math.max(1,v.mx)*100)), col=pct>60?'#22c55e':pct>30?'#f59e0b':'#ef4444';
+  const sp=[...el.querySelectorAll('.card-stats-row span')].find(z=>/♥/.test(z.textContent));
+  if(sp&&sp.textContent!=='♥'+hp){ sp.textContent='♥'+hp; sp.style.color=col; sp.classList.remove('cb-tick'); void sp.offsetWidth; sp.classList.add('cb-tick'); }
+  const bar=el.querySelector('.hp-bar-fill'); if(bar){ bar.style.width=pct+'%'; bar.style.background=col; } }); }
+function cbOwnerText(p,spec){ if(p==null||spec) return ''; try{ if(typeof seqIsLocalHuman==='function'&&seqIsLocalHuman(p)) return 'YOUR CARD'; }catch(e){} return (String(pname(p)||'Opponent')+"'S CARD").toUpperCase(); }
+function cbAbility(x,job,left){ return new Promise(res=>{
+  const src=x.src, K=CB_KINDS[x.kind]||CB_KINDS.trig, col=K.color||fxColor(src.cid), ms=cbPopMs();
+  const fx=cbCardFx(src,x,col,K);
+  try{ if(typeof fxrSend==='function'&&typeof fxrCanSend==='function'&&fxrCanSend()) fxrSend({k:'cbpop',cid:src.cid,uid:src.uid==null?null:src.uid,tu:x.tu==null?null:x.tu,td:x.td||0,label:src.label,type:src.type,text:String(src.text||'').slice(0,400),out:String(x.m||'').slice(0,300),kind:x.kind,p:src.p,ms}); }catch(e){}
+  cbPopShow({cid:src.cid,label:src.label,type:src.type,text:src.text,out:x.m,kind:x.kind,who:cbOwnerText(src.p),ms,col,uid:src.uid,tu:x.tu,more:left>0},
+    (skipAll)=>{ fx.end(); if(skipAll) job.skip=true; res(); });
+}); }
+// the mark on the card: a ring that hugs it, a stamp, a burst; a beam + hit on the card it affects
+function cbCardFx(src,x,col,K){
+  const parts=[], end={end(){ parts.forEach(p=>{ p.classList.add('out'); setTimeout(()=>p.remove(),250); }); }};
+  try{
+    if(typeof SFX!=='undefined'&&SFX.instant) SFX.instant();
+    const el=src.uid!=null?fxElUid(src.uid):null; if(!el) return end;
+    const r=cbRect(el); if(!r.w) return end; const br=parseFloat(getComputedStyle(el).borderTopLeftRadius)||8;
+    const ring=document.createElement('div'); ring.className='cb-ring'; ring.style.cssText=`left:${r.x-5}px;top:${r.y-5}px;width:${r.w+10}px;height:${r.h+10}px;border-radius:${br+5}px;--c:${col}`; fxLayer().appendChild(ring); parts.push(ring);
+    const st=document.createElement('div'); st.className='cb-stamp'; st.textContent=K.stamp; st.style.cssText=`left:${r.cx}px;top:${r.y+r.h*.34}px;--c:${col};font-size:${Math.round(Math.max(9,Math.min(16,r.w*.12)))}px;padding:${r.w<90?'3px 6px':'5px 10px'}`; fxLayer().appendChild(st); parts.push(st);
+    if(!fxOn()) return end;
+    fxRing(r.cx,r.cy,col,r.w*1.6,600); fxSparks(r.cx,r.cy,col,12,r.w*.8,650);
+    if(x.kind==='save'){ fxSpawn('fx-crack',r.cx,r.cy,`--w:${r.w}px;--h:${r.h}px`,500); fxRule(`[data-uid="${src.uid}"]{animation:cbSave .9s ease-out !important}`,950); setTimeout(()=>{ try{ fxRing(r.cx,r.cy,'#4ade80',r.w*1.3,550,'soft'); }catch(e){} },420); }
+    else fxRule(`[data-uid="${src.uid}"]{animation:cbPulse .7s ease-out !important}`,750);
+    const tel=(x.tu!=null&&String(x.tu)!==String(src.uid))?fxElUid(x.tu):null;
+    if(tel){ const t=cbRect(tel); const dx=t.cx-r.cx, dy=t.cy-r.cy, len=Math.hypot(dx,dy), ang=Math.atan2(dy,dx)*180/Math.PI;
+      const bm=document.createElement('div'); bm.className='cb-beam'; bm.style.cssText=`left:${r.cx}px;top:${r.cy}px;width:${len}px;--a:${ang}deg;--c:${col}`; fxLayer().appendChild(bm); setTimeout(()=>bm.remove(),1150);
+      setTimeout(()=>{ try{ fxRing(t.cx,t.cy,col,t.w*1.3,500); fxSparks(t.cx,t.cy,col,10,t.w*.7,550); fxRule(`[data-uid="${x.tu}"]{animation:fxHit .42s ease-out !important}`,450);
+        if(x.td){ const tp=(fxFindFc(x.tu)&&fxOwnerOf(fxFindFc(x.tu)))||1; if(x.td<0) showDmgPopup(tp,String(x.td),x.tu); else showHealPopup(tp,'+'+x.td,x.tu); } }catch(e){} },400);
+    }
+  }catch(e){ console.warn('[combat breakdown] card fx',e); }
+  return end;
+}
+// ── the pop-up (one at a time; the replay waits for it) ──
+function cbPopShow(o,done){ CB.popQ.push({o,done}); cbPopPump(); }
+function cbPopPump(){
+  if(CB.pop||!CB.popQ.length) return;
+  const {o,done}=CB.popQ.shift();
+  let ov=document.getElementById('cb-ov'); if(!ov){ ov=document.createElement('div'); ov.id='cb-ov'; document.body.appendChild(ov); }
+  const c=DB[o.cid]||{}, K=CB_KINDS[o.kind]||CB_KINDS.trig, img=(typeof getImg==='function')?getImg(o.cid):null, E=fbEsc;
+  const tl=String(o.type||'').toLowerCase()==='keyword'?'KEYWORD':String(o.type||'').toUpperCase();
+  ov.innerHTML=`<div class="cb-pop" role="dialog" aria-live="assertive" aria-label="${E(o.label)}" style="--c:${o.col||K.color||'#e8c570'}">
+    <div class="cb-k"><b>${E(K.kick)}</b><span>${E(o.who||'')}</span></div>
+    <div class="cb-body">${img?`<img class="cb-art" src="${img}" alt="">`:''}<div class="cb-main">
+      <div class="cb-cn">${E(c.name||'')}</div>
+      <div class="cb-ab">${E(o.label)}${tl?`<i>${E(tl)}</i>`:''}</div>
+      ${o.text?`<div class="cb-tx">${E(o.text)}</div>`:''}
+      ${o.out?`<div class="cb-out">${E(o.out)}</div>`:''}
+    </div></div>
+    <div class="cb-f"><div class="cb-timer"><i style="--d:${o.ms}ms"></i></div>${o.more?'<button type="button" class="cb-skip">SKIP ALL</button>':''}<button type="button" class="cb-go">CONTINUE ▸</button></div>
+  </div>`;
+  ov.classList.add('on');
+  const pop=ov.querySelector('.cb-pop'); let shut=false, tm=null;
+  cbPlace(pop,[o.uid,o.tu]);
+  const key=e=>{ if(e.target&&/input|textarea/i.test(e.target.tagName)) return; if(e.key==='Enter'||e.key===' '||e.key==='Escape'){ e.preventDefault(); close(false); } };
+  const close=(skipAll,silent)=>{ if(shut) return; shut=true; clearTimeout(tm); document.removeEventListener('keydown',key,true); CB.pop=null;
+    pop.classList.add('out'); setTimeout(()=>{ if(!CB.pop){ ov.classList.remove('on'); ov.innerHTML=''; } },200);
+    if(!silent) try{ done(!!skipAll); }catch(e){ console.warn('[combat breakdown] pop',e); }
+    setTimeout(cbPopPump,silent?0:220); };
+  CB.pop={close};
+  pop.querySelector('.cb-go').onclick=e=>{ e.stopPropagation(); close(false); };
+  const sk=pop.querySelector('.cb-skip'); if(sk) sk.onclick=e=>{ e.stopPropagation(); close(true); };
+  document.addEventListener('keydown',key,true);
+  tm=setTimeout(()=>close(false),o.ms);
+  if(typeof o.onOpen==='function') try{ o.onOpen(); }catch(e){}
+  setTimeout(()=>{ try{ pop.querySelector('.cb-go').focus({preventScroll:true}); }catch(e){} },60);
+}
+// a card's box by its layout size around its center (a card mid-animation — a hit shake, a lunge — doesn't skew it)
+function cbRect(el){ const b=el.getBoundingClientRect(), w=el.offsetWidth||b.width, h=el.offsetHeight||b.height, cx=b.left+b.width/2, cy=b.top+b.height/2; return {x:cx-w/2,y:cy-h/2,w,h,cx,cy}; }
+// where the pop-up goes: the spot (upper / middle / lower × center / left / right) that covers the least of the cards involved
+function cbPlace(pop,uids){
+  try{ const rs=uids.filter(u=>u!=null).map(u=>fxElUid(u)).filter(Boolean).map(cbRect).filter(r=>r.w).map(r=>({left:r.x,top:r.y,right:r.x+r.w,bottom:r.y+r.h}));
+    const pr=pop.getBoundingClientRect(), w=pr.width, h=pr.height, W=innerWidth, H=innerHeight, m=8, top=52;   // keep clear of the top bar
+    const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+    let best=null;
+    [.5,.27,.73].forEach((fx,ix)=>[.28,.72,.5].forEach((fy,iy)=>{
+      const cx=w+2*m>=W?W/2:cl(W*fx,w/2+m,W-w/2-m), cy=h+top+m>=H?(H+top-m)/2:cl(H*fy,h/2+top,H-h/2-m), x0=cx-w/2, y0=cy-h/2;
+      let ov=0; rs.forEach(r=>{ const ox=Math.max(0,Math.min(x0+w,r.right)-Math.max(x0,r.left)), oy=Math.max(0,Math.min(y0+h,r.bottom)-Math.max(y0,r.top)); ov+=ox*oy; });
+      const sc=ov*10+ix*400+iy*150; if(!best||sc<best.sc) best={sc,cx,cy}; }));
+    if(best){ pop.style.left=best.cx+'px'; pop.style.top=best.cy+'px'; }
+  }catch(e){}
+}
+// online: the other player / spectators get the same pop-up and marks
+function cbRemote(d,M,spec){
+  try{ if(d.uid!=null) fxrAnchor(d.uid); if(d.tu!=null) fxrAnchor(d.tu); }catch(e){}
+  const owner=(d.p===1||d.p===2)?M(d.p):d.p, K=CB_KINDS[d.kind]||CB_KINDS.trig, col=K.color||fxColor(d.cid);
+  const src={cid:d.cid,uid:d.uid,label:d.label,type:d.type,text:d.text};
+  cbPopShow({cid:d.cid,label:d.label,type:d.type,text:d.text,out:d.out,kind:d.kind,who:cbOwnerText(owner,spec),ms:Math.max(2500,Math.min(6000,d.ms||5000)),col,uid:d.uid,tu:d.tu,more:false,
+    onOpen:()=>{ src._fx=cbCardFx(src,{kind:d.kind,tu:d.tu,td:0},col,K); }},()=>{ if(src._fx) src._fx.end(); });
+}
+function cbInstall(){
+  if(CB.inst) return; CB.inst=true;
+  const W=(name,mk)=>{ const o=window[name]; if(typeof o!=='function'||o._cb) return; const w=mk(o); w._cb=true; w._cbOrig=o; window[name]=w; };
+  // visuals recorded during a fight (played back in order)
+  ['showDmgPopup','showHealPopup','fxDeath','fxHeal','fxSlash','fxStrikeAt','showStatusFx','fxRift','fxPrizeTaken','showPrizeReveal'].forEach(n=>W(n,o=>function(...a){ if(CB.rec){ cbRec({t:'fx',n,a,o}); return; } return o.apply(this,a); }));
+  if(typeof SFX!=='undefined'&&typeof SFX.damage==='function'&&!SFX.damage._cb){ const o=SFX.damage, w=function(...a){ if(CB.rec) return; return o.apply(this,a); }; w._cb=true; SFX.damage=w; }
+  // the board holds still while a fight records / replays
+  ['renderAll','renderAll2v2','renderField','renderBoard2v2','renderPrizes','renderHeraldSlot','renderLocZone'].forEach(n=>W(n,o=>function(...a){ if(CB.hold&&!CB.rel){ CB.dirty=true; return; } return o.apply(this,a); }));
+  W('renderLog',o=>function(...a){ if(CB.logCap!=null&&typeof G!=='undefined'&&G&&Array.isArray(G.log)){ const full=G.log; try{ G.log=full.slice(0,CB.logCap); return o.apply(this,a); } finally{ G.log=full; } } return o.apply(this,a); });
+  W('log',o=>function(m,t){ const r=o.apply(this,arguments); if(CB.rec) try{ cbRec({t:'log',i:G.log.length-1,m:String(m==null?'':m)}); }catch(e){} return r; });
+  // abilities that already show their own banner / coin / reveal don't get a second pop-up
+  W('trigShow',o=>function(x){ if(x&&x.label) cbShown(x.label); return o.apply(this,arguments); });
+  W('seqAbility',o=>function(p,cid,label){ cbShown(label); return o.apply(this,arguments); });
+  W('coinShow',o=>function(title){ cbShown(title); return o.apply(this,arguments); });
+  W('coinFlipShow',o=>function(title){ cbShown(title); return o.apply(this,arguments); });
+  W('showAbilityReveal',o=>function(cid,p,label){ cbShown(label); return o.apply(this,arguments); });
+  // the fights (and ability / Instant effects, which can set off saves and counters too)
+  ['resolveAttack','resolveCharVsHerald','resolveHeraldAttackTarget','resolveHeraldVsField','resolveLifeAttack','resolveTeamLifeAttack','resolveAITeamAttack','resolveLocationAttack','executeCombatDamage']
+    .forEach(n=>W(n,o=>function(...a){ const tk=cbBegin(); try{ return o.apply(this,a); } finally{ cbEnd(tk); } }));
+  W('executeInstantEffect',o=>function(p,cardId){ const tk=cbBegin(); try{ if(tk){ const c=DB[cardId]; if(c){ cbShown(c.name); (c.abilities||[]).forEach(a=>a&&cbShown(a.label)); } } return o.apply(this,arguments); } finally{ cbEnd(tk); } });
+  W('runAbilityEffect',o=>function(fc,abl){ const tk=cbBegin(); try{ if(tk) cbShown(abl&&abl.label?abl.label:abl); return o.apply(this,arguments); } finally{ cbEnd(tk); } });
+}
+window.addEventListener('load',()=>setTimeout(()=>{ try{ cbInstall(); }catch(e){ console.warn('[combat breakdown] install',e); } },0));
 
 // ═══ 🎯 HOW THE MATCH ENDED (web build 10.92) ═══
 // fbNote() keeps the last attack / ability / Instant. When an offline match ends (not online, 2v2, the tutorial or a forfeit):
@@ -19369,6 +19709,7 @@ function fbRing(uid){ try{ if(!fxOn()) return null; const el=fxElUid(uid); if(!e
   d.style.cssText=`left:${r.x-5}px;top:${r.y-5}px;width:${r.w+10}px;height:${r.h+10}px;border-radius:${br+5}px`; fxLayer().appendChild(d); return d; }catch(e){ return null; } }
 // Is something from the final attack / play still playing on the board? (like _presentBusy, but it works after the match ended)
 function fbBusy(){
+  if(typeof cbBusy==='function'&&cbBusy()) return true;                              // ⚔ a fight still replaying (10.96)
   if(typeof _beatUntil!=='undefined'&&Date.now()<_beatUntil) return true;          // strikes, hits, destroys, Prize take (holdBeat)
   if(typeof _rollBusy==='function'&&_rollBusy()) return true;                       // dice / coins
   if(typeof _tfAnimating!=='undefined'&&_tfAnimating) return true;                  // transformation
@@ -21532,7 +21873,7 @@ function resolveAttack(ap,auid,dp,duid){
     if(alts.length>0){log(`Move Out The Way! → ${DB[alts[0].cid].name}!`,'gain');tgt.attachments=tgt.attachments.filter(a=>a!=='move_out');G.players[dp].discard.push('move_out');dealDamage(dp,alts[0].uid,atkDmg);renderAll();return;}
   }
   // Combat damage — through the Burst window first (build 10.22): a local human defender may answer with an Instant / burst ability.
-  const _finish=()=>{
+  const _finish=()=>{ const _cbk=(typeof cbBegin==='function')?cbBegin():false; try{   // ⚔ (10.96)
     executeCombatDamage(ap,auid,dp,tgt.uid);
     try{ frfRustedChains(ap,afc); }catch(e){ console.warn('[Rusted Chains]',e); }   // ⛓ Krampus (build 10.90 · FRF)
     // ⏳ PARADOX COUNTER (Kairon, build 10.84): it survived the attack → Freeze the attacker until the end of its controller's next turn.
@@ -21547,7 +21888,7 @@ function resolveAttack(ap,auid,dp,duid){
       log(`${ac.name} recovers from Omega Judgment.`,'info');
       renderAll();
     }
-  };
+  } finally{ if(typeof cbEnd==='function') cbEnd(_cbk); } };
   const _gate=()=>{ if(typeof combatGate==='function') combatGate(ap,auid,dp,tgt.uid,_finish); else _finish(); };
   const _pre=()=>{ if(typeof frfPreCombat==='function') frfPreCombat(ap,afc,dp,tgt,_gate); else _gate(); };   // 🍪 Icing Uppercut · 💂 Crack the Shell · 🥊 Thrown Out · 🎁 Present Rampage (build 10.90 · FRF)
   if(typeof frfLoyalGuard==='function') frfLoyalGuard(ap,afc,dp,tgt,(nt)=>{ if(nt) tgt=nt; _pre(); }); else _pre();   // 🐾 Loyal Guard (build 10.91)
@@ -30122,6 +30463,7 @@ function holdBeat(ms){ _beatUntil=Math.max(_beatUntil, Date.now()+(ms||800)); _b
 function _inMatch(){ return !!document.querySelector('#game-screen.active,#game-screen-2v2.active') && typeof G!=='undefined' && G && !G.gameOver; }
 function _presentBusy(){
   if(!_inMatch()) return false;
+  if(typeof cbBusy==='function'&&cbBusy()) return true;   // ⚔ a fight is replaying (10.96)
   if(G&&G._combatHold) return true; // build 10.22: Burst window / Power Struggle open
   if(Date.now()<_beatUntil) return true;
   if(typeof _rollBusy==='function'&&_rollBusy()) return true;
@@ -30257,8 +30599,9 @@ function spd(k){ return SPEED_PRESETS[gameSpeed()][k]; }
 
 const SEQ={q:[],running:false,gen:0,t:null};
 function seqBusy(){ return SEQ.running||SEQ.q.length>0; }
-function seqReset(){ SEQ.q=[]; SEQ.running=false; SEQ.gen++; clearTimeout(SEQ.t); try{ trigHide(); }catch(e){} }
+function seqReset(){ SEQ.q=[]; SEQ.running=false; SEQ.gen++; clearTimeout(SEQ.t); try{ trigHide(); }catch(e){} try{ if(typeof cbAbort==='function') cbAbort(); }catch(e){} }
 function _seqIdle(){
+  if(typeof cbBusy==='function'&&cbBusy()) return false;   // ⚔ queued ability banners come after the fight's replay (10.96)
   if(typeof _beatUntil!=='undefined'&&Date.now()<_beatUntil) return false;
   if(typeof stFxBusy==='function'&&stFxBusy()) return false;   // build 10.27: let status effects finish first
   if(typeof _rollBusy==='function'&&_rollBusy()) return false;
@@ -34971,6 +35314,7 @@ function closeAllModals(){document.querySelectorAll('.modal-overlay').forEach(m=
 
 function showScreen(id){
   if(id!=='game-screen'&&typeof _fbRun!=='undefined'&&_fbRun&&typeof fbAbort==='function') fbAbort();   // 🎯 (10.92)
+  if(id!=='game-screen'&&id!=='game-screen-2v2'&&typeof cbBusy==='function'&&cbBusy()&&typeof cbAbort==='function') cbAbort();   // ⚔ (10.96)
   if(id!=='builder-screen'&&typeof bldAutoFlush==='function'&&document.getElementById('builder-screen')?.classList.contains('active')) bldAutoFlush();   // 💾 leaving the Deck Builder keeps the deck (10.92)
   if(id==='profile-screen'&&typeof _pfTab!=='undefined'&&!document.getElementById('profile-screen')?.classList.contains('active')) _pfTab='overview'; // profile opens on Overview
   if(id!=='game-screen'&&typeof tutorialStepsActive==='function'&&tutorialStepsActive()){ try{ _tutFinishRun(); }catch(e){} }
@@ -35610,7 +35954,7 @@ function econBuildRewards(){
     add(arcKey(T,i),{celestium:+R.cel||0,cards:(R.cards||[]).map(x=>(x.foil&&x.foil!=='none')?{cid:x.cid,qty:x.qty||1,foil:x.foil}:{cid:x.cid,qty:x.qty||1})}); })); }catch(e){}
   return rw;
 }
-const WEB_BUILD='10.95';   // display build (GAME_BUILD = the rules version for online play)
+const WEB_BUILD='10.96';   // display build (GAME_BUILD = the rules version for online play)
 // Card lists are worked out as a regular player sees them (switched-off and exclusive cards left out), whoever publishes.
 function econPlayable(id){ const c=DB[id]; return !!c&&!c.exclusive&&!(typeof _disabledCards!=='undefined'&&_disabledCards[id]); }
 function econSetOf(id){ return (typeof getCardSet==='function')?getCardSet(id):((DB[id]&&DB[id].setId)||''); }
